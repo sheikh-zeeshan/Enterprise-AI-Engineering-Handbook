@@ -1,0 +1,22 @@
+# Alpha Car Detailing commit history
+
+## 2026-12-12 — Prepare the .NET 10 Booking baseline
+
+**Status at handoff:** Uncommitted working-tree changes. The old source tree was removed. The replacement projects will be created in this checkout when the developer runs `.\AlphaBaseline.cmd create` from `alpha-car-detailing`.
+
+### Changes made
+
+- Removed the legacy `src/` tree, including the shared domain building blocks, Booking layers, SQLite persistence code, and local SQLite database. The legacy test files remain available under `tests/`.
+- Added `AlphaBaseline.cmd` as a single Windows entry point for creating the baseline, building it, running tests, starting the Booking API, and previewing seed data.
+- Added Bogus `35.6.5` and Spectre.Console `0.50.0` to `Directory.Packages.props` for the seed generator.
+
+### What the manual setup creates
+
+- Four Booking projects under `src/Services/Booking/` for API, Application, Domain, and Infrastructure. API and Application each have a `Features/Bookings/CreateBooking/` folder for UC-01.01. The API exposes `GET /health`.
+- Three xUnit projects under `tests/Services/Booking/` for domain unit tests, HTTP component tests, and architecture dependency checks. Setup updates `AlphaCarDetailing.sln` to use these projects and removes the obsolete solution entries.
+- A console project at `tools/AlphaCarDetailing.SeedGenerator/` that previews deterministic customer, vehicle, station, service, and staffing fixtures as JSON. SQL Server loading and the booking endpoint remain future work.
+- A local, Git-ignored `.env` for the API environment, listening URL, and seed. The projects use the existing `global.json`, `Directory.Build.props`, `Directory.Packages.props`, `.editorconfig`, and `.gitignore`.
+
+### Verification
+
+In a disposable checkout copy, the script scaffolded all eight projects. All eight test cases passed: three unit cases, one API health check, and four architecture cases. The seed generator build and full-solution build remain unverified because NuGet was unreachable and the two generator packages were absent from the local cache.
