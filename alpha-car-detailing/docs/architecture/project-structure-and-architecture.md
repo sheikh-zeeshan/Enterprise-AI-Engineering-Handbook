@@ -92,6 +92,24 @@ Keep the Harness outside the runtime dependency graph. It may run tests, inspect
 
 ## 4. Booking project and vertical slice layout
 
+### Phase 1 baseline to scaffold
+
+Use this layout for the SQL Server rebuild. The four Booking project boundaries follow ADR 0001. Each business operation has a feature folder inside the API and Application projects. ADR 0002 selects direct application service calls for the initial implementation.
+
+| Path under `alpha-car-detailing/` | Phase 1 responsibility |
+|---|---|
+| `src/Services/Booking/AlphaCarDetailing.Booking.Api/` | HTTP host and composition root. The first endpoint belongs in `Features/Bookings/CreateBooking/`. |
+| `src/Services/Booking/AlphaCarDetailing.Booking.Application/` | The `Features/Bookings/CreateBooking/` use case coordinates eligibility, price and reservations through ports. |
+| `src/Services/Booking/AlphaCarDetailing.Booking.Domain/` | Booking entities, value objects and invariants, independent of ASP.NET and EF Core. |
+| `src/Services/Booking/AlphaCarDetailing.Booking.Infrastructure/` | SQL Server mappings, persistence adapters and transaction handling. |
+| `tests/Services/Booking/` | `AlphaCarDetailing.Booking.Domain.Tests` and `AlphaCarDetailing.Booking.IntegrationTests`, with HTTP integration cases grouped by feature. |
+| `tools/AlphaCarDetailing.SeedGenerator/` | Manual baseline utility that loads synthetic reference data into the development database. |
+| `tools/AlphaCarDetailing.ProjectTracker/` | Planned standalone console for managing repository planning JSON. It can be built independently of Booking. |
+
+For the rebuild, `UC-01.01` creates a **confirmed** booking when the transaction successfully reserves staffed capacity. The earlier pending-booking scaffold and later messaging examples elsewhere in this document describe different stages. Use the [Phase 1 plan](../../../planning/Alpha-Phase-1-Plan.md) for the SQL baseline, first handoff and acceptance criteria.
+
+### Illustrative feature files and later extensions
+
 Each layer remains a project. Organize the API and Application by operation. Keep common domain rules with the aggregate and service-wide persistence with Infrastructure. The proposed `CreateBooking` and `GetBooking` folders are the first slice refactor. Add `ConfirmBooking` when the product defines that state transition.
 
 ```text
