@@ -1,3 +1,5 @@
+> **Historical archive:** Moved from the repository root on 12 December 2026. Retained for provenance, not as a separate active requirements baseline. The chapter body and its original policy classifications are preserved; reconciliation with excluded manuscript sources has not been performed.
+
 # Chapter 46 — Business Domain
 
 *Part VII — Alpha Car Detailing*

@@ -1,6 +1,6 @@
 # Alpha Car Detailing Project Structure and Architecture
 
-Architecture proposal for the .NET 10 companion to the *Enterprise AI Engineering Handbook*. The starting point is the Booking Service in `C:\AIHandbook\alpha-car-detailing`. The [chapter-to-code plan](<Chapter-to-Code Implementation Plan.md>) maps this project to the reader labs and their checkpoints.
+Architecture proposal for the .NET 10 companion to the *Enterprise AI Engineering Handbook*. The starting point is the Booking Service in `C:\AIHandbook\alpha-car-detailing`. The [chapter-to-code plan](../../../docs/plans/chapter-to-code-plan.md) maps this project to the reader labs and their checkpoints.
 
 ## 1. Architecture at three levels
 
@@ -216,7 +216,7 @@ The outbox pattern makes the Booking write and the obligation to publish atomic.
 
 The repository roadmap mentions Event Hubs. If the deployed Notifications workflow needs managed topic subscriptions, retries, and dead-letter handling, evaluate Azure Service Bus against those requirements. Consider Event Hubs for ingestion or a reporting event stream. Choose the broker in an ADR that documents retention, replay, ordering, operational cost, and local test parity. [Microsoft comparison of Azure messaging services](https://learn.microsoft.com/en-us/azure/service-bus-messaging/compare-messaging-services).
 
-From `alpha-car-detailing/`, the existing Booking baseline starts with these commands in PowerShell. Initial restore requires access to the configured package source. The [implementation plan](<Chapter-to-Code Implementation Plan.md#start-with-the-existing-booking-service>) records the prior restore blocker and the pending smoke test.
+From `alpha-car-detailing/`, the existing Booking baseline starts with these commands in PowerShell. Initial restore requires access to the configured package source. The [implementation plan](../../../docs/plans/chapter-to-code-plan.md#start-with-the-existing-booking-service) records the prior restore blocker and the pending smoke test.
 
 ```powershell
 dotnet restore AlphaCarDetailing.sln

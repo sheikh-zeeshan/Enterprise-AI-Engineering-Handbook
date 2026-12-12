@@ -2,6 +2,8 @@
 
 This roadmap organizes the handbook as an iterative publishing and engineering program. Dates are assigned only when maintainers approve a delivery schedule.
 
+This is a high-level milestone overview. The original checkboxes below are historical planning states, not a current verification report. The changelog records additions through Chapter 55; no checkbox is marked complete solely by this consolidation. Use the [consolidated chapter plan and status tracker](docs/plans/chapter-to-code-plan.md) for detailed deliverables and evidence. The [December alternative draft](docs/plans/chapter-development-plan.md) remains pending review.
+
 ## Phase 0 — Repository Foundation
 
 **Status: In progress**
@@ -73,7 +75,7 @@ This roadmap organizes the handbook as an iterative publishing and engineering p
 
 ## Phase 7 — Alpha Car Detailing Reference System
 
-- [ ] Chapters 46–54
+- [ ] Chapters 46–55
 - [ ] Business domain and bounded contexts
 - [ ] Solution and deployment architecture
 - [ ] .NET 10 Clean Architecture services
@@ -94,4 +96,4 @@ This roadmap organizes the handbook as an iterative publishing and engineering p
 
 ## Immediate Next Milestone
 
-Produce and review the professional first draft of `book/01-the-evolution-of-software-development.md`, including its diagrams and Alpha Car Detailing narrative.
+Reconcile current publication and companion verification status against retained evidence, then select the next milestone from the consolidated plan. The earlier Chapter 1 first-draft objective is historical; this overview does not set a new business scope or architecture.

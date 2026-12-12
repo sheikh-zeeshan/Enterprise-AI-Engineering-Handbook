@@ -12,6 +12,8 @@ It follows the confirmed stack, not the old .NET 10/SQLite scaffold. Where the b
 
 ---
 
+> **Consolidation status (12 December 2026):** This document remains a separate alternative draft awaiting review. Its existing proposals are preserved, including unresolved alternatives; this consolidation does not approve the runtime, architecture or reset strategy. References now point to canonical documentation locations. Working-tree observations in this dated draft remain historical.
+
 ## 1. How to read this plan
 
 ### 1.1 Two milestone tracks
@@ -20,9 +22,9 @@ The repo has two milestone schemes. This plan keeps both and uses a prefix so th
 
 | Prefix | Source | What it tracks |
 |---|---|---|
-| **Book M0–M5** | `Chapter-to-Code Implementation Plan.md` | Chapter groups 1–7, 8–11, 12–21, 22–28, 29–35, 36–45 |
+| **Book M0–M5** | `docs/plans/chapter-to-code-plan.md` | Chapter groups 1–7, 8–11, 12–21, 22–28, 29–35, 36–45 |
 | **Book M6** | *New in this plan* | Chapters 46–55 (Part VII). The existing plan stops at 45 |
-| **App M0–M15** | `DEVELOPMENT-START-GUIDE.md` | Business phases 1–15 from `Alpha-Car-Detailing-Business-Requirements.md` §8 |
+| **App M0–M15** | `alpha-car-detailing/DEVELOPMENT-START-GUIDE.md` | Business phases 1–15 from `alpha-car-detailing/docs/business/Alpha-Car-Detailing-Business-Requirements.md` §8 |
 
 ### 1.2 Milestone map at a glance
 
@@ -73,7 +75,7 @@ The App order differs from the start guide in two places, on purpose, because th
 
 The old code is months old and you plan to delete it. Nothing in this plan touches the repo until you say so. When you do:
 
-1. Commit the untracked files first: `Alpha-Car-Detailing-Business-Requirements.md`, `DEVELOPMENT-START-GUIDE.md`, `repository-discovery.md`, `prompts/tasks/repository-discovery.md`. Tag the current state `legacy/pre-reset` so the old scaffold stays recoverable.
+1. Commit the untracked files first: `alpha-car-detailing/docs/business/Alpha-Car-Detailing-Business-Requirements.md`, `alpha-car-detailing/DEVELOPMENT-START-GUIDE.md`, `prompts/tasks/repository-discovery.md`, `prompts/tasks/repository-discovery.md`. Tag the current state `legacy/pre-reset` so the old scaffold stays recoverable.
 2. Delete `alpha-car-detailing/src/`, `alpha-car-detailing/tests/`, the old `AlphaCarDetailing.sln`, `.vs/`, `.idea/`, and generated `bin/`/`obj/` and local SQLite files.
 3. Keep `alpha-car-detailing/docs/`, `instructions/`, `skills/`, `scripts/` and the ADRs. They are rewritten chapter by chapter below, not thrown away.
 4. Delete the nested `alpha-car-detailing/.github/workflows/build.yml` only after the root CI workflow replaces it (Ch 04).

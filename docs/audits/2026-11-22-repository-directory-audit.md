@@ -1,3 +1,5 @@
+> **Historical audit:** Findings and execution results below describe 22 November 2026, not a fresh verification. Former filenames are retained as historical evidence; current locations are indexed in the [repository README](../../README.md).
+
 # Repository directory and companion-code audit
 
 Reviewed: 22 November 2026. Repository: `C:\AIHandbook`. Source revision at review: `82baa72`.
@@ -161,7 +163,7 @@ These file-level findings explain why some directories look out of date. Retain 
 | --- | --- | --- |
 | `README.md` | Current Status still names Chapter 1's first draft as the next milestone; Local Setup uses the previous `C:\ZeeWork\...` path. | **Update.** Distinguish manuscript completion from companion implementation. |
 | `ROADMAP.md` | Immediate milestone remains Chapter 1; chapter ranges stop at 54 and do not reflect the current manuscript set. Checkboxes do not establish verified code delivery. | **Update.** Separate editorial review status and implementation milestones. |
-| `REPOSITORY-STRUCTURE.md` | Describes the initial tree and omits current planning and application engineering assets. | **Update.** Link to the maintained directory inventory. |
+| [REPOSITORY-STRUCTURE.md](../../README.md) | Describes the initial tree and omits current planning and application engineering assets. | **Update.** Link to the maintained directory inventory. |
 | `harness/README.md` | Describes intended Harness responsibilities without distinguishing the current scaffolding from implemented behavior. | **Update.** State which runner/stages/checks actually exist. |
 | `harness/search/steering-note.md` | Objective is repository bootstrap and Chapter 1 review. | **Update or archive as historical mission**, with a new explicitly owned current mission. Do not silently treat it as application instructions. |
 | `alpha-car-detailing/README.md` | Still describes all contents as planned despite an implemented Booking slice. | **Update/consolidate** into the canonical application entry point. |
@@ -170,8 +172,8 @@ These file-level findings explain why some directories look out of date. Retain 
 | `alpha-car-detailing/alpha-car-detailing-file-list.txt` | Static list contains `/mnt/data/Enterprise-AI-Engineering-Handbook/...` absolute paths from another environment. | **Delete candidate or regenerate** as portable relative paths. The project discovery script is a better live inventory. |
 | `alpha-car-detailing/.github/workflows/build.yml` | Nested workflow location and app-relative commands are incompatible with using it directly as this monorepo's root workflow. | **Move/adapt** into root `.github/workflows/` with explicit app working directory and applicable paths. Keep Copilot instructions under the app. |
 | `alpha-car-detailing/scripts/build.ps1`, `scripts/test.ps1` | Bare dotnet commands depend on caller location; scripts do not explicitly inspect `$LASTEXITCODE`. | **Update.** Ensure a failed native command stops the workflow and returns failure to its caller. |
-| `Chapter Development Tracker.md`, `Chapter-to-Code Implementation Plan.md` | Useful current implementation plans. Their historical verification notes say restore/build/test/smoke remain open; the implementation plan also describes a quarterly fleet Steering Note that the current file does not contain. | **Keep and update evidence/context references.** This audit establishes local build/test/smoke results, but fresh restore is still blocked. Do not mark the whole M0 clean-checkout gate complete. |
-| `Alpha Car Detailing - Project Structure and Architecture.md` | Clearly distinguishes the current Booking implementation from a proposed architecture. | **Keep.** Future service directories shown here are not evidence those services exist. |
+| [Chapter Development Tracker.md](../plans/chapter-to-code-plan.md#chapter-status-and-completion-tracker), [Chapter-to-Code Implementation Plan.md](../plans/chapter-to-code-plan.md) | Useful current implementation plans. Their historical verification notes say restore/build/test/smoke remain open; the implementation plan also describes a quarterly fleet Steering Note that the current file does not contain. | **Keep and update evidence/context references.** This audit establishes local build/test/smoke results, but fresh restore is still blocked. Do not mark the whole M0 clean-checkout gate complete. |
+| [Alpha Car Detailing - Project Structure and Architecture.md](../../alpha-car-detailing/docs/architecture/project-structure-and-architecture.md) | Clearly distinguishes the current Booking implementation from a proposed architecture. | **Keep.** Future service directories shown here are not evidence those services exist. |
 | `notest.txt` | Loose instruction-layering notes outside the approved Instruction/reference structure. | **Review then delete candidate**, or move vetted content into an owned reference document. Do not treat as active repository Instructions. |
 | `Create handbook repository starter kit.ps1` | Already modified before the audit. Its current content includes git add/commit/push commands rather than directory creation. | **Preserve the user's working change.** Review/rename/archive separately; do not execute as setup or include in automatic cleanup. |
 
@@ -212,7 +214,7 @@ node harness/scripts/export-diagrams.cjs --check
 node --test harness/scripts/export-diagrams.test.cjs
 ```
 
-Local evidence: [HTTP smoke results](../build/repository-audit/smoke-results.json) and TRX files under `build/repository-audit/tests/`. These generated files are ignored by Git and are not durable publication assets. Historical chapter-lab result files were inspected for retention decisions, not rerun or accepted as current verification of those labs.
+Local evidence: [HTTP smoke results](../../build/repository-audit/smoke-results.json) and TRX files under `build/repository-audit/tests/`. These generated files are ignored by Git and are not durable publication assets. Historical chapter-lab result files were inspected for retention decisions, not rerun or accepted as current verification of those labs.
 
 ## Recommended next work
 

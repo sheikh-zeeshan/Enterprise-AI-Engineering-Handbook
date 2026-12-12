@@ -8,6 +8,7 @@ The project follows the principles of [Keep a Changelog](https://keepachangelog.
 
 ### Added
 
+- Markdown maintenance guide in the root README covering document ownership, update triggers and related files to check.
 - Shared chapter diagram export pipeline, generated Mermaid sources and SVGs, hash-based asset validation, and publication Markdown with SVG references.
 
 - Chapter 55, Enterprise Harness Fleet, covering team-owned Harnesses, the Fleet control plane, Population, isolated execution, evidence and approvals, safe recovery, contextualized Metrics and costs, governed learning, and staged version rollout, with six diagrams and a synthetic management lab.
@@ -23,7 +24,8 @@ The project follows the principles of [Keep a Changelog](https://keepachangelog.
 
 ### Changed
 
-- None.
+- Consolidated root Markdown from fourteen files to README, CONTRIBUTING, CHANGELOG and ROADMAP. Combined the chapter delivery plan, tracker and artifact checklist under docs/plans; moved business and architecture documentation beside the application; retained the November audit and root Chapter 46 as historical records.
+- Removed duplicate root start-guide and repository-discovery copies, updated references outside book/ and planning/, and retained the December development plan as a separate draft. No business or architecture decisions changed.
 
 ### Fixed
 

@@ -1028,7 +1028,7 @@ The baseline is concrete enough for companion application development. The five-
 - User-specified decisions: maximum 50 vehicles per corporate booking; simultaneous station capacity of 5 cars.
 - Analyst extension: detailed operating assumptions, domain entities, policy IDs, acceptance tests and phase dependencies in this document. No actual station operations, production database or complete chapter source files were independently audited. This is a logical requirements specification, not SQL DDL or completed implementation.
 
-Proposed repository location: `alpha-car-detailing/docs/business/Alpha-Car-Detailing-Business-Requirements.md` (copy into the handbook repository after review). Maintain changes via pull requests, update requirement IDs without reusing retired identifiers, and link acceptance tests and architecture decisions. Treat the approved revision as governed business knowledge for Instructions, Skills, Prompts and Harness runs.
+Proposed repository location: `alpha-car-detailing/docs/business/Alpha-Car-Detailing-Business-Requirements.md` (canonical file location after the approved documentation consolidation). Maintain changes via pull requests, update requirement IDs without reusing retired identifiers, and link acceptance tests and architecture decisions. Treat the approved revision as governed business knowledge for Instructions, Skills, Prompts and Harness runs.
 
 ---
 
