@@ -1,5 +1,9 @@
 # Alpha Car Detailing commit history
 
+## 2026-12-13 — Model the Phase 1 Booking database
+
+Added SQL Server migration 001 and its pre-booking verification script for individual booking, account-scoped retrieval, cancellation and rescheduling. Proposed ADRs 0003 and 0004 for schema ownership and atomic staffed-slot reservations. Updated the scaffold and its architecture test for the current .slnx solution. Release build and eight tests passed. Both SQL scripts passed syntax validation; live migration evidence is pending.
+
 ## 2026-12-13 — Flatten the Booking project layout
 
 The four Booking layers now live in `src/Booking/` and their three test projects live in `tests/Booking/`. The solution folders, scaffold, test references, and handbook examples follow the same convention.

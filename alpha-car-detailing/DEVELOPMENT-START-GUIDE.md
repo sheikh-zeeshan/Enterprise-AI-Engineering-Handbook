@@ -107,6 +107,8 @@ For a domain/schema and one use case, do these steps in order:
 
 ### First Booking database slice
 
+Use the [Phase 1 SQL Server model and verification guide](database/README.md) for the physical tables, use-case mapping, and migration commands.
+
 For `UC-01.01`, start with the minimum `booking` records and references needed to create, persist, read, cancel, and reschedule one individual vehicle booking. Seed an active customer account, vehicle, station, compatible service, bay/staff availability, and trusted local actor. Keep ownership clear: Booking stores customer/vehicle/service/station identifiers and required booking snapshots; Customer, Catalog, and Station own their master data. Add capacity reservation in this first executable confirmation as required by the business baseline; do not build every later entitlement, credit, billing, or reporting table now.
 
 The broader logical relational model in `alpha-car-detailing/docs/business/Alpha-Car-Detailing-Business-Requirements.md` is a target/reference model, not a requirement to create every table in the first migration.

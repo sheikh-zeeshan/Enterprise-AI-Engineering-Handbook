@@ -10,6 +10,21 @@
 | B. First booking accepted | The agent delivers `POST /api/bookings`. You book one seeded vehicle, replay the request, and demonstrate that a competing request cannot occupy the same capacity. |
 | C. Phase 1 accepted | An authorized actor can view and amend an appointment. Release, replacement, history, and protection against cross-account access are verified on the accepted revision. |
 
+## Current Phase 1 handoff — December 13, 2026
+
+The legacy reset and .NET scaffolding are complete (P1-01 and P1-03). The solution contains four Booking layers, three xUnit projects, and SeedGenerator. The API exposes its health endpoint. All three business use cases still require implementation.
+
+| Work item | Current evidence | Remaining work |
+|---|---|---|
+| P1-02, P1-05 | Versioned SQL Server DDL, a read-only baseline verification script and two proposed ADRs are available. | Review the contract and ADRs, apply revision 001 on a new development database, rerun it, and record the verification result. |
+| P1-04, P1-06–08 | Release build and eight scaffold tests pass. SeedGenerator emits a deterministic JSON preview. | Finish repeatable build/format/failure checks, apply seed data twice, run SQL integration checks in CI, and align repository guidance. |
+| P1-09–11 | The manual scaffold is available for a harness handoff. | Connect the runner, execute a recorded rehearsal and accept checkpoint A. |
+| P1-12–15 | The create contract and acceptance matrix are documented. | Implement and prove UC-01.01, including concurrency, rollback and replay, then accept checkpoint B. |
+| P1-16–19 | The schema supports account-scoped reads and linked appointment replacements. | Implement UC-01.02 and UC-01.03, verify all three against SQL Server, and accept checkpoint C. |
+| P1-20 | ProjectTracker is a separate planning utility. | Build it independently of the Booking handoff. |
+
+[Database setup and use-case mapping](../alpha-car-detailing/database/README.md) · [Schema ownership ADR](../alpha-car-detailing/docs/adr/0003-phase-1-sql-server-and-schema-ownership.md) · [Booking transactions ADR](../alpha-car-detailing/docs/adr/0004-atomic-booking-and-slot-reservations.md)
+
 ## Where to start
 
 1. Use the [Booking project and vertical slice layout, section 4](../alpha-car-detailing/docs/architecture/project-structure-and-architecture.md#4-booking-project-and-vertical-slice-layout) for project names, feature folders and dependency direction. Its descriptions of the old SQLite scaffold and future services are historical and future context. For the rebuild, follow the Phase 1 SQL Server model and confirmed-booking behavior below.
@@ -53,7 +68,7 @@ Start each task at **To do**. The “Ready after” column describes dependencie
 Work from `C:\AIHandbook\alpha-car-detailing` so `global.json` selects the intended SDK. The existing pin allows a .NET 10 feature-band roll-forward. Keep the existing `.sln` format for continuity. After your reset, run `dotnet --version` and use the following PowerShell scaffold sequence for missing projects in a clean target. Run the solution creation command only when recreating the solution itself.
 
 ```powershell
-dotnet new sln -n AlphaCarDetailing --format sln
+dotnet new sln -n AlphaCarDetailing --format slnx
 $booking = 'src/Booking'
 $tests = 'tests/Booking'
 $name = 'AlphaCarDetailing.Booking'
@@ -62,18 +77,19 @@ foreach ($layer in 'Domain', 'Application', 'Infrastructure') {
     dotnet new classlib -f net10.0 -n "$name.$layer" -o "$booking/$name.$layer" --no-restore
 }
 dotnet new console -f net10.0 -n AlphaCarDetailing.SeedGenerator -o tools/AlphaCarDetailing.SeedGenerator --no-restore
-dotnet new xunit -f net10.0 -n "$name.Domain.Tests" -o "$tests/$name.Domain.Tests" --no-restore
-dotnet new xunit -f net10.0 -n "$name.IntegrationTests" -o "$tests/$name.IntegrationTests" --no-restore
+foreach ($suite in 'UnitTests', 'ComponentTests', 'ArchitectureTests') {
+    dotnet new xunit -f net10.0 -n "$name.$suite" -o "$tests/$name.$suite" --no-restore
+}
 Get-ChildItem $booking, $tests, tools/AlphaCarDetailing.SeedGenerator -Recurse -Filter *.csproj |
-    ForEach-Object { dotnet sln AlphaCarDetailing.sln add $_.FullName }
-dotnet sln AlphaCarDetailing.sln list
+    ForEach-Object { dotnet sln AlphaCarDetailing.slnx add $_.FullName }
+dotnet sln AlphaCarDetailing.slnx list
 ```
 
 Wire project references with `dotnet add <consumer.csproj> reference <dependency.csproj>`. Application references Domain. Infrastructure references Application and the Domain types it maps. API references Application and Infrastructure for composition. Domain tests reference Domain. Integration tests reference API and fixture setup as needed. The seed console can reuse Infrastructure's reference-data mappings. Keep EF Core and ASP.NET outside Domain. Use direct application services throughout Phase 1.
 
 Review `Directory.Build.props`, `Directory.Packages.props`, `.editorconfig`, and `global.json` against the generated projects. Retain nullable checks, analyzers, warnings as errors, and central package versions. Move template-generated package versions into the central file before restore. Select compatible EF Core SQL Server, migration tooling, test, Bogus, and Spectre.Console versions. Remove legacy SQLite dependencies after checking their callers. Document the local connection setting and keep machine credentials outside source control.
 
-For **P1-04/P1-07**, publish one working local command sequence for restore, Release build, format verification, and tests. For example, use `dotnet restore AlphaCarDetailing.sln`, `dotnet build AlphaCarDetailing.sln -c Release --no-restore`, `dotnet format AlphaCarDetailing.sln --verify-no-changes --no-restore`, and `dotnet test AlphaCarDetailing.sln -c Release --no-build --logger trx`. Align the existing PowerShell wrappers with those commands and propagate native command failures. Put the active CI workflow under the **repository root** `.github/workflows/`, set its working directory to `alpha-car-detailing`, and provision a disposable SQL Server for relational checks. The current workflow file is nested inside the companion folder.
+For **P1-04/P1-07**, publish one working local command sequence for restore, Release build, format verification, and tests. For example, use `dotnet restore AlphaCarDetailing.slnx`, `dotnet build AlphaCarDetailing.slnx -c Release --no-restore`, `dotnet format AlphaCarDetailing.slnx --verify-no-changes --no-restore`, and `dotnet test AlphaCarDetailing.slnx -c Release --no-build --logger trx`. Align the existing PowerShell wrappers with those commands and propagate native command failures. Put the active CI workflow under the **repository root** `.github/workflows/`, set its working directory to `alpha-car-detailing`, and provision a disposable SQL Server for relational checks. The current workflow file is nested inside the companion folder.
 
 ### Data and fixtures for the handoff
 

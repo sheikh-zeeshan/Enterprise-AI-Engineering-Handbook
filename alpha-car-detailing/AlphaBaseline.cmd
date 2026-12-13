@@ -37,7 +37,7 @@ foreach ($file in 'global.json','Directory.Build.props','Directory.Packages.prop
 $sdk = & dotnet --version
 if ($LASTEXITCODE -ne 0 -or $sdk -notmatch '^10\.') { throw 'Install the .NET 10 SDK selected by global.json.' }
 
-$solution = 'AlphaCarDetailing.sln'
+$solution = 'AlphaCarDetailing.slnx'
 $prefix = 'AlphaCarDetailing.Booking'
 $services = 'src/Booking'
 $tests = 'tests/Booking'
@@ -236,7 +236,7 @@ public class LayerDependencyTests
     public void Booking_project_references_follow_the_layer_rules(string layer, string allowedLayers)
     {
         var root = new DirectoryInfo(AppContext.BaseDirectory);
-        while (root != null && !File.Exists(Path.Combine(root.FullName, "AlphaCarDetailing.sln")))
+        while (root != null && !File.Exists(Path.Combine(root.FullName, "AlphaCarDetailing.slnx")))
         {
             root = root.Parent;
         }
@@ -297,7 +297,7 @@ finally {
     }
 }
 
-if (!(Test-Path -LiteralPath $solution)) { Invoke-DotNet new sln -n AlphaCarDetailing --format sln }
+if (!(Test-Path -LiteralPath $solution)) { Invoke-DotNet new sln -n AlphaCarDetailing --format slnx }
 # Retire only the three obsolete draft entries. Their old test sources stay on disk.
 $members = & dotnet sln $solution list
 if ($LASTEXITCODE -ne 0) { throw "Could not list $solution." }

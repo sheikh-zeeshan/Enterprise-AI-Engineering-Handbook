@@ -4,56 +4,56 @@
     "name": "P1-01 · Manual · You · Inventory and reset the legacy implementation",
     "detail": "Record the starting commit and working tree. Identify old source, tests, solution references and disposable local data. Preserve wanted changes and requirement coverage, perform your scoped reset, and record the diff.",
     "dep": "Start",
-    "notes": "",
-    "status": 0
+    "notes": "2026-12-13: Legacy reset recorded in 9e69eed and fd1ea1f (starting revision c5421c6); see alpha-car-detailing/commithistory.md.",
+    "status": 3
   },
   {
     "type": 1,
     "name": "P1-02 · Manual · You · Approve the first contract and database ownership",
     "detail": "Record SQL Server local setup, schema owners, trusted actor, booking request and outcomes, and requirement-to-test examples. Confirm the first handoff covers UC-01.01.",
     "dep": "P1-01",
-    "notes": "",
-    "status": 0
+    "notes": "Retail schema ownership and transaction design are documented in ADR 0003 and ADR 0004 (proposed). Owner review of the local actor, request/outcomes and amendment policy is pending.",
+    "status": 1
   },
   {
     "type": 1,
     "name": "P1-03 · Manual · You · Scaffold the solution with the .NET CLI",
     "detail": "The solution lists Booking.Api, Application, Domain, Infrastructure, SeedGenerator, and the unit and integration test projects. Project references follow the layer rules below.",
     "dep": "P1-02",
-    "notes": "",
-    "status": 0
+    "notes": "2026-12-13: Baseline created by the owner. At 061935b plus the working-tree .slnx lookup fix, the solution lists eight projects. Release build passed with zero warnings/errors; 3 unit, 1 HTTP component and 4 architecture cases passed.",
+    "status": 3
   },
   {
     "type": 1,
     "name": "P1-04 · Manual · You · Establish build rules and repeatable checks",
     "detail": "SDK and package versions resolve, Release restore/build/format checks pass from the documented directory, and a failing command returns a failing process exit code.",
     "dep": "P1-03",
-    "notes": "",
-    "status": 0
+    "notes": "Release restore/build passed using the local package cache. Format verification could not connect to the MSBuild host named pipe in this environment. Record successful format and repeatable command exit-code evidence.",
+    "status": 1
   },
   {
     "type": 1,
     "name": "P1-05 · Manual · You · Create the baseline SQL Server model manually",
     "detail": "Check in the reviewed DDL or migration for the customer, catalog, station and minimum booking structures. Apply it to an empty database, record its revision, and verify keys, constraints and empty booking tables before seeding.",
     "dep": "P1-02, P1-04",
-    "notes": "",
-    "status": 0
+    "notes": "Migration 001 and the read-only verification script are in alpha-car-detailing/database. Both passed Microsoft T-SQL syntax validation. Owner review, recorded revision and apply/reapply evidence from a fresh SQL Server database are pending.",
+    "status": 1
   },
   {
     "type": 1,
     "name": "P1-06 · Manual · You · Build the deterministic seed console",
     "detail": "Bogus and Spectre.Console generate the approved scenario. Dry run writes nothing. Two applications yield the same fixture IDs, counts, relationships, and time window.",
     "dep": "P1-05",
-    "notes": "",
-    "status": 0
+    "notes": "SeedGenerator builds and emits JSON fixtures. Implement deterministic SQL application, a complete staffed profile and repeat-seed checks.",
+    "status": 1
   },
   {
     "type": 1,
     "name": "P1-07 · Manual · You · Prove the scaffold and test pipeline",
     "detail": "A real API startup smoke test, a dependency-direction check, and a SQL Server migration/seed integration check execute locally. A PR workflow runs the applicable checks from the companion directory. Record counts and failed-check behavior.",
     "dep": "P1-04, P1-06",
-    "notes": "",
-    "status": 0
+    "notes": "Three unit, one API health and four architecture tests passed. SQL migration/seed integration and PR gate evidence remain open.",
+    "status": 1
   },
   {
     "type": 1,

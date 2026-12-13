@@ -13,7 +13,7 @@ public class LayerDependencyTests
     public void Booking_project_references_follow_the_layer_rules(string layer, string allowedLayers)
     {
         var root = new DirectoryInfo(AppContext.BaseDirectory);
-        while (root != null && !File.Exists(Path.Combine(root.FullName, "AlphaCarDetailing.sln")))
+        while (root != null && !File.Exists(Path.Combine(root.FullName, "AlphaCarDetailing.slnx")))
         {
             root = root.Parent;
         }
