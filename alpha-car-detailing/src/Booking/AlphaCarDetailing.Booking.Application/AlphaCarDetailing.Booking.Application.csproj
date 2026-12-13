@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../AlphaCarDetailing.Booking.Domain/AlphaCarDetailing.Booking.Domain.csproj" />
+  </ItemGroup>
+</Project>
