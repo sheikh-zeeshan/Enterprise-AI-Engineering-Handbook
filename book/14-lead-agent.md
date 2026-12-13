@@ -2619,7 +2619,7 @@ The handbook has already established the Harness as the automation layer around 
 
 ### 7.1 Scenario
 
-The fleet-booking walkthrough in Sections 7–10 models a future Alpha Car Detailing increment. The checked-in sample exposes the Booking API through `BookingEndpoints.cs` under `src/Services/Booking/AlphaCarDetailing.Booking.Api/Endpoints/`. Fleet eligibility, the transactional outbox, additional gate scripts, run records, and the results below are scenario assumptions. Code blocks that describe those interfaces are examples for a Harness implementation.
+The fleet-booking walkthrough in Sections 7–10 models a future Alpha Car Detailing increment. The checked-in sample exposes the Booking API through `BookingEndpoints.cs` under `src/Booking/AlphaCarDetailing.Booking.Api/Endpoints/`. Fleet eligibility, the transactional outbox, additional gate scripts, run records, and the results below are scenario assumptions. Code blocks that describe those interfaces are examples for a Harness implementation.
 
 The Alpha Car Detailing team receives the following engineering goal:
 
@@ -5052,8 +5052,8 @@ It should not begin implementation merely because Claude Code has file-editing c
 During the Lead session, Claude may inspect:
 
 ```text
-src/Services/Booking/
-tests/Services/Booking/
+src/Booking/
+tests/Booking/
 instructions/
 skills/
 steering/fleet-booking.md
@@ -5083,7 +5083,7 @@ For example:
 
 Evidence:
 
-`src/Services/Booking/AlphaCarDetailing.Booking.Api/Endpoints/BookingEndpoints.cs`
+`src/Booking/AlphaCarDetailing.Booking.Api/Endpoints/BookingEndpoints.cs`
 
 The existing public endpoint is:
 
@@ -5093,7 +5093,7 @@ POST /api/bookings
 
 Evidence:
 
-`src/Services/Booking/AlphaCarDetailing.Booking.Domain/Booking.cs`
+`src/Booking/AlphaCarDetailing.Booking.Domain/Booking.cs`
 
 The Booking aggregate already owns booking lifecycle behavior.
 
@@ -5110,7 +5110,7 @@ outbox.
 
 Evidence:
 
-`tests/Services/Booking/AlphaCarDetailing.Booking.ContractTests/`
+`tests/Booking/AlphaCarDetailing.Booking.ContractTests/`
 
 Existing contract tests protect POST /api/bookings.
 ```
@@ -6939,7 +6939,7 @@ A Domain-specific instruction might define:
 
 ```markdown
 ---
-applyTo: "src/Services/Booking/AlphaCarDetailing.Booking.Domain/**/*.cs"
+applyTo: "src/Booking/AlphaCarDetailing.Booking.Domain/**/*.cs"
 ---
 
 # Domain Instructions
@@ -8425,9 +8425,8 @@ alpha-car-detailing/
 ├── AGENTS.md
 │
 └── src/
-    └── Services/
-        └── Booking/
-            └── AGENTS.md
+    └── Booking/
+        └── AGENTS.md
 ```
 
 The root file might establish global architecture.
@@ -8590,8 +8589,8 @@ The Harness should still separate them.
 The Lead Agent may inspect:
 
 ```text
-src/Services/Booking/
-tests/Services/Booking/
+src/Booking/
+tests/Booking/
 AGENTS.md
 skills/
 steering/fleet-booking.md
@@ -8616,7 +8615,7 @@ The resulting Repository Intelligence might be:
 Evidence:
 
 Booking aggregate:
-src/Services/Booking/AlphaCarDetailing.Booking.Domain/Booking.cs
+src/Booking/AlphaCarDetailing.Booking.Domain/Booking.cs
 
 Existing API:
 POST /api/bookings

@@ -19,7 +19,7 @@ public class LayerDependencyTests
         }
 
         Assert.NotNull(root);
-        var services = Path.Combine(root.FullName, "src", "Services", "Booking");
+        var services = Path.Combine(root.FullName, "src", "Booking");
         string ProjectPath(string name) => Path.Combine(services,
             $"AlphaCarDetailing.Booking.{name}", $"AlphaCarDetailing.Booking.{name}.csproj");
         var path = ProjectPath(layer);

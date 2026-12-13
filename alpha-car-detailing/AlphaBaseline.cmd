@@ -39,8 +39,8 @@ if ($LASTEXITCODE -ne 0 -or $sdk -notmatch '^10\.') { throw 'Install the .NET 10
 
 $solution = 'AlphaCarDetailing.sln'
 $prefix = 'AlphaCarDetailing.Booking'
-$services = 'src/Services/Booking'
-$tests = 'tests/Services/Booking'
+$services = 'src/Booking'
+$tests = 'tests/Booking'
 $apiProject = "$services/$prefix.Api/$prefix.Api.csproj"
 $seedName = 'AlphaCarDetailing.SeedGenerator'
 $seedProject = "tools/$seedName/$seedName.csproj"
@@ -129,7 +129,7 @@ $testPackages = @('Microsoft.NET.Test.Sdk','xunit','xunit.runner.visualstudio')
 $domainRef = "../$prefix.Domain/$prefix.Domain.csproj"
 $appRef = "../$prefix.Application/$prefix.Application.csproj"
 $infraRef = "../$prefix.Infrastructure/$prefix.Infrastructure.csproj"
-$testToService = "../../../../$services"
+$testToService = "../../../$services"
 if (Test-Path -LiteralPath 'src/BuildingBlocks/AlphaCarDetailing.BuildingBlocks.Domain') {
     throw 'This checkout still contains the old Booking implementation. Run create in the prepared companion checkout.'
 }
@@ -242,7 +242,7 @@ public class LayerDependencyTests
         }
 
         Assert.NotNull(root);
-        var services = Path.Combine(root.FullName, "src", "Services", "Booking");
+        var services = Path.Combine(root.FullName, "src", "Booking");
         string ProjectPath(string name) => Path.Combine(services,
             $"AlphaCarDetailing.Booking.{name}", $"AlphaCarDetailing.Booking.{name}.csproj");
         var path = ProjectPath(layer);

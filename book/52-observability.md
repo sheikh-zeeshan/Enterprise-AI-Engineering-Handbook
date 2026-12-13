@@ -902,7 +902,7 @@ After applying and reviewing the proposed instrumentation, run the ordinary buil
 ```powershell
 dotnet build ./alpha-car-detailing/AlphaCarDetailing.sln
 dotnet test ./alpha-car-detailing/AlphaCarDetailing.sln --no-build
-dotnet run --project ./alpha-car-detailing/src/Services/Booking/AlphaCarDetailing.Booking.Api --no-launch-profile --urls http://127.0.0.1:5082
+dotnet run --project ./alpha-car-detailing/src/Booking/AlphaCarDetailing.Booking.Api --no-launch-profile --urls http://127.0.0.1:5082
 ```
 
 Use the solution filename present in the checkout if it differs. Configure the isolated OTLP destination before starting the instrumented process. From another PowerShell session, submit synthetic data:

@@ -1446,16 +1446,15 @@ alpha-car-detailing/
 │           └── ADR-014-booking-integration.md
 │
 ├── src/
-│   ├── Services/
-│   │   ├── Booking/
-│   │   │   ├── Booking.Domain/
-│   │   │   ├── Booking.Application/
-│   │   │   ├── Booking.Infrastructure/
-│   │   │   └── Booking.Api/
-│   │   │
-│   │   └── FleetManagement/
-│   │       ├── FleetManagement.Application/
-│   │       └── FleetManagement.Infrastructure/
+│   ├── Booking/
+│   │   ├── Booking.Domain/
+│   │   ├── Booking.Application/
+│   │   ├── Booking.Infrastructure/
+│   │   └── Booking.Api/
+│   │
+│   └── FleetManagement/
+│       ├── FleetManagement.Application/
+│       └── FleetManagement.Infrastructure/
 │
 ├── tests/
 │   ├── Booking.UnitTests/
@@ -2923,7 +2922,7 @@ A booking-specific instruction file could contain:
 
 ```yaml
 ---
-applyTo: "src/Services/Booking/**"
+applyTo: "src/Booking/**"
 ---
 
 # Booking Service Instructions
@@ -3250,7 +3249,7 @@ alpha-car-detailing/
 │   └── scripts/
 │
 └── src/
-    └── Services/
+    └── Booking/
 ```
 
 The architecture decision record defines the approved integration decision.
@@ -3344,7 +3343,7 @@ alpha-car-detailing/
 │           └── ADR-014-booking-integration.md
 │
 ├── src/
-│   └── Services/
+│   └── Booking/
 │
 └── harness/
 ```
@@ -3410,15 +3409,14 @@ alpha-car-detailing/
 ├── AGENTS.md
 │
 ├── src/
-│   └── Services/
-│       ├── Booking/
-│       │   └── AGENTS.md
-│       │
-│       ├── FleetManagement/
-│       │   └── AGENTS.md
-│       │
-│       └── Billing/
-│           └── AGENTS.md
+│   ├── Booking/
+│   │   └── AGENTS.md
+│   │
+│   ├── FleetManagement/
+│   │   └── AGENTS.md
+│   │
+│   └── Billing/
+│       └── AGENTS.md
 │
 └── tests/
     └── AGENTS.md
@@ -3430,7 +3428,7 @@ A service-specific file can provide additional guidance relevant to that service
 
 For example:
 
-`src/Services/Booking/AGENTS.md`
+`src/Booking/AGENTS.md`
 
 ```markdown
 # Booking Service Instructions
@@ -3961,7 +3959,7 @@ alpha-car-detailing/
 │   └── runs/
 │
 └── src/
-    └── Services/
+    └── Booking/
 ```
 
 Each component has a defined responsibility.

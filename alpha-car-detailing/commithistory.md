@@ -1,5 +1,9 @@
 # Alpha Car Detailing commit history
 
+## 2026-12-13 — Flatten the Booking project layout
+
+The four Booking layers now live in `src/Booking/` and their three test projects live in `tests/Booking/`. The solution folders, scaffold, test references, and handbook examples follow the same convention.
+
 ## 2026-12-12 — Prepare the .NET 10 Booking baseline
 
 **Status at handoff:** Uncommitted working-tree changes. The old source tree was removed. The replacement projects will be created in this checkout when the developer runs `.\AlphaBaseline.cmd create` from `alpha-car-detailing`.
@@ -12,8 +16,8 @@
 
 ### What the manual setup creates
 
-- Four Booking projects under `src/Services/Booking/` for API, Application, Domain, and Infrastructure. API and Application each have a `Features/Bookings/CreateBooking/` folder for UC-01.01. The API exposes `GET /health`.
-- Three xUnit projects under `tests/Services/Booking/` for domain unit tests, HTTP component tests, and architecture dependency checks. Setup updates `AlphaCarDetailing.sln` to use these projects and removes the obsolete solution entries.
+- Four Booking projects under `src/Booking/` for API, Application, Domain, and Infrastructure. API and Application each have a `Features/Bookings/CreateBooking/` folder for UC-01.01. The API exposes `GET /health`.
+- Three xUnit projects under `tests/Booking/` for domain unit tests, HTTP component tests, and architecture dependency checks. Setup updates `AlphaCarDetailing.sln` to use these projects and removes the obsolete solution entries.
 - A console project at `tools/AlphaCarDetailing.SeedGenerator/` that previews deterministic customer, vehicle, station, service, and staffing fixtures as JSON. SQL Server loading and the booking endpoint remain future work.
 - A local, Git-ignored `.env` for the API environment, listening URL, and seed. The projects use the existing `global.json`, `Directory.Build.props`, `Directory.Packages.props`, `.editorconfig`, and `.gitignore`.
 

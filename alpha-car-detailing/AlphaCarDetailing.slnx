@@ -1,0 +1,30 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path=".gitignore" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="global.json" />
+  </Folder>
+  <Folder Name="/src/" />
+  <Folder Name="/src/Booking/">
+    <Project Path="src/Booking/AlphaCarDetailing.Booking.Api/AlphaCarDetailing.Booking.Api.csproj" />
+    <Project Path="src/Booking/AlphaCarDetailing.Booking.Application/AlphaCarDetailing.Booking.Application.csproj" />
+    <Project Path="src/Booking/AlphaCarDetailing.Booking.Domain/AlphaCarDetailing.Booking.Domain.csproj" />
+    <Project Path="src/Booking/AlphaCarDetailing.Booking.Infrastructure/AlphaCarDetailing.Booking.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/" />
+  <Folder Name="/tests/Booking/">
+    <Project Path="tests/Booking/AlphaCarDetailing.Booking.ArchitectureTests/AlphaCarDetailing.Booking.ArchitectureTests.csproj" />
+    <Project Path="tests/Booking/AlphaCarDetailing.Booking.ComponentTests/AlphaCarDetailing.Booking.ComponentTests.csproj" />
+    <Project Path="tests/Booking/AlphaCarDetailing.Booking.UnitTests/AlphaCarDetailing.Booking.UnitTests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/AlphaCarDetailing.SeedGenerator/AlphaCarDetailing.SeedGenerator.csproj" />
+  </Folder>
+</Solution>

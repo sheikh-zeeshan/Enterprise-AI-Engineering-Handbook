@@ -1,5 +1,7 @@
 > **Historical audit:** Findings and execution results below describe 22 November 2026, not a fresh verification. Former filenames are retained as historical evidence; current locations are indexed in the [repository README](../../README.md).
 
+Booking paths in this audit use the December 13 layout. The findings describe the November 22 implementation.
+
 # Repository directory and companion-code audit
 
 Reviewed: 22 November 2026. Repository: `C:\AIHandbook`. Source revision at review: `82baa72`.
@@ -114,24 +116,22 @@ Paths below are relative to `alpha-car-detailing/`.
 | --- | --- | --- |
 | `src/BuildingBlocks/` | Container for shared low-level building blocks. | **Keep.** |
 | `src/BuildingBlocks/AlphaCarDetailing.BuildingBlocks.Domain/` | Entity, AggregateRoot, DomainException, and IDomainEvent primitives. | **Keep.** Compiles. Review the direct native SQLite package reference: the domain building blocks do not use persistence APIs. |
-| `src/Services/` | Container for service implementations. | **Keep.** Only Booking is implemented. |
-| `src/Services/Booking/` | Booking bounded-context implementation. | **Keep.** |
-| `src/Services/Booking/AlphaCarDetailing.Booking.Api/` | Composition root, HTTP routes, health endpoints, Swagger, and startup database creation. | **Keep; evolve.** Working local sample; no authentication/authorization. `EnsureCreatedAsync` is a local bootstrap, not a production migration strategy. |
-| `src/Services/Booking/AlphaCarDetailing.Booking.Api/Endpoints/` | Booking create/read HTTP handlers and domain-error mapping. | **Keep.** Create/read/400/404 paths passed the smoke check. |
-| `src/Services/Booking/AlphaCarDetailing.Booking.Api/Properties/` | Local launch profiles. | **Keep.** Development configuration. |
-| `src/Services/Booking/AlphaCarDetailing.Booking.Application/` | Use-case orchestration and dependency registration. | **Keep.** Direct application service is consistent with ADR 0002. Review the native SQLite package reference here too. |
-| `src/Services/Booking/AlphaCarDetailing.Booking.Application/Bookings/` | BookingService, requests, DTO, repository/service abstractions. | **Keep.** Creates and retrieves individual Bookings; not fleet orchestration. |
-| `src/Services/Booking/AlphaCarDetailing.Booking.Domain/` | Booking business model. | **Keep.** Review its unused persistence-related package reference. |
-| `src/Services/Booking/AlphaCarDetailing.Booking.Domain/Bookings/` | Aggregate, ID, status, and registration-number value object. | **Keep.** Validates required fields and future scheduling, normalizes values, and creates Pending bookings. No full lifecycle or capacity logic. |
-| `src/Services/Booking/AlphaCarDetailing.Booking.Domain/Bookings/Events/` | BookingCreatedDomainEvent. | **Keep.** Local event recording exists; dispatch/outbox/integration delivery does not. |
-| `src/Services/Booking/AlphaCarDetailing.Booking.Infrastructure/` | Persistence implementation and dependency registration. | **Keep.** EF Core/SQLite is intentional for the baseline. |
-| `src/Services/Booking/AlphaCarDetailing.Booking.Infrastructure/Persistence/` | BookingDbContext. | **Keep.** |
-| `src/Services/Booking/AlphaCarDetailing.Booking.Infrastructure/Persistence/Configurations/` | EF Core aggregate/value-object mapping. | **Keep.** SQLite create and readback worked. |
-| `src/Services/Booking/AlphaCarDetailing.Booking.Infrastructure/Persistence/Repositories/` | IBookingRepository implementation. | **Keep.** |
-| `tests/Services/` | Container for service-level tests. | **Keep.** |
-| `tests/Services/Booking/` | Container for Booking test projects. | **Keep.** |
-| `tests/Services/Booking/AlphaCarDetailing.Booking.Domain.Tests/` | Tests Pending creation/event recording and rejection of past scheduling. | **Keep.** Two tests passed. |
-| `tests/Services/Booking/AlphaCarDetailing.Booking.IntegrationTests/` | API integration test using WebApplicationFactory. | **Keep and improve isolation.** One POST test passed. It uses the app's configured file-backed database rather than a per-test disposable database. |
+| `src/Booking/` | Booking bounded-context implementation. | **Keep.** |
+| `src/Booking/AlphaCarDetailing.Booking.Api/` | Composition root, HTTP routes, health endpoints, Swagger, and startup database creation. | **Keep; evolve.** Working local sample; no authentication/authorization. `EnsureCreatedAsync` is a local bootstrap, not a production migration strategy. |
+| `src/Booking/AlphaCarDetailing.Booking.Api/Endpoints/` | Booking create/read HTTP handlers and domain-error mapping. | **Keep.** Create/read/400/404 paths passed the smoke check. |
+| `src/Booking/AlphaCarDetailing.Booking.Api/Properties/` | Local launch profiles. | **Keep.** Development configuration. |
+| `src/Booking/AlphaCarDetailing.Booking.Application/` | Use-case orchestration and dependency registration. | **Keep.** Direct application service is consistent with ADR 0002. Review the native SQLite package reference here too. |
+| `src/Booking/AlphaCarDetailing.Booking.Application/Bookings/` | BookingService, requests, DTO, repository/service abstractions. | **Keep.** Creates and retrieves individual Bookings; not fleet orchestration. |
+| `src/Booking/AlphaCarDetailing.Booking.Domain/` | Booking business model. | **Keep.** Review its unused persistence-related package reference. |
+| `src/Booking/AlphaCarDetailing.Booking.Domain/Bookings/` | Aggregate, ID, status, and registration-number value object. | **Keep.** Validates required fields and future scheduling, normalizes values, and creates Pending bookings. No full lifecycle or capacity logic. |
+| `src/Booking/AlphaCarDetailing.Booking.Domain/Bookings/Events/` | BookingCreatedDomainEvent. | **Keep.** Local event recording exists; dispatch/outbox/integration delivery does not. |
+| `src/Booking/AlphaCarDetailing.Booking.Infrastructure/` | Persistence implementation and dependency registration. | **Keep.** EF Core/SQLite is intentional for the baseline. |
+| `src/Booking/AlphaCarDetailing.Booking.Infrastructure/Persistence/` | BookingDbContext. | **Keep.** |
+| `src/Booking/AlphaCarDetailing.Booking.Infrastructure/Persistence/Configurations/` | EF Core aggregate/value-object mapping. | **Keep.** SQLite create and readback worked. |
+| `src/Booking/AlphaCarDetailing.Booking.Infrastructure/Persistence/Repositories/` | IBookingRepository implementation. | **Keep.** |
+| `tests/Booking/` | Container for Booking test projects. | **Keep.** |
+| `tests/Booking/AlphaCarDetailing.Booking.Domain.Tests/` | Tests Pending creation/event recording and rejection of past scheduling. | **Keep.** Two tests passed. |
+| `tests/Booking/AlphaCarDetailing.Booking.IntegrationTests/` | API integration test using WebApplicationFactory. | **Keep and improve isolation.** One POST test passed. It uses the app's configured file-backed database rather than a per-test disposable database. |
 | Any `bin/` and `obj/` below these projects | Compiler outputs and restore/intermediate files. | **Delete candidates for cache cleanup only.** They regenerate; restoring afterward requires dependency availability. Their presence does not make source obsolete. |
 
 The project-reference direction is broadly consistent with the accepted architecture. However, the native SQLite package is directly referenced by the shared Domain building blocks, Booking Domain, and Application projects even though their code does not use it. Investigate and scope that dependency to the persistence/runtime projects that need it; do not delete entire projects to correct a package-placement issue.

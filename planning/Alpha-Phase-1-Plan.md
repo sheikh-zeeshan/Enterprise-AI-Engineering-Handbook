@@ -54,8 +54,8 @@ Work from `C:\AIHandbook\alpha-car-detailing` so `global.json` selects the inten
 
 ```powershell
 dotnet new sln -n AlphaCarDetailing --format sln
-$booking = 'src/Services/Booking'
-$tests = 'tests/Services/Booking'
+$booking = 'src/Booking'
+$tests = 'tests/Booking'
 $name = 'AlphaCarDetailing.Booking'
 dotnet new webapi -f net10.0 -n "$name.Api" -o "$booking/$name.Api" --no-openapi --no-restore
 foreach ($layer in 'Domain', 'Application', 'Infrastructure') {

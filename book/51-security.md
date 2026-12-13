@@ -48,7 +48,7 @@ Chapters 30–34 discuss engineering security, Human Approval, Audit Trails, pol
 
 ### 3.2 The Runnable Baseline and the Proposed Extensions
 
-The current companion code exposes create and retrieve operations under `alpha-car-detailing/src/Services/Booking/`. `POST /api/bookings` creates a `Pending` booking and raises an in-memory `BookingCreatedDomainEvent`. A `201 Created` response establishes resource creation. It does not establish capacity commitment, confirmation, or durable integration-event publication.
+The current companion code exposes create and retrieve operations under `alpha-car-detailing/src/Booking/`. `POST /api/bookings` creates a `Pending` booking and raises an in-memory `BookingCreatedDomainEvent`. A `201 Created` response establishes resource creation. It does not establish capacity commitment, confirmation, or durable integration-event publication.
 
 The baseline request contains `CustomerId`; it does not yet model the complete corporate account, fleet, membership, and resource-authorization relationships described here. Treating `CustomerId` as a corporate-account identifier without an approved mapping would conceal a domain change.
 

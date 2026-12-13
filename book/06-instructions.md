@@ -5450,18 +5450,17 @@ The relevant Alpha Car Detailing repository structure is:
 alpha-car-detailing/
 ├── CLAUDE.md
 ├── src/
-│   ├── Services/
-│   │   ├── Booking/
-│   │   │   ├── CLAUDE.md
-│   │   │   ├── AlphaCarDetailing.Booking.Api/
-│   │   │   ├── AlphaCarDetailing.Booking.Application/
-│   │   │   ├── AlphaCarDetailing.Booking.Domain/
-│   │   │   └── AlphaCarDetailing.Booking.Infrastructure/
-│   │   ├── CorporateAccount/
-│   │   ├── Fleet/
-│   │   ├── StationOperations/
-│   │   ├── Billing/
-│   │   └── Notification/
+│   ├── Booking/
+│   │   ├── CLAUDE.md
+│   │   ├── AlphaCarDetailing.Booking.Api/
+│   │   ├── AlphaCarDetailing.Booking.Application/
+│   │   ├── AlphaCarDetailing.Booking.Domain/
+│   │   └── AlphaCarDetailing.Booking.Infrastructure/
+│   ├── CorporateAccount/
+│   ├── Fleet/
+│   ├── StationOperations/
+│   ├── Billing/
+│   ├── Notification/
 │   └── Shared/
 │       ├── Contracts/
 │       │   └── CLAUDE.md
@@ -5603,7 +5602,7 @@ The Booking Service file narrows the guidance to the business capability.
 ```markdown
 # Booking Service Instructions
 
-These Instructions apply to files under `src/Services/Booking`.
+These Instructions apply to files under `src/Booking`.
 
 ## Domain ownership
 
@@ -6036,7 +6035,7 @@ task:
 
 affectedScopes:
   - repository-root
-  - src/Services/Booking
+  - src/Booking
   - src/Shared/Contracts
   - tests/Booking
 

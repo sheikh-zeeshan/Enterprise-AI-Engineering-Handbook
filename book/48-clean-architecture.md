@@ -73,7 +73,7 @@ Independence therefore means controlling the effect of change. It does not promi
 
 The companion code already supplies the main project boundaries beneath:
 
-`alpha-car-detailing/src/Services/Booking/`
+`alpha-car-detailing/src/Booking/`
 
 Its current behavior is deliberately small.
 
@@ -566,7 +566,7 @@ Section 5.2 retains the existing projects while allowing cohesive folders within
 
 ```mermaid
 flowchart TB
-    Service["src/Services/Booking"]
+    Service["src/Booking"]
     Service --> Domain["Domain"]
     Service --> App["Application"]
     Service --> Infra["Infrastructure"]

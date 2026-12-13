@@ -53,7 +53,7 @@ Chapter 50 develops event-driven architecture. Here, integration events, outboxe
 
 The seven services are a proposed reference architecture. Their appearance in a diagram does not establish that all seven have been implemented, deployed, or approved for immediate extraction.
 
-The companion application's current Booking baseline exposes create and retrieve operations under `alpha-car-detailing/src/Services/Booking/`. `POST /api/bookings` creates a pending booking. Its in-memory `BookingCreatedDomainEvent` is neither a confirmation nor durable evidence of integration-event publication. The accepted baseline retains direct application services and defers CQRS and a mediator.
+The companion application's current Booking baseline exposes create and retrieve operations under `alpha-car-detailing/src/Booking/`. `POST /api/bookings` creates a pending booking. Its in-memory `BookingCreatedDomainEvent` is neither a confirmation nor durable evidence of integration-event publication. The accepted baseline retains direct application services and defers CQRS and a mediator.
 
 Corporate-account integration, batch fleet validation, committed capacity, durable confirmation workflows, and Notification integration extend that baseline. The hands-on example describes how to develop and verify that extension; it does not claim those capabilities already exist.
 

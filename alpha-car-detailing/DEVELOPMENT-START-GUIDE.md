@@ -52,26 +52,26 @@ alpha-car-detailing/
   Directory.Packages.props
   src/
     BuildingBlocks/                 # Small technical primitives only
-    Services/
-      Booking/
-        AlphaCarDetailing.Booking.Api/
-        AlphaCarDetailing.Booking.Application/
-        AlphaCarDetailing.Booking.Domain/
-        AlphaCarDetailing.Booking.Infrastructure/
-      Customer/                     # Add at M3 if delivered as its own service
-        AlphaCarDetailing.Customer.Api/
-        AlphaCarDetailing.Customer.Application/
-        AlphaCarDetailing.Customer.Domain/
-        AlphaCarDetailing.Customer.Infrastructure/
-      Fleet/                        # Add at M4 if separate ownership is justified
-      StationOperations/            # Add for M2/M7/M9 capabilities
-      Billing/                      # Add at M11
-      Payments/                     # Add at M12
-      Notifications/                # Add at M13
+    Booking/
+      AlphaCarDetailing.Booking.Api/
+      AlphaCarDetailing.Booking.Application/
+      AlphaCarDetailing.Booking.Domain/
+      AlphaCarDetailing.Booking.Infrastructure/
+    Customer/                     # Add at M3 if delivered as its own service
+      AlphaCarDetailing.Customer.Api/
+      AlphaCarDetailing.Customer.Application/
+      AlphaCarDetailing.Customer.Domain/
+      AlphaCarDetailing.Customer.Infrastructure/
+    Fleet/                        # Add at M4 if separate ownership is justified
+    StationOperations/            # Add for M2/M7/M9 capabilities
+    Billing/                      # Add at M11
+    Payments/                     # Add at M12
+    Notifications/                # Add at M13
   tests/
-    Services/<Capability>/*.Domain.Tests/
-    Services/<Capability>/*.IntegrationTests/
-    Architecture/
+    Booking/
+      AlphaCarDetailing.Booking.UnitTests/
+      AlphaCarDetailing.Booking.ComponentTests/
+      AlphaCarDetailing.Booking.ArchitectureTests/
     System/
   database/
     migrations/                     # Versioned schema migrations, not ad-hoc startup creation

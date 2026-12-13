@@ -72,12 +72,11 @@ Enterprise-AI-Engineering-Handbook/
     ├── src/
     │   ├── BuildingBlocks/
     │   │   └── AlphaCarDetailing.BuildingBlocks.Domain/
-    │   └── Services/
-    │       ├── Booking/                  # Existing, with proposed slices below
-    │       ├── Notifications/            # Proposed worker and delivery storage
-    │       └── Fleet/                    # Proposed when its ownership case is proven
+    │   ├── Booking/                  # Existing, with proposed slices below
+    │   ├── Notifications/            # Proposed worker and delivery storage
+    │   └── Fleet/                    # Proposed when its ownership case is proven
     ├── tests/
-    │   ├── Services/                    # Domain, API, persistence and contract tests
+    │   ├── Booking/                     # Domain, API, persistence and contract tests
     │   └── System/                      # Proposed two-service workflow tests
     ├── docs/
     │   ├── architecture/                # Context map, flows and dependency rules
@@ -98,11 +97,11 @@ Use this layout for the SQL Server rebuild. The four Booking project boundaries 
 
 | Path under `alpha-car-detailing/` | Phase 1 responsibility |
 |---|---|
-| `src/Services/Booking/AlphaCarDetailing.Booking.Api/` | HTTP host and composition root. The first endpoint belongs in `Features/Bookings/CreateBooking/`. |
-| `src/Services/Booking/AlphaCarDetailing.Booking.Application/` | The `Features/Bookings/CreateBooking/` use case coordinates eligibility, price and reservations through ports. |
-| `src/Services/Booking/AlphaCarDetailing.Booking.Domain/` | Booking entities, value objects and invariants, independent of ASP.NET and EF Core. |
-| `src/Services/Booking/AlphaCarDetailing.Booking.Infrastructure/` | SQL Server mappings, persistence adapters and transaction handling. |
-| `tests/Services/Booking/` | `AlphaCarDetailing.Booking.Domain.Tests` and `AlphaCarDetailing.Booking.IntegrationTests`, with HTTP integration cases grouped by feature. |
+| `src/Booking/AlphaCarDetailing.Booking.Api/` | HTTP host and composition root. The first endpoint belongs in `Features/Bookings/CreateBooking/`. |
+| `src/Booking/AlphaCarDetailing.Booking.Application/` | The `Features/Bookings/CreateBooking/` use case coordinates eligibility, price and reservations through ports. |
+| `src/Booking/AlphaCarDetailing.Booking.Domain/` | Booking entities, value objects and invariants, independent of ASP.NET and EF Core. |
+| `src/Booking/AlphaCarDetailing.Booking.Infrastructure/` | SQL Server mappings, persistence adapters and transaction handling. |
+| `tests/Booking/` | `AlphaCarDetailing.Booking.UnitTests`, `AlphaCarDetailing.Booking.ComponentTests`, and `AlphaCarDetailing.Booking.ArchitectureTests`. |
 | `tools/AlphaCarDetailing.SeedGenerator/` | Manual baseline utility that loads synthetic reference data into the development database. |
 | `tools/AlphaCarDetailing.ProjectTracker/` | Planned standalone console for managing repository planning JSON. It can be built independently of Booking. |
 
@@ -113,7 +112,7 @@ For the rebuild, `UC-01.01` creates a **confirmed** booking when the transaction
 Each layer remains a project. Organize the API and Application by operation. Keep common domain rules with the aggregate and service-wide persistence with Infrastructure. The proposed `CreateBooking` and `GetBooking` folders are the first slice refactor. Add `ConfirmBooking` when the product defines that state transition.
 
 ```text
-src/Services/Booking/
+src/Booking/
 ├── AlphaCarDetailing.Booking.Api/
 │   ├── Program.cs                       # Composition and route registration
 │   └── Features/Bookings/
@@ -149,7 +148,7 @@ src/Services/Booking/
 └── Contracts/
     └── Events/BookingConfirmed/v1/      # Future schema, examples and change notes
 
-tests/Services/Booking/
+tests/Booking/
 ├── AlphaCarDetailing.Booking.Domain.Tests/
 │   └── Bookings/BookingTests.cs
 └── AlphaCarDetailing.Booking.IntegrationTests/
@@ -240,7 +239,7 @@ From `alpha-car-detailing/`, the existing Booking baseline starts with these com
 dotnet restore AlphaCarDetailing.sln
 dotnet build AlphaCarDetailing.sln --no-restore
 dotnet test AlphaCarDetailing.sln --no-build
-dotnet run --project src/Services/Booking/AlphaCarDetailing.Booking.Api
+dotnet run --project src/Booking/AlphaCarDetailing.Booking.Api
 ```
 
 ### Tests to add as capabilities land

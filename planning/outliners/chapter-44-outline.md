@@ -1884,7 +1884,7 @@ Determine whether:
 ```text
 Booking.API
 booking-service
-src/services/booking
+src/Booking
 ```
 
 represent the same service.

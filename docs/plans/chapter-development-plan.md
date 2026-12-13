@@ -62,7 +62,7 @@ The App order differs from the start guide in two places, on purpose, because th
 
 | # | Decision | Why | Alternative |
 |---|---|---|---|
-| D1 | **Modular monolith in 4 projects named `AlphaCarDetailing.Api/Application/Domain/Infrastructure`** under `alpha-car-detailing/src/`. Capabilities (Booking, Catalog, Station, Customer, Fleet, Billing, …) are feature folders and SQL schemas, not separate project sets. | Matches "Clean Architecture, 4 projects" and the hierarchy doc. Avoids 30+ projects before Ch 49 decides what to deploy separately. | Keep the old `src/Services/Booking/AlphaCarDetailing.Booking.*` names. That keeps 162 book references valid but puts Customer and Billing code inside "Booking" projects. |
+| D1 | **Modular monolith in 4 projects named `AlphaCarDetailing.Api/Application/Domain/Infrastructure`** under `alpha-car-detailing/src/`. Capabilities (Booking, Catalog, Station, Customer, Fleet, Billing, …) are feature folders and SQL schemas, not separate project sets. | Matches "Clean Architecture, 4 projects" and the hierarchy doc. Avoids 30+ projects before Ch 49 decides what to deploy separately. | Keep the old `src/Booking/AlphaCarDetailing.Booking.*` names. That keeps 162 book references valid but puts Customer and Billing code inside "Booking" projects. |
 | D2 | **Notifications is extracted as the first separate service at Ch 49**, with its own 4 projects (Worker host instead of Api). | Ch 49–50 teach extraction and events; Notifications has the cleanest boundary. | Extract Billing instead. |
 | D3 | **Two `.claude/` folders.** `C:\AIHandbook\.claude\` for book authoring; `alpha-car-detailing\.claude\` for app work. Launch Claude Code from `alpha-car-detailing\` for app tasks. | Claude Code reads `.claude/` rules, settings and skills from the folder it starts in. | One root `.claude/` with path rules scoped to `alpha-car-detailing/**`. |
 | D4 | **Vendor-neutral Skills stay canonical in `alpha-car-detailing/skills/`** (Ch 07). Ch 23 adds thin Claude wrappers in `.claude/skills/` that point to them. | One source of truth; Codex and Copilot read the neutral copy. | Make `.claude/skills/` canonical and point `AGENTS.md` at it. |
@@ -301,7 +301,7 @@ dotnet test tests/AlphaCarDetailing.IntegrationTests   # needs Docker
   - `docs/business/business-overview.md` and `docs/domain-overview.md` updated to the requirements document.
 - **Lab:** `examples/ch01-baseline/` – README, expected health responses, fleet-quota design exercise (design only).
 - **Done when:** `dotnet build` and unit tests pass on .NET 11; API starts; `/health/live` returns 200; `/memory` in Claude Code lists root `CLAUDE.md`, `AGENTS.md` and `behavior.md`.
-- **Book text to update:** .NET 10 → .NET 11; `src/Services/Booking/...` paths → `src/AlphaCarDetailing.*` (decision D1).
+- **Book text to update:** .NET 10 → .NET 11; `src/Booking/...` paths → `src/AlphaCarDetailing.*` (decision D1).
 
 #### Ch 02 · Understanding AI Coding Agents · App M0
 
@@ -789,10 +789,10 @@ dotnet test tests/AlphaCarDetailing.IntegrationTests   # needs Docker
 #### Ch 49 · Microservices
 
 - **App builds:**
-  - `src/Services/Notifications/` with `AlphaCarDetailing.Notifications.Worker`, `.Application`, `.Domain`, `.Infrastructure` (own schema `notification`, own DB login, own migrations).
+  - `src/Notifications/` with `AlphaCarDetailing.Notifications.Worker`, `.Application`, `.Domain`, `.Infrastructure` (own schema `notification`, own DB login, own migrations).
   - Small shared primitives extracted to `src/BuildingBlocks/AlphaCarDetailing.BuildingBlocks` (Result, Error, ids) – Result mapper stays per host.
   - ADR 0008: Booking stays a modular monolith; why Notifications is separate.
-- **Agentic builds:** `src/Services/Notifications/AGENTS.md` + `CLAUDE.md`; `harness/profiles/notifications.yaml`.
+- **Agentic builds:** `src/Notifications/AGENTS.md` + `CLAUDE.md`; `harness/profiles/notifications.yaml`.
 - **Done when:** both hosts build and test; no cross-service project references.
 - **Book text to update:** SQLite and per-service DB statements; align with "one SQL Server, schema per owner" decision.
 

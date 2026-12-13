@@ -51,7 +51,7 @@ The communication mechanism does not transfer business authority. A broker trans
 
 ### 3.2 Preserve the Implementation Baseline
 
-The current code under `alpha-car-detailing/src/Services/Booking/` provides create and retrieve operations. `POST /api/bookings` creates a `Pending` booking and raises an in-memory `BookingCreatedDomainEvent`. The endpoint's `201 Created` response establishes creation of that resource. It does not establish committed station capacity, confirmed fleet scheduling, or durable publication to another service.
+The current code under `alpha-car-detailing/src/Booking/` provides create and retrieve operations. `POST /api/bookings` creates a `Pending` booking and raises an in-memory `BookingCreatedDomainEvent`. The endpoint's `201 Created` response establishes creation of that resource. It does not establish committed station capacity, confirmed fleet scheduling, or durable publication to another service.
 
 The accepted decision in `alpha-car-detailing/docs/adr/0002-defer-cqrs.md` retains a direct `BookingService` application service and defers CQRS and a mediator. Event-driven integration does not require changing that decision. An application service can coordinate a domain transition and its publication obligation through ordinary ports and a local transaction.
 

@@ -160,7 +160,7 @@
 
 ### 5.2 Booking project structure
 
-- Preserve the existing service root: `alpha-car-detailing/src/Services/Booking/`.
+- Preserve the existing service root: `alpha-car-detailing/src/Booking/`.
 - Retain `AlphaCarDetailing.Booking.Domain`, `.Application`, `.Infrastructure`, and `.Api`.
 - Organize Application and API features by use case while keeping domain behavior with aggregates.
 - Identify proposed corporate-booking feature folders, adapter folders, contract artifacts, and test projects as additions.

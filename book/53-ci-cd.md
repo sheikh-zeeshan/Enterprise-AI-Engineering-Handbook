@@ -566,11 +566,11 @@ jobs:
 
       - name: Domain tests
         run: |
-          dotnet test tests/Services/Booking/AlphaCarDetailing.Booking.Domain.Tests/AlphaCarDetailing.Booking.Domain.Tests.csproj -c Release --no-build --no-restore --logger "trx;LogFileName=domain.trx" --results-directory "$env:GITHUB_WORKSPACE/artifacts/domain"
+          dotnet test tests/Booking/AlphaCarDetailing.Booking.Domain.Tests/AlphaCarDetailing.Booking.Domain.Tests.csproj -c Release --no-build --no-restore --logger "trx;LogFileName=domain.trx" --results-directory "$env:GITHUB_WORKSPACE/artifacts/domain"
 
       - name: API integration tests
         run: |
-          dotnet test tests/Services/Booking/AlphaCarDetailing.Booking.IntegrationTests/AlphaCarDetailing.Booking.IntegrationTests.csproj -c Release --no-build --no-restore --logger "trx;LogFileName=api.trx" --results-directory "$env:GITHUB_WORKSPACE/artifacts/api"
+          dotnet test tests/Booking/AlphaCarDetailing.Booking.IntegrationTests/AlphaCarDetailing.Booking.IntegrationTests.csproj -c Release --no-build --no-restore --logger "trx;LogFileName=api.trx" --results-directory "$env:GITHUB_WORKSPACE/artifacts/api"
 
       - name: Verify test execution evidence
         run: |
@@ -656,7 +656,7 @@ COPY . .
 RUN dotnet restore AlphaCarDetailing.sln
 RUN dotnet build AlphaCarDetailing.sln -c Release --no-restore -p:UseAppHost=false
 RUN dotnet test AlphaCarDetailing.sln -c Release --no-build --no-restore
-RUN dotnet publish src/Services/Booking/AlphaCarDetailing.Booking.Api/AlphaCarDetailing.Booking.Api.csproj -c Release --no-build --no-restore -p:UseAppHost=false -o /out
+RUN dotnet publish src/Booking/AlphaCarDetailing.Booking.Api/AlphaCarDetailing.Booking.Api.csproj -c Release --no-build --no-restore -p:UseAppHost=false -o /out
 
 FROM ${RUNTIME_IMAGE} AS runtime
 WORKDIR /app

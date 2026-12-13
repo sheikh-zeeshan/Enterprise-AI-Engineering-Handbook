@@ -109,7 +109,7 @@ cd C:\ZeeWork\Enterprise-AI-Engineering-Handbook\alpha-car-detailing
 dotnet restore
 dotnet build
 dotnet test
-dotnet run --project .\src\Services\Booking\AlphaCarDetailing.Booking.Api
+dotnet run --project .\src\Booking\AlphaCarDetailing.Booking.Api
 ```
 
 Open Swagger at `https://localhost:<port>/swagger` or use:

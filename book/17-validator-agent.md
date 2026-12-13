@@ -1280,21 +1280,19 @@ The Validator Agent first confirms the relevant repository structure:
 ```text
 alpha-car-detailing/
 ├── src/
-│   └── Services/
-│       └── Booking/
-│           ├── AlphaCarDetailing.Booking.Api/
-│           ├── AlphaCarDetailing.Booking.Application/
-│           ├── AlphaCarDetailing.Booking.Domain/
-│           ├── AlphaCarDetailing.Booking.Infrastructure/
-│           └── AlphaCarDetailing.Booking.Contracts/
+│   └── Booking/
+│       ├── AlphaCarDetailing.Booking.Api/
+│       ├── AlphaCarDetailing.Booking.Application/
+│       ├── AlphaCarDetailing.Booking.Domain/
+│       ├── AlphaCarDetailing.Booking.Infrastructure/
+│       └── AlphaCarDetailing.Booking.Contracts/
 ├── tests/
-│   └── Services/
-│       └── Booking/
-│           ├── AlphaCarDetailing.Booking.Domain.Tests/
-│           ├── AlphaCarDetailing.Booking.Application.Tests/
-│           ├── AlphaCarDetailing.Booking.IntegrationTests/
-│           ├── AlphaCarDetailing.Booking.ArchitectureTests/
-│           └── AlphaCarDetailing.Booking.ContractTests/
+│   └── Booking/
+│       ├── AlphaCarDetailing.Booking.Domain.Tests/
+│       ├── AlphaCarDetailing.Booking.Application.Tests/
+│       ├── AlphaCarDetailing.Booking.IntegrationTests/
+│       ├── AlphaCarDetailing.Booking.ArchitectureTests/
+│       └── AlphaCarDetailing.Booking.ContractTests/
 ├── contracts/
 │   ├── api/
 │   │   └── booking-openapi.json
@@ -1472,7 +1470,7 @@ The Validator Agent executes the domain tests:
 
 ```powershell
 dotnet test `
-    .\tests\Services\Booking\AlphaCarDetailing.Booking.Domain.Tests `
+    .\tests\Booking\AlphaCarDetailing.Booking.Domain.Tests `
     --configuration Release `
     --no-build `
     --logger "trx;LogFileName=domain-tests.trx" `
@@ -1532,7 +1530,7 @@ Example command:
 
 ```powershell
 dotnet test `
-    .\tests\Services\Booking\AlphaCarDetailing.Booking.Application.Tests `
+    .\tests\Booking\AlphaCarDetailing.Booking.Application.Tests `
     --configuration Release `
     --no-build `
     --logger "trx;LogFileName=application-tests.trx" `
@@ -1562,7 +1560,7 @@ Example command:
 
 ```powershell
 dotnet test `
-    .\tests\Services\Booking\AlphaCarDetailing.Booking.IntegrationTests `
+    .\tests\Booking\AlphaCarDetailing.Booking.IntegrationTests `
     --configuration Release `
     --no-build `
     --logger "trx;LogFileName=integration-tests.trx" `
@@ -1640,7 +1638,7 @@ The Validator Agent executes:
 
 ```powershell
 dotnet test `
-    .\tests\Services\Booking\AlphaCarDetailing.Booking.ArchitectureTests `
+    .\tests\Booking\AlphaCarDetailing.Booking.ArchitectureTests `
     --configuration Release `
     --no-build `
     --logger "trx;LogFileName=architecture-tests.trx" `
@@ -1759,7 +1757,7 @@ The profile also requires a separate test gate. It runs the Booking contract tes
 
 ```powershell
 dotnet test `
-    .\tests\Services\Booking\AlphaCarDetailing.Booking.ContractTests `
+    .\tests\Booking\AlphaCarDetailing.Booking.ContractTests `
     --configuration Release `
     --no-build `
     --logger "trx;LogFileName=contract-tests.trx" `
@@ -1853,8 +1851,8 @@ Apply the migration only after provisioning a disposable database and verifying 
 
 ```powershell
 dotnet ef database update `
-    --project .\src\Services\Booking\AlphaCarDetailing.Booking.Infrastructure `
-    --startup-project .\src\Services\Booking\AlphaCarDetailing.Booking.Api `
+    --project .\src\Booking\AlphaCarDetailing.Booking.Infrastructure `
+    --startup-project .\src\Booking\AlphaCarDetailing.Booking.Api `
     --context BookingDbContext
 ```
 
