@@ -1855,7 +1855,7 @@ The Validator Agent coordinates objective verification.
 For example, it may execute:
 
 ```powershell
-dotnet build AlphaCarDetailing.sln --configuration Release
+dotnet build AlphaCarDetailing.slnx --configuration Release
 ```
 
 And:
@@ -3950,11 +3950,11 @@ Codex can execute development tools such as the .NET CLI in supported environmen
 For Alpha Car Detailing, validation may include:
 
 ```powershell
-dotnet restore AlphaCarDetailing.sln
+dotnet restore AlphaCarDetailing.slnx
 ```
 
 ```powershell
-dotnet build AlphaCarDetailing.sln `
+dotnet build AlphaCarDetailing.slnx `
     --configuration Release `
     --no-restore
 ```
@@ -5469,11 +5469,11 @@ The `/validate` Command must initiate the required deterministic gates.
 For example:
 
 ```powershell
-dotnet build AlphaCarDetailing.sln --configuration Release
+dotnet build AlphaCarDetailing.slnx --configuration Release
 ```
 
 ```powershell
-dotnet test AlphaCarDetailing.sln --configuration Release
+dotnet test AlphaCarDetailing.slnx --configuration Release
 ```
 
 These commands are illustrative; the actual validation pipeline should be based on the repository's required gate configuration.

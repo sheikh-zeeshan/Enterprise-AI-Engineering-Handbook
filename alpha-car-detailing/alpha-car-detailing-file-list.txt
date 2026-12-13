@@ -3,7 +3,7 @@
 /mnt/data/Enterprise-AI-Engineering-Handbook/alpha-car-detailing/.github/workflows/build.yml
 /mnt/data/Enterprise-AI-Engineering-Handbook/alpha-car-detailing/.gitignore
 /mnt/data/Enterprise-AI-Engineering-Handbook/alpha-car-detailing/AGENTS.md
-/mnt/data/Enterprise-AI-Engineering-Handbook/alpha-car-detailing/AlphaCarDetailing.sln
+/mnt/data/Enterprise-AI-Engineering-Handbook/alpha-car-detailing/AlphaCarDetailing.slnx
 /mnt/data/Enterprise-AI-Engineering-Handbook/alpha-car-detailing/CHANGELOG.md
 /mnt/data/Enterprise-AI-Engineering-Handbook/alpha-car-detailing/CLAUDE.md
 /mnt/data/Enterprise-AI-Engineering-Handbook/alpha-car-detailing/Directory.Build.props

@@ -900,8 +900,8 @@ The immediate single-message profile continues the creation context. Use a suppo
 After applying and reviewing the proposed instrumentation, run the ordinary build and existing tests from the repository root:
 
 ```powershell
-dotnet build ./alpha-car-detailing/AlphaCarDetailing.sln
-dotnet test ./alpha-car-detailing/AlphaCarDetailing.sln --no-build
+dotnet build ./alpha-car-detailing/AlphaCarDetailing.slnx
+dotnet test ./alpha-car-detailing/AlphaCarDetailing.slnx --no-build
 dotnet run --project ./alpha-car-detailing/src/Booking/AlphaCarDetailing.Booking.Api --no-launch-profile --urls http://127.0.0.1:5082
 ```
 

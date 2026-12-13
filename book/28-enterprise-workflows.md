@@ -2107,7 +2107,7 @@ gate_profile:
 
   required:
     - id: build
-      command: dotnet build AlphaCarDetailing.sln --configuration Release
+      command: dotnet build AlphaCarDetailing.slnx --configuration Release
 
     - id: unit-tests
       command: dotnet test tests/Booking.UnitTests --configuration Release
@@ -3940,11 +3940,11 @@ jobs:
           dotnet-version: '10.0.x'
 
       - name: Restore
-        run: dotnet restore AlphaCarDetailing.sln
+        run: dotnet restore AlphaCarDetailing.slnx
 
       - name: Build
         run: >
-          dotnet build AlphaCarDetailing.sln
+          dotnet build AlphaCarDetailing.slnx
           --configuration Release
           --no-restore
 
@@ -4673,7 +4673,7 @@ Codex can execute build commands and tests during implementation.
 For example:
 
 ```powershell
-dotnet build AlphaCarDetailing.sln --configuration Release
+dotnet build AlphaCarDetailing.slnx --configuration Release
 
 dotnet test tests/Booking.UnitTests --configuration Release
 
@@ -5936,9 +5936,9 @@ An authorized human or established promotion policy makes the final permitted de
 A Developer Agent implements corporate fleet booking and executes:
 
 ```powershell
-dotnet build AlphaCarDetailing.sln --configuration Release
+dotnet build AlphaCarDetailing.slnx --configuration Release
 
-dotnet test AlphaCarDetailing.sln --configuration Release
+dotnet test AlphaCarDetailing.slnx --configuration Release
 ```
 
 Both commands succeed.

@@ -1227,11 +1227,11 @@ Validation commands should be provided explicitly.
 For example:
 
 ```bash
-dotnet restore AlphaCarDetailing.sln
-dotnet build AlphaCarDetailing.sln --configuration Release --no-restore
+dotnet restore AlphaCarDetailing.slnx
+dotnet build AlphaCarDetailing.slnx --configuration Release --no-restore
 dotnet test tests/FleetService.UnitTests/FleetService.UnitTests.csproj --configuration Release --no-build
 dotnet test tests/FleetService.IntegrationTests/FleetService.IntegrationTests.csproj --configuration Release --no-build
-dotnet format AlphaCarDetailing.sln --verify-no-changes
+dotnet format AlphaCarDetailing.slnx --verify-no-changes
 pwsh ./build/validate-architecture.ps1
 pwsh ./build/validate-events.ps1
 ```
@@ -1562,7 +1562,7 @@ A repository-level file may contain:
 
 Run:
 
-1. `dotnet build AlphaCarDetailing.sln --configuration Release`
+1. `dotnet build AlphaCarDetailing.slnx --configuration Release`
 2. relevant unit tests
 3. relevant integration tests
 4. architecture validation
@@ -3131,7 +3131,7 @@ A disciplined local task should begin by examining the repository rather than ed
 
 For Alpha Car Detailing, Codex should locate:
 
-* `AlphaCarDetailing.sln`;
+* `AlphaCarDetailing.slnx`;
 * Fleet Service projects;
 * existing aggregate roots;
 * Customer and Fleet identifiers;
@@ -3165,11 +3165,11 @@ For the fleet-agreement task, permitted commands may include:
 ```bash
 git status --short
 git diff --stat
-dotnet restore AlphaCarDetailing.sln
-dotnet build AlphaCarDetailing.sln --configuration Release --no-restore
+dotnet restore AlphaCarDetailing.slnx
+dotnet build AlphaCarDetailing.slnx --configuration Release --no-restore
 dotnet test tests/FleetService.UnitTests/FleetService.UnitTests.csproj
 dotnet test tests/FleetService.IntegrationTests/FleetService.IntegrationTests.csproj
-dotnet format AlphaCarDetailing.sln --verify-no-changes
+dotnet format AlphaCarDetailing.slnx --verify-no-changes
 pwsh ./build/validate-architecture.ps1
 pwsh ./build/validate-events.ps1
 ```

@@ -52,7 +52,7 @@ The relay belongs to Booking. The worker can host the consumer and dispatcher in
 
 ## 3. Repository layout
 
-Keep one repository and use `AlphaCarDetailing.sln` for the companion application. Give deploying services separate build artifacts and pipelines when the second service lands. The tree combines current paths and proposed additions. Introduce a folder in the milestone that uses it.
+Keep one repository and use `AlphaCarDetailing.slnx` for the companion application. Give deploying services separate build artifacts and pipelines when the second service lands. The tree combines current paths and proposed additions. Introduce a folder in the milestone that uses it.
 
 ```text
 Enterprise-AI-Engineering-Handbook/
@@ -65,7 +65,7 @@ Enterprise-AI-Engineering-Handbook/
 ├── skills/                              # Reusable engineering procedures
 ├── .github/workflows/                   # Repository-level build and release workflows
 └── alpha-car-detailing/
-    ├── AlphaCarDetailing.sln
+    ├── AlphaCarDetailing.slnx
     ├── global.json
     ├── Directory.Build.props
     ├── Directory.Packages.props
@@ -236,9 +236,9 @@ The repository roadmap mentions Event Hubs. If the deployed Notifications workfl
 From `alpha-car-detailing/`, the existing Booking baseline starts with these commands in PowerShell. Initial restore requires access to the configured package source. The [implementation plan](../../../docs/plans/chapter-to-code-plan.md#start-with-the-existing-booking-service) records the prior restore blocker and the pending smoke test.
 
 ```powershell
-dotnet restore AlphaCarDetailing.sln
-dotnet build AlphaCarDetailing.sln --no-restore
-dotnet test AlphaCarDetailing.sln --no-build
+dotnet restore AlphaCarDetailing.slnx
+dotnet build AlphaCarDetailing.slnx --no-restore
+dotnet test AlphaCarDetailing.slnx --no-build
 dotnet run --project src/Booking/AlphaCarDetailing.Booking.Api
 ```
 

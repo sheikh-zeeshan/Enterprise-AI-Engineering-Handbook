@@ -607,11 +607,11 @@ From `alpha-car-detailing/`, run the implemented checks in order. Stop and prese
 $ErrorActionPreference = 'Stop'
 & ./scripts/instructions/validate-instructions.ps1
 & ./scripts/skills/validate-skills.ps1
-dotnet restore AlphaCarDetailing.sln
+dotnet restore AlphaCarDetailing.slnx
 if ($LASTEXITCODE -ne 0) { throw 'Restore failed.' }
-dotnet build AlphaCarDetailing.sln --no-restore
+dotnet build AlphaCarDetailing.slnx --no-restore
 if ($LASTEXITCODE -ne 0) { throw 'Build failed.' }
-dotnet test AlphaCarDetailing.sln --no-build `
+dotnet test AlphaCarDetailing.slnx --no-build `
     --logger trx --results-directory TestResults
 if ($LASTEXITCODE -ne 0) { throw 'Tests failed.' }
 ```

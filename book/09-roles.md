@@ -3519,12 +3519,12 @@ status: failed
 checks:
   - id: VAL-001
     name: dotnet-restore
-    command: dotnet restore AlphaCarDetailing.sln
+    command: dotnet restore AlphaCarDetailing.slnx
     result: passed
 
   - id: VAL-002
     name: dotnet-build
-    command: dotnet build AlphaCarDetailing.sln --no-restore
+    command: dotnet build AlphaCarDetailing.slnx --no-restore
     result: passed
     warnings: 0
     errors: 0
@@ -4300,8 +4300,8 @@ The following PowerShell sketch demonstrates exit-code capture for a small subse
 
 ```powershell
 $checks = @(
-    @{ Name = 'dotnet-restore'; Args = @('restore', 'AlphaCarDetailing.sln') },
-    @{ Name = 'dotnet-build'; Args = @('build', 'AlphaCarDetailing.sln', '--no-restore') },
+    @{ Name = 'dotnet-restore'; Args = @('restore', 'AlphaCarDetailing.slnx') },
+    @{ Name = 'dotnet-build'; Args = @('build', 'AlphaCarDetailing.slnx', '--no-restore') },
     @{ Name = 'unit-tests'; Args = @('test', 'tests/Booking.UnitTests/Booking.UnitTests.csproj', '--no-build') },
     @{ Name = 'integration-tests'; Args = @('test', 'tests/Booking.IntegrationTests/Booking.IntegrationTests.csproj', '--no-build') },
     @{ Name = 'architecture-tests'; Args = @('test', 'tests/ArchitectureTests/ArchitectureTests.csproj', '--no-build') }

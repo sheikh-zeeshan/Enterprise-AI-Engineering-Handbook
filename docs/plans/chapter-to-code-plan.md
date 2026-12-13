@@ -20,9 +20,9 @@ From `alpha-car-detailing/`, use the SDK policy in `global.json`. The solution a
 
 ```powershell
 dotnet --version
-dotnet restore AlphaCarDetailing.sln
-dotnet build AlphaCarDetailing.sln --no-restore
-dotnet test AlphaCarDetailing.sln --no-build
+dotnet restore AlphaCarDetailing.slnx
+dotnet build AlphaCarDetailing.slnx --no-restore
+dotnet test AlphaCarDetailing.slnx --no-build
 dotnet run --project src/Booking/AlphaCarDetailing.Booking.Api
 ```
 
@@ -224,7 +224,7 @@ The following statuses are inherited planning records, not newly executed verifi
 
 | Chapter | Development task | Artifacts | Milestone / completion check | Status | Verified revision | Evidence |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 · The Evolution of Software Development | Verify the solution bootstrap and document the first local Booking run. | `alpha-car-detailing/AlphaCarDetailing.sln`, `alpha-car-detailing/docs/business/business-overview.md`, proposed run record in `examples/ch01-baseline/`. | The API starts from the documented commands and `/health/live` returns `200`. | Verify baseline | Unverified | Not recorded in this tracker |
+| 1 · The Evolution of Software Development | Verify the solution bootstrap and document the first local Booking run. | `alpha-car-detailing/AlphaCarDetailing.slnx`, `alpha-car-detailing/docs/business/business-overview.md`, proposed run record in `examples/ch01-baseline/`. | The API starts from the documented commands and `/health/live` returns `200`. | Verify baseline | Unverified | Not recorded in this tracker |
 | 2 · Understanding AI Coding Agents | Run the project build and test workflow and capture the work needed for human review. | `alpha-car-detailing/scripts/build.ps1`, `alpha-car-detailing/scripts/test.ps1`, proposed `examples/ch02-agent-workflow/completion-record.md`. | A reader reproduces the checks and records the command outcomes and review step. | Verify baseline | Unverified | Not recorded in this tracker |
 | 3 · Comparing AI Coding Platforms | Walk through the same sample task with the existing platform entry points or saved output. | `alpha-car-detailing/CLAUDE.md`, `alpha-car-detailing/AGENTS.md`, `alpha-car-detailing/.github/copilot-instructions.md`, proposed `examples/ch03-platform-comparison/comparison.md`. | The comparison uses the same task and acceptance criteria and identifies which repository guidance each workflow used. | Verify baseline | Unverified | Not recorded in this tracker |
 | 4 · Enterprise AI Engineering | Verify the Booking project references and the architecture described in the ADRs. | `alpha-car-detailing/docs/adr/0001-use-clean-architecture.md`, `alpha-car-detailing/docs/adr/0002-defer-cqrs.md`, projects in `alpha-car-detailing/src/Booking/`. | A reader traces API → Application → Domain and identifies where Infrastructure implements an Application port. | Verify baseline | Unverified | Not recorded in this tracker |
@@ -359,7 +359,7 @@ Lab directory: `examples/ch01-baseline/` (`L1/`). This chapter's fleet-quota exe
 
 | Artifact | Status | Expected content or behavior | Verification |
 | --- | --- | --- | --- |
-| `A/AlphaCarDetailing.sln`, `A/global.json`, `A/Directory.Build.props`, `A/Directory.Packages.props`, `A/.editorconfig` | Existing; verify | Solution, .NET 10 SDK policy, target framework, nullable/warning conventions, centrally managed packages, formatting. | Run from `A/`; record the selected SDK and actual command results. |
+| `A/AlphaCarDetailing.slnx`, `A/global.json`, `A/Directory.Build.props`, `A/Directory.Packages.props`, `A/.editorconfig` | Existing; verify | Solution, .NET 10 SDK policy, target framework, nullable/warning conventions, centrally managed packages, formatting. | Run from `A/`; record the selected SDK and actual command results. |
 | `B/AlphaCarDetailing.Booking.Api/Program.cs` and `appsettings.json` | Existing; verify | Composition root, local SQLite configuration, development Swagger, health routes. | API starts; `/health/live` returns 200. Explain what the health check does and does not test. |
 | `A/docs/business/business-overview.md`, `A/docs/domain-overview.md`, `A/docs/architecture/architecture-vision.md` | Existing; update as needed | Actual business domain and current implementation boundary, separate from proposed enterprise services. | A reader can distinguish implemented Booking from candidate contexts. |
 | `L1/README.md`, `L1/expected-results.json` | New | Reproducible startup steps, future-date sample request, disposable database guidance, expected HTTP results. | Create returns 201 Pending; readback returns 200 with the same ID. Expected results are not represented as observed evidence. |

@@ -1596,7 +1596,7 @@ required_gates:
     runner: harness/scripts/validate-scope.ps1
     result: validation/scope.json
   - id: solution-build
-    command: dotnet build AlphaCarDetailing.sln --configuration Release --no-restore
+    command: dotnet build AlphaCarDetailing.slnx --configuration Release --no-restore
     result: validation/build.json
   - id: unit-tests
     command: dotnet test tests/Booking.UnitTests --configuration Release --no-build
@@ -1605,7 +1605,7 @@ required_gates:
     command: dotnet test tests/ArchitectureTests --configuration Release --no-build
     result: validation/architecture-tests.trx
   - id: dependency-audit
-    command: dotnet package list AlphaCarDetailing.sln --vulnerable --include-transitive --format json
+    command: dotnet package list AlphaCarDetailing.slnx --vulnerable --include-transitive --format json
     evaluator: enforce-approved-advisory-severity
 ```
 
@@ -2224,7 +2224,7 @@ alpha-car-detailing/
 ├── AGENTS.md
 ├── README.md
 ├── Directory.Build.props
-├── AlphaCarDetailing.sln
+├── AlphaCarDetailing.slnx
 │
 ├── .ai/
 │   ├── instructions/
@@ -2532,7 +2532,7 @@ gates:
     type: command
     required: true
     command: >
-      dotnet build AlphaCarDetailing.sln
+      dotnet build AlphaCarDetailing.slnx
       --configuration Release
       --no-restore
 
@@ -2568,7 +2568,7 @@ gates:
     type: command
     required: true
     command: >
-      dotnet format AlphaCarDetailing.sln
+      dotnet format AlphaCarDetailing.slnx
       --verify-no-changes
       --no-restore
 
@@ -2577,7 +2577,7 @@ gates:
     type: advisory-parser
     required: true
     command: >
-      dotnet package list AlphaCarDetailing.sln
+      dotnet package list AlphaCarDetailing.slnx
       --vulnerable
       --include-transitive
       --format json
@@ -3509,7 +3509,7 @@ $checks = @(
         command = "dotnet"
         arguments = @(
             "restore",
-            "AlphaCarDetailing.sln",
+            "AlphaCarDetailing.slnx",
             "--locked-mode"
         )
     },
@@ -3518,7 +3518,7 @@ $checks = @(
         command = "dotnet"
         arguments = @(
             "build",
-            "AlphaCarDetailing.sln",
+            "AlphaCarDetailing.slnx",
             "--configuration",
             "Release",
             "--no-restore"
@@ -3568,7 +3568,7 @@ $checks = @(
         command = "dotnet"
         arguments = @(
             "format",
-            "AlphaCarDetailing.sln",
+            "AlphaCarDetailing.slnx",
             "--verify-no-changes",
             "--no-restore"
         )
@@ -6444,7 +6444,7 @@ For Alpha Car Detailing, the Copilot Instruction file may contain:
 
 Before reporting completion:
 
-1. Build `AlphaCarDetailing.sln`.
+1. Build `AlphaCarDetailing.slnx`.
 2. Run Booking unit tests.
 3. Run Booking integration tests.
 4. Run architecture tests.
@@ -7065,7 +7065,7 @@ jobs:
           dotnet-version: '10.0.x'
 
       - name: Restore
-        run: dotnet restore AlphaCarDetailing.sln --locked-mode
+        run: dotnet restore AlphaCarDetailing.slnx --locked-mode
 
       - name: Run Copilot developer stage
         run: ./harness/scripts/invoke-copilot.sh
@@ -7081,7 +7081,7 @@ jobs:
 
       - name: Build
         run: >
-          dotnet build AlphaCarDetailing.sln
+          dotnet build AlphaCarDetailing.slnx
           --configuration Release
           --no-restore
 

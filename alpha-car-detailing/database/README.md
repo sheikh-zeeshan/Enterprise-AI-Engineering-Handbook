@@ -19,6 +19,8 @@ Run the migration a second time against the same database. It should report that
 
 ## Schema map
 
+For SeedGenerator implementation, see the [Phase 1 table and seed guide](phase-1-table-and-seed-guide.md). It explains every table, gives a foreign-key-safe load order, and works through a bookable fixture with expected row counts.
+
 | Owner | Tables | Role in Phase 1 |
 |---|---|---|
 | Customer | Person, CustomerAccount, Vehicle, AccountVehicle | Resolve the trusted local actor through the primary person. Verify the active account and vehicle association on the service date. |

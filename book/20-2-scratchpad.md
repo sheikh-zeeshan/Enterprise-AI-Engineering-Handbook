@@ -4819,7 +4819,7 @@ but the evidence comes from those tools.
 Suppose Claude executes:
 
 ```bash
-dotnet build AlphaCarDetailing.sln --no-restore
+dotnet build AlphaCarDetailing.slnx --no-restore
 ```
 
 and receives a successful result.
@@ -7268,7 +7268,7 @@ Codex may be able to execute commands directly.
 For example:
 
 ```bash
-dotnet build AlphaCarDetailing.sln
+dotnet build AlphaCarDetailing.slnx
 ```
 
 followed by:

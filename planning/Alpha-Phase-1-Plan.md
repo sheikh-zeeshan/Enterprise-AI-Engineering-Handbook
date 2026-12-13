@@ -65,7 +65,7 @@ Start each task at **To do**. The “Ready after” column describes dependencie
 
 ### .NET solution and build rules
 
-Work from `C:\AIHandbook\alpha-car-detailing` so `global.json` selects the intended SDK. The existing pin allows a .NET 10 feature-band roll-forward. Keep the existing `.sln` format for continuity. After your reset, run `dotnet --version` and use the following PowerShell scaffold sequence for missing projects in a clean target. Run the solution creation command only when recreating the solution itself.
+Work from `C:\AIHandbook\alpha-car-detailing` so `global.json` selects the intended SDK. The existing pin allows a .NET 10 feature-band roll-forward. Keep the existing `.slnx` format for continuity. After your reset, run `dotnet --version` and use the following PowerShell scaffold sequence for missing projects in a clean target. Run the solution creation command only when recreating the solution itself.
 
 ```powershell
 dotnet new sln -n AlphaCarDetailing --format slnx

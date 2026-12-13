@@ -2331,7 +2331,7 @@ For .NET, the implementation can include vulnerability analysis of resolved NuGe
 ```powershell
 $ErrorActionPreference = "Stop"
 
-$solution = "AlphaCarDetailing.sln"
+$solution = "AlphaCarDetailing.slnx"
 
 Write-Host "Restoring approved dependencies..."
 
@@ -2635,13 +2635,13 @@ jobs:
           build-mode: manual
 
       - name: Restore approved packages
-        run: dotnet restore AlphaCarDetailing.sln --locked-mode
+        run: dotnet restore AlphaCarDetailing.slnx --locked-mode
 
       - name: Build and collect CodeQL compilation data
-        run: dotnet build AlphaCarDetailing.sln --no-restore
+        run: dotnet build AlphaCarDetailing.slnx --no-restore
 
       - name: Run tests
-        run: dotnet test AlphaCarDetailing.sln --no-build
+        run: dotnet test AlphaCarDetailing.slnx --no-build
 
       - name: Analyze the compiled C# code
         uses: github/codeql-action/analyze@v4
@@ -3610,7 +3610,7 @@ For example:
   "hook_event_name": "PreToolUse",
   "tool_name": "Bash",
   "tool_input": {
-    "command": "dotnet test AlphaCarDetailing.sln"
+    "command": "dotnet test AlphaCarDetailing.slnx"
   }
 }
 ```

@@ -705,7 +705,7 @@ Examples:
 
 Examples:
 
-* `.sln`
+* `.slnx`
 * `.slnx`
 * `.csproj`
 * `Directory.Build.props`

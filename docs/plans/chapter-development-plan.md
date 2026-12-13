@@ -67,7 +67,7 @@ The App order differs from the start guide in two places, on purpose, because th
 | D3 | **Two `.claude/` folders.** `C:\AIHandbook\.claude\` for book authoring; `alpha-car-detailing\.claude\` for app work. Launch Claude Code from `alpha-car-detailing\` for app tasks. | Claude Code reads `.claude/` rules, settings and skills from the folder it starts in. | One root `.claude/` with path rules scoped to `alpha-car-detailing/**`. |
 | D4 | **Vendor-neutral Skills stay canonical in `alpha-car-detailing/skills/`** (Ch 07). Ch 23 adds thin Claude wrappers in `.claude/skills/` that point to them. | One source of truth; Codex and Copilot read the neutral copy. | Make `.claude/skills/` canonical and point `AGENTS.md` at it. |
 | D5 | **Shared, cross-app Harness assets live at repo root** (`harness/`, `prompts/`, root `skills/`); **app-specific ones live under `alpha-car-detailing/`**. | Same split the Ch 1–10 artifacts doc already uses. | — |
-| D6 | **Solution file `AlphaCarDetailing.slnx`** (new XML format) | Default in recent SDKs | Keep `.sln` |
+| D6 | **Solution file `AlphaCarDetailing.slnx`** (new XML format) | Default in recent SDKs | Keep `.slnx` |
 
 ---
 
@@ -76,7 +76,7 @@ The App order differs from the start guide in two places, on purpose, because th
 The old code is months old and you plan to delete it. Nothing in this plan touches the repo until you say so. When you do:
 
 1. Commit the untracked files first: `alpha-car-detailing/docs/business/Alpha-Car-Detailing-Business-Requirements.md`, `alpha-car-detailing/DEVELOPMENT-START-GUIDE.md`, `prompts/tasks/repository-discovery.md`, `prompts/tasks/repository-discovery.md`. Tag the current state `legacy/pre-reset` so the old scaffold stays recoverable.
-2. Delete `alpha-car-detailing/src/`, `alpha-car-detailing/tests/`, the old `AlphaCarDetailing.sln`, `.vs/`, `.idea/`, and generated `bin/`/`obj/` and local SQLite files.
+2. Delete `alpha-car-detailing/src/`, `alpha-car-detailing/tests/`, the old `AlphaCarDetailing.slnx`, `.vs/`, `.idea/`, and generated `bin/`/`obj/` and local SQLite files.
 3. Keep `alpha-car-detailing/docs/`, `instructions/`, `skills/`, `scripts/` and the ADRs. They are rewritten chapter by chapter below, not thrown away.
 4. Delete the nested `alpha-car-detailing/.github/workflows/build.yml` only after the root CI workflow replaces it (Ch 04).
 

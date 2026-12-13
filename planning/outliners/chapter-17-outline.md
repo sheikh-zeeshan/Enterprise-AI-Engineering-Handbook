@@ -582,7 +582,7 @@ Verify that required projects compile successfully.
 Possible command:
 
 ```bash
-dotnet build AlphaCarDetailing.sln --configuration Release
+dotnet build AlphaCarDetailing.slnx --configuration Release
 ```
 
 ## 12.3 Validation Evidence

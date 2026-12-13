@@ -12,6 +12,7 @@
     <File Path="global.json" />
   </Folder>
   <Folder Name="/src/" />
+  <Folder Name="/src/App_Data/" />
   <Folder Name="/src/Booking/">
     <Project Path="src/Booking/AlphaCarDetailing.Booking.Api/AlphaCarDetailing.Booking.Api.csproj" />
     <Project Path="src/Booking/AlphaCarDetailing.Booking.Application/AlphaCarDetailing.Booking.Application.csproj" />

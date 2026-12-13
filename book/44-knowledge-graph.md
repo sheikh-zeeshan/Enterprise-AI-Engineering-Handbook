@@ -5859,7 +5859,7 @@ The Validator Agent then executes the required tests using the Harness's determi
 An illustrative validation sequence might include:
 
 ```text
-dotnet build alpha-car-detailing.sln
+dotnet build alpha-car-detailing.slnx
 
 dotnet test tests/Booking.Contracts.Tests
 
@@ -7736,7 +7736,7 @@ The actual order and parallelism of validation gates should follow the Harness a
 For Alpha Car Detailing, a validation script might execute:
 
 ```text
-dotnet build alpha-car-detailing.sln
+dotnet build alpha-car-detailing.slnx
 
 dotnet test tests/Booking.Contracts.Tests
 

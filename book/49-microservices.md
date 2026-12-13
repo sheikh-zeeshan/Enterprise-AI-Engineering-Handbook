@@ -636,7 +636,7 @@ Inspect the existing Booking projects, accepted ADRs, repository Instructions, c
 From the repository root, the existing solution's verification entry point is:
 
 ```powershell
-dotnet test alpha-car-detailing/AlphaCarDetailing.sln
+dotnet test alpha-car-detailing/AlphaCarDetailing.slnx
 ```
 
 The later service and recovery checks must be added to the appropriate test projects or a deliberately scoped test harness. A successful baseline test run alone does not prove the new distributed behavior.

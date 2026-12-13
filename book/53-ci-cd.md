@@ -505,9 +505,9 @@ $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
 
 dotnet --info
-dotnet restore AlphaCarDetailing.sln
-dotnet build AlphaCarDetailing.sln --configuration Release --no-restore
-dotnet test AlphaCarDetailing.sln --configuration Release --no-build --no-restore
+dotnet restore AlphaCarDetailing.slnx
+dotnet build AlphaCarDetailing.slnx --configuration Release --no-restore
+dotnet test AlphaCarDetailing.slnx --configuration Release --no-build --no-restore
 ./scripts/instructions/validate-instructions.ps1
 ./scripts/skills/validate-skills.ps1
 ```
@@ -559,10 +559,10 @@ jobs:
         run: dotnet --info
 
       - name: Restore
-        run: dotnet restore AlphaCarDetailing.sln
+        run: dotnet restore AlphaCarDetailing.slnx
 
       - name: Build
-        run: dotnet build AlphaCarDetailing.sln -c Release --no-restore
+        run: dotnet build AlphaCarDetailing.slnx -c Release --no-restore
 
       - name: Domain tests
         run: |
@@ -653,9 +653,9 @@ ARG RUNTIME_IMAGE
 FROM ${SDK_IMAGE} AS build
 WORKDIR /src
 COPY . .
-RUN dotnet restore AlphaCarDetailing.sln
-RUN dotnet build AlphaCarDetailing.sln -c Release --no-restore -p:UseAppHost=false
-RUN dotnet test AlphaCarDetailing.sln -c Release --no-build --no-restore
+RUN dotnet restore AlphaCarDetailing.slnx
+RUN dotnet build AlphaCarDetailing.slnx -c Release --no-restore -p:UseAppHost=false
+RUN dotnet test AlphaCarDetailing.slnx -c Release --no-build --no-restore
 RUN dotnet publish src/Booking/AlphaCarDetailing.Booking.Api/AlphaCarDetailing.Booking.Api.csproj -c Release --no-build --no-restore -p:UseAppHost=false -o /out
 
 FROM ${RUNTIME_IMAGE} AS runtime

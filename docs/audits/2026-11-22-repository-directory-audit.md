@@ -147,7 +147,7 @@ Missing later-chapter capabilities include corporate account/fleet ownership che
 | `build/chapter50-verification/` | Event-contract lab: Contract.cs/project, JSON fixture/schema, Python verifier, figure copies, temporary databases. | **Preserve useful lab sources/fixtures first**, preferably under `examples/ch50-event-driven/`. Then delete generated outputs and disposable databases. |
 | `build/chapter51-verification/` | Security lab: extracted chapter C#, host/project, validation/render scripts, figures, browser profile and caches. | **Preserve reusable lab harness first**, then delete generated previews/caches. Replace machine-specific rendering scripts with shared tooling where appropriate. |
 | `build/chapter52-verification/` | Observability lab: extracted C#, project/host, verification results, render scripts and browser files. | **Preserve useful host/checks/results first**, preferably as a documented lab; then clean temporary output. |
-| `build/chapter54-verification/` | Booking contract-protection tests, a separate test project, extraction/render scripts and results. | **Preserve/promote the reusable test setup.** Tests are not included in AlphaCarDetailing.sln; extracted test source alone does not put it in the normal suite. Clean generated files afterward. |
+| `build/chapter54-verification/` | Booking contract-protection tests, a separate test project, extraction/render scripts and results. | **Preserve/promote the reusable test setup.** Tests are not included in AlphaCarDetailing.slnx; extracted test source alone does not put it in the normal suite. Clean generated files afterward. |
 | `build/chapter55-verification/` | Fleet-state replay PowerShell example, Python verifier, results, figure previews and browser profiles. | **Preserve reusable replay/verification setup first**, then clean generated output. It is a demonstration, not a live Fleet control plane. |
 | `build/diagrams/` | Temporary diagram debug/preview helpers and review images. | **Delete candidate** once visual review is complete and any useful helper has been retained elsewhere. Current diagram source/export authority is under `book/` and `diagrams/`. |
 | `build/publication/` | 57 generated publication Markdown files under `book/`. | **Delete candidate.** Recreate using the shared exporter's `--check --publication` command. Keep authoritative manuscripts. |
@@ -196,13 +196,13 @@ These file-level findings explain why some directories look out of date. Retain 
 Successful build command, from `alpha-car-detailing/`:
 
 ```powershell
-dotnet build AlphaCarDetailing.sln --no-restore --verbosity minimal --disable-build-servers -m:1 -p:UseSharedCompilation=false -nodeReuse:false
+dotnet build AlphaCarDetailing.slnx --no-restore --verbosity minimal --disable-build-servers -m:1 -p:UseSharedCompilation=false -nodeReuse:false
 ```
 
 Successful test command, from the same directory:
 
 ```powershell
-dotnet test AlphaCarDetailing.sln --no-build --no-restore --verbosity normal -m:1 -nodeReuse:false --logger 'trx;LogFilePrefix=directory-audit' --results-directory C:\AIHandbook\build\repository-audit\tests
+dotnet test AlphaCarDetailing.slnx --no-build --no-restore --verbosity normal -m:1 -nodeReuse:false --logger 'trx;LogFilePrefix=directory-audit' --results-directory C:\AIHandbook\build\repository-audit\tests
 ```
 
 The initial default parallel build was canceled by the execution environment; the initial default test attempt also stopped without diagnostics. The serial commands above completed. A subsequent standard restore wrote new intermediate restore state and failed on NU1900; these successful commands describe the earlier verified state, not a successful post-restore rerun. Resolve NuGet connectivity before repeating the full normal restore/build/test sequence. No project settings were relaxed to suppress this failure.

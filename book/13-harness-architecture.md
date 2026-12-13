@@ -1396,7 +1396,7 @@ Conceptually:
 {
   "gate": "build",
   "status": "passed",
-  "command": "dotnet build AlphaCarDetailing.sln",
+  "command": "dotnet build AlphaCarDetailing.slnx",
   "exitCode": 0,
   "startedAt": "2026-08-17T09:32:10Z",
   "completedAt": "2026-08-17T09:32:28Z",
@@ -1482,11 +1482,11 @@ or declarative configuration such as:
 gates:
   build:
     required: true
-    command: dotnet build AlphaCarDetailing.sln
+    command: dotnet build AlphaCarDetailing.slnx
 
   tests:
     required: true
-    command: dotnet test AlphaCarDetailing.sln
+    command: dotnet test AlphaCarDetailing.slnx
 
   architecture:
     required: true
@@ -1581,7 +1581,7 @@ The Build Gate verifies that the implementation can be compiled using the reposi
 For Alpha Car Detailing, a simplified command might be:
 
 ```bash
-dotnet build AlphaCarDetailing.sln --configuration Release
+dotnet build AlphaCarDetailing.slnx --configuration Release
 ```
 
 A mature Build Gate may additionally control:
@@ -1607,7 +1607,7 @@ The Test Gate validates required automated tests.
 For example:
 
 ```bash
-dotnet test AlphaCarDetailing.sln --configuration Release --no-build
+dotnet test AlphaCarDetailing.slnx --configuration Release --no-build
 ```
 
 Different test classes may become separate gates:
@@ -3371,7 +3371,7 @@ The build gate might contain:
 
 ```powershell
 dotnet build `
-    AlphaCarDetailing.sln `
+    AlphaCarDetailing.slnx `
     --configuration Release
 
 if ($LASTEXITCODE -ne 0) {
@@ -3412,7 +3412,7 @@ The test gate might execute:
 
 ```powershell
 dotnet test `
-    AlphaCarDetailing.sln `
+    AlphaCarDetailing.slnx `
     --configuration Release `
     --no-build
 
@@ -3581,7 +3581,7 @@ The static-analysis gate may execute the repository's approved tooling.
 For example:
 
 ```powershell
-dotnet format AlphaCarDetailing.sln `
+dotnet format AlphaCarDetailing.slnx `
     --verify-no-changes
 
 if ($LASTEXITCODE -ne 0) {
@@ -4839,7 +4839,7 @@ Claude may reason that the implementation is complete.
 The Harness executes:
 
 ```bash
-dotnet build AlphaCarDetailing.sln --configuration Release
+dotnet build AlphaCarDetailing.slnx --configuration Release
 ```
 
 and receives:
@@ -6218,8 +6218,8 @@ The Harness must still inspect the resulting change set before moving forward.
 Copilot may run:
 
 ```bash
-dotnet build AlphaCarDetailing.sln
-dotnet test AlphaCarDetailing.sln
+dotnet build AlphaCarDetailing.slnx
+dotnet test AlphaCarDetailing.slnx
 ```
 
 while implementing the feature.
@@ -6272,7 +6272,7 @@ jobs:
         with:
           dotnet-version: '10.0.x'
       - name: Build
-        run: dotnet build AlphaCarDetailing.sln --configuration Release
+        run: dotnet build AlphaCarDetailing.slnx --configuration Release
 
   tests:
     runs-on: ubuntu-latest
@@ -6282,7 +6282,7 @@ jobs:
         with:
           dotnet-version: '10.0.x'
       - name: Tests
-        run: dotnet test AlphaCarDetailing.sln --configuration Release
+        run: dotnet test AlphaCarDetailing.slnx --configuration Release
 
   architecture:
     runs-on: ubuntu-latest
@@ -7269,7 +7269,7 @@ Codex may need to execute commands during implementation.
 Examples include:
 
 ```bash
-dotnet build AlphaCarDetailing.sln
+dotnet build AlphaCarDetailing.slnx
 
 dotnet test tests/Booking.Application.Tests
 
@@ -7408,7 +7408,7 @@ After Codex completes implementation, the Harness runs the authoritative Build G
 For Alpha Car Detailing:
 
 ```bash
-dotnet build AlphaCarDetailing.sln --configuration Release
+dotnet build AlphaCarDetailing.slnx --configuration Release
 ```
 
 Suppose Codex reports:
@@ -7496,7 +7496,7 @@ The Harness decides whether another attempt is allowed.
 The Harness next runs the Test Gate:
 
 ```bash
-dotnet test AlphaCarDetailing.sln --configuration Release --no-build
+dotnet test AlphaCarDetailing.slnx --configuration Release --no-build
 ```
 
 Assume the result is:

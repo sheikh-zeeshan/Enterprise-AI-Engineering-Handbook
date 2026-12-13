@@ -7797,7 +7797,7 @@ Example output (illustrative only; no commands were executed for this manuscript
 
 Command:
 
-`dotnet build AlphaCarDetailing.sln -c Release`
+`dotnet build AlphaCarDetailing.slnx -c Release`
 
 Result:
 

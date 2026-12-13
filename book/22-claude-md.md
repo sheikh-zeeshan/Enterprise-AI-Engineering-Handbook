@@ -2539,7 +2539,7 @@ The working repository structure is:
 ```text
 alpha-car-detailing/
 │
-├── AlphaCarDetailing.sln
+├── AlphaCarDetailing.slnx
 ├── README.md
 ├── docs/
 │   ├── architecture/
@@ -3206,7 +3206,7 @@ A representative validation sequence is:
 ```powershell
 dotnet restore
 
-dotnet build AlphaCarDetailing.sln `
+dotnet build AlphaCarDetailing.slnx `
   --configuration Release `
   --no-restore
 
@@ -4007,7 +4007,7 @@ The commands must match the real repository.
 For example:
 
 ```powershell
-dotnet build AlphaCarDetailing.sln `
+dotnet build AlphaCarDetailing.slnx `
     --configuration Release
 
 dotnet test services/booking/tests/AlphaCarDetailing.Booking.UnitTests `
@@ -6273,7 +6273,7 @@ For example:
 ## Development Commands
 
 Build:
-dotnet build AlphaCarDetailing.sln
+dotnet build AlphaCarDetailing.slnx
 
 Unit tests:
 dotnet test services/booking/tests/AlphaCarDetailing.Booking.UnitTests

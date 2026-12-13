@@ -46,7 +46,7 @@ Do not create all these projects before their milestone. This is the target shap
 
 ```text
 alpha-car-detailing/
-  AlphaCarDetailing.sln
+  AlphaCarDetailing.slnx
   global.json
   Directory.Build.props
   Directory.Packages.props

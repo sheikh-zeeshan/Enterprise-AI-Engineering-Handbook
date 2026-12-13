@@ -600,7 +600,7 @@ Typical entry points include:
 For a .NET enterprise repository, initial entry points may include:
 
 ```text
-AlphaCarDetailing.sln
+AlphaCarDetailing.slnx
 Directory.Build.props
 Directory.Packages.props
 global.json
@@ -785,7 +785,7 @@ The deployment path answers how the process reaches an environment.
 For the Booking Service, discovery might trace:
 
 ```text
-AlphaCarDetailing.sln
+AlphaCarDetailing.slnx
     ↓
 Booking.Api.csproj
     ↓
@@ -2523,7 +2523,7 @@ Required discovery level:
 The agent identifies:
 
 ```text
-AlphaCarDetailing.sln
+AlphaCarDetailing.slnx
 Directory.Build.props
 Directory.Packages.props
 README.md

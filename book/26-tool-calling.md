@@ -479,7 +479,7 @@ For example:
 A shell command is an executable instruction sent to an operating system or shell:
 
 ```powershell
-dotnet build AlphaCarDetailing.sln
+dotnet build AlphaCarDetailing.slnx
 ```
 
 An application command represents an intent within the business application; using a command type does not by itself require full CQRS:
@@ -708,7 +708,7 @@ It can invoke compilers, test runners, formatters, package managers, linters, an
 For a .NET solution:
 
 ```powershell
-dotnet build AlphaCarDetailing.sln --configuration Release
+dotnet build AlphaCarDetailing.slnx --configuration Release
 ```
 
 A successful command indicates that the targeted solution built under the specified conditions.
@@ -723,7 +723,7 @@ For example:
 
 ```text
 BuildSolution(
-    solution = "AlphaCarDetailing.sln",
+    solution = "AlphaCarDetailing.slnx",
     configuration = "Release"
 )
 ```
@@ -1288,7 +1288,7 @@ The following JSON illustrates a proposed architecture contract, not a native Cl
   "target": {
     "repository": "alpha-car-detailing",
     "workspace": "run-workspace",
-    "solution": "AlphaCarDetailing.sln"
+    "solution": "AlphaCarDetailing.slnx"
   },
   "arguments": {
     "configuration": "Release"
@@ -1317,7 +1317,7 @@ For example, the Developer Agent requests:
 
 ```text
 Tool: dotnet.build
-Target: AlphaCarDetailing.sln
+Target: AlphaCarDetailing.slnx
 Environment: Isolated Run Workspace
 ```
 
@@ -1783,7 +1783,7 @@ alpha-car-detailing/
 │   ├── gates/
 │   └── runs/
 │
-└── AlphaCarDetailing.sln
+└── AlphaCarDetailing.slnx
 ```
 
 This structure is illustrative. The exercise assumes that the corresponding projects and tests exist or are added as part of the companion implementation.
@@ -2241,7 +2241,7 @@ A conceptual tool invocation is:
 {
   "tool": "dotnet.build",
   "arguments": {
-    "solution": "AlphaCarDetailing.sln",
+    "solution": "AlphaCarDetailing.slnx",
     "configuration": "Release",
     "noRestore": false
   }
@@ -2251,7 +2251,7 @@ A conceptual tool invocation is:
 An equivalent .NET CLI command is:
 
 ```powershell
-dotnet build AlphaCarDetailing.sln `
+dotnet build AlphaCarDetailing.slnx `
     --configuration Release
 ```
 
@@ -2273,7 +2273,7 @@ A successful execution might produce a structured record resembling:
   "tool": "dotnet.build",
   "executionStatus": "completed",
   "exitCode": 0,
-  "target": "AlphaCarDetailing.sln",
+  "target": "AlphaCarDetailing.slnx",
   "configuration": "Release",
   "artifact": "evidence/build-release.log"
 }
@@ -3164,7 +3164,7 @@ After implementing a coherent change, Claude Code can request shell execution to
 For example:
 
 ```powershell
-dotnet build AlphaCarDetailing.sln --configuration Release
+dotnet build AlphaCarDetailing.slnx --configuration Release
 ```
 
 Depending on the runtime and platform, Claude Code may invoke the command through `Bash` or another supported shell execution capability.
@@ -3773,7 +3773,7 @@ Both Claude Code and GitHub Copilot can use command execution capabilities to in
 For Alpha Car Detailing, the primary commands remain:
 
 ```powershell
-dotnet build AlphaCarDetailing.sln --configuration Release
+dotnet build AlphaCarDetailing.slnx --configuration Release
 ```
 
 ```powershell
@@ -3983,7 +3983,7 @@ With a contract such as:
 
 ```json
 {
-  "solution": "AlphaCarDetailing.sln",
+  "solution": "AlphaCarDetailing.slnx",
   "configuration": "Release",
   "timeoutSeconds": 180
 }
@@ -4445,7 +4445,7 @@ Codex can invoke the same .NET commands used by Claude Code.
 For example:
 
 ```powershell
-dotnet build AlphaCarDetailing.sln --configuration Release
+dotnet build AlphaCarDetailing.slnx --configuration Release
 ```
 
 ```powershell
@@ -4718,7 +4718,7 @@ A normalized operation might be:
 {
   "operation": "BuildDotNetSolution",
   "target": {
-    "solution": "AlphaCarDetailing.sln"
+    "solution": "AlphaCarDetailing.slnx"
   },
   "arguments": {
     "configuration": "Release"
@@ -5738,7 +5738,7 @@ Never promote untrusted tool output into authoritative instructions.
 Consider:
 
 ```powershell
-dotnet build AlphaCarDetailing.sln --configuration Release
+dotnet build AlphaCarDetailing.slnx --configuration Release
 ```
 
 A successful build demonstrates that the targeted solution compiled under the recorded conditions.
@@ -8608,7 +8608,7 @@ A conceptual tool request is:
 {
   "tool": "dotnet.build",
   "arguments": {
-    "solution": "AlphaCarDetailing.sln",
+    "solution": "AlphaCarDetailing.slnx",
     "configuration": "Release"
   }
 }

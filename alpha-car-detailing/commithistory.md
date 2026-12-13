@@ -21,7 +21,7 @@ The four Booking layers now live in `src/Booking/` and their three test projects
 ### What the manual setup creates
 
 - Four Booking projects under `src/Booking/` for API, Application, Domain, and Infrastructure. API and Application each have a `Features/Bookings/CreateBooking/` folder for UC-01.01. The API exposes `GET /health`.
-- Three xUnit projects under `tests/Booking/` for domain unit tests, HTTP component tests, and architecture dependency checks. Setup updates `AlphaCarDetailing.sln` to use these projects and removes the obsolete solution entries.
+- Three xUnit projects under `tests/Booking/` for domain unit tests, HTTP component tests, and architecture dependency checks. Setup updates `AlphaCarDetailing.slnx` to use these projects and removes the obsolete solution entries.
 - A console project at `tools/AlphaCarDetailing.SeedGenerator/` that previews deterministic customer, vehicle, station, service, and staffing fixtures as JSON. SQL Server loading and the booking endpoint remain future work.
 - A local, Git-ignored `.env` for the API environment, listening URL, and seed. The projects use the existing `global.json`, `Directory.Build.props`, `Directory.Packages.props`, `.editorconfig`, and `.gitignore`.
 

@@ -401,8 +401,8 @@ Compilation is necessary for most code changes, but compilation alone does not p
 For Alpha Car Detailing, a build check might include:
 
 ```bash
-dotnet restore AlphaCarDetailing.sln --locked-mode
-dotnet build AlphaCarDetailing.sln \
+dotnet restore AlphaCarDetailing.slnx --locked-mode
+dotnet build AlphaCarDetailing.slnx \
   --configuration Release \
   --no-restore \
   -warnaserror
@@ -1309,7 +1309,7 @@ alpha-car-detailing/
 │   │   └── booking-service.yaml
 │   └── scripts/
 │       └── validate-booking-service.ps1
-└── AlphaCarDetailing.sln
+└── AlphaCarDetailing.slnx
 ```
 
 Repository discovery is evidence-driven. The Validator Agent does not assume that solution-level test execution automatically includes contract, architecture, or deployment validation.
@@ -1427,10 +1427,10 @@ The recorded result is:
 The Validator Agent executes a locked restore and Release build:
 
 ```powershell
-dotnet restore .\AlphaCarDetailing.sln --locked-mode
+dotnet restore .\AlphaCarDetailing.slnx --locked-mode
 
 $null = New-Item -ItemType Directory -Force -Path .\artifacts
-dotnet build .\AlphaCarDetailing.sln `
+dotnet build .\AlphaCarDetailing.slnx `
     --configuration Release `
     --no-restore `
     -warnaserror `
@@ -1663,12 +1663,12 @@ Depending on the repository configuration, this may include:
 Example commands:
 
 ```powershell
-dotnet format .\AlphaCarDetailing.sln `
+dotnet format .\AlphaCarDetailing.slnx `
     --verify-no-changes `
     --severity warn `
     --no-restore
 
-dotnet build .\AlphaCarDetailing.sln `
+dotnet build .\AlphaCarDetailing.slnx `
     --configuration Release `
     --no-restore `
     -warnaserror
@@ -2220,7 +2220,7 @@ Validation controls discovered:
 - Repository instructions: CLAUDE.md
 - Validator role: harness/roles/validator.md
 - Validation profile: booking-service-v3
-- Build target: AlphaCarDetailing.sln
+- Build target: AlphaCarDetailing.slnx
 - Affected service: Booking
 - Required test groups: Domain, Application, Integration, Architecture,
   Contract
@@ -2298,14 +2298,14 @@ When the repository provides a governed validation script, Claude should prefer 
 The script may coordinate:
 
 ```powershell
-dotnet restore .\AlphaCarDetailing.sln --locked-mode
+dotnet restore .\AlphaCarDetailing.slnx --locked-mode
 
-dotnet build .\AlphaCarDetailing.sln `
+dotnet build .\AlphaCarDetailing.slnx `
     --configuration Release `
     --no-restore `
     -warnaserror
 
-dotnet test .\AlphaCarDetailing.sln `
+dotnet test .\AlphaCarDetailing.slnx `
     --configuration Release `
     --no-build `
     --logger "trx" `
@@ -3594,7 +3594,7 @@ It can then produce:
 ### Release build
 
 Check performed:
-Build AlphaCarDetailing.sln in Release mode with warnings treated as errors.
+Build AlphaCarDetailing.slnx in Release mode with warnings treated as errors.
 
 Expected condition:
 All projects compile with zero errors and no prohibited warnings.
@@ -6651,7 +6651,7 @@ Create a PowerShell validation step that:
 Use the Alpha Car Detailing solution as the target:
 
 ```text
-AlphaCarDetailing.sln
+AlphaCarDetailing.slnx
 ```
 
 **Expected outcome:** A reproducible build gate rather than a conversational claim that the solution compiles.
