@@ -116,8 +116,8 @@
     "name": "P1-15 · Manual · You · Accept checkpoint B",
     "detail": "Inspect retry and capacity evidence, reproduce one confirmation, and accept or return the candidate. Record the accepted revision before opening the next use case.",
     "dep": "P1-14",
-    "notes": "Owner review pending on fb508f3. See planning/checkpoint-b.md to reproduce confirmation, inspect retries and capacity, and accept or return. P1-16 awaits that decision.",
-    "status": 1
+    "notes": "Owner accepted fb508f3 for B. Dispatch UC-01.02 then UC-01.03. Retain checkpoint C for owner review.",
+    "status": 3
   },
   {
     "type": 1,
@@ -173,7 +173,7 @@
     "detail": "Phase 1: UC-01.01 create individual booking; UC-01.02 view; UC-01.03 cancel/reschedule\n\nbooking; reference IDs from customer, catalog, station\n\nBooking.Api, Booking.Application, Booking.Domain, Booking.Infrastructure; tests\n\nCreate/read/rejection tests; persistence/API integration evidence; no partial reservation on failure",
     "dep": "Suggested sequence after M0",
     "status": 1,
-    "notes": "fb508f3 · planning/checkpoint-b.md. Creation awaits owner acceptance. Read and amendments remain pending."
+    "notes": "Checkpoint B accepted. View and amendments remain open."
   },
   {
     "type": 2,
@@ -292,8 +292,8 @@
     "name": "UC-01.01 Create individual booking",
     "detail": "POST /bookings with an idempotency key. Accept vehicle, station, package and requested window. Resolve the customer from the local actor, calculate price and reserve capacity atomically. Return 201 with booking ID and confirmed appointment.",
     "dep": "Booking",
-    "status": 1,
-    "notes": "fb508f3 · planning/checkpoint-b.md. Implemented and verified. P1-15 awaiting owner decision."
+    "status": 3,
+    "notes": "Owner accepted fb508f3 at B. See planning/checkpoint-b.md."
   },
   {
     "type": 4,
@@ -972,7 +972,7 @@
     "name": "Manual · Accept or return candidate",
     "detail": "Record run ID, SHA, checks, decision and outstanding work in the planner. Issue separate briefs for UC-01.02 and UC-01.03.",
     "dep": "P1-15, P1-19",
-    "notes": "fb508f3 · planning/checkpoint-b.md. Owner decision requested for B. Later checkpoint C remains pending.",
+    "notes": "Owner accepted fb508f3 at B. Checkpoint C remains with the owner.",
     "status": 1
   }
 ]

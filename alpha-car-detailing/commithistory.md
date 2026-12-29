@@ -1,5 +1,9 @@
 # Alpha Car Detailing commit history
 
+## P1-15 Record owner approval of checkpoint B
+
+Owner accepted fb508f3 for B. Dispatch UC-01.02 then UC-01.03. Retain checkpoint C for owner review.
+
 ## P1-14 Verify UC-01.01 on SQL Server and submit checkpoint B
 
 Reviewed the diff against checkpoint A. Clean fb508f3 passed all 18 tests and five harness checks in AlphaRun-6b70ec8a321a4ed0ac96ad3d70172bb3. See planning/checkpoint-b.md. P1-15 remains with the owner.

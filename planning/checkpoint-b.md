@@ -1,6 +1,6 @@
 # Checkpoint B · Owner review
 
-**Candidate** `fb508f3c5f1ab4849b7e377a3ef61ec08fe03870` · **Decision pending** · [Request and replay instructions](../alpha-car-detailing/docs/uc-01-01.md#p1-13--reproduce-a-confirmation)
+**Owner accepted** `fb508f3` for checkpoint B. [Request and replay instructions](../alpha-car-detailing/docs/uc-01-01.md#p1-13--reproduce-a-confirmation)
 
 The owner accepted `d52ee54` at A. P1-12 defined the assignment and P1-13 supplied the candidate. Run `AlphaRun-6b70ec8a321a4ed0ac96ad3d70172bb3` used a detached local clone of the candidate. The validator returned 0 and the checkout was clean afterward. The following evidence summarizes that run so the review can be repeated after temporary logs expire.
 
