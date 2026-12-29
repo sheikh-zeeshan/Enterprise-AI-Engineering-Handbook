@@ -1,5 +1,9 @@
 # Alpha Car Detailing commit history
 
+## P1-12 Map UC-01.01 to migration 001 and the checkpoint B matrix
+
+Lead plan at alpha-car-detailing/docs/uc-01-01.md maps the approved contract to the transaction, owners, affected paths and SQL acceptance tests.
+
 ## P1-11 Record owner acceptance of checkpoint A
 
 Owner accepted d52ee54 and released UC-01.01 against docs/booking-contract.md. Checkpoint B remains with the owner.

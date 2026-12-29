@@ -92,8 +92,8 @@
     "name": "P1-12 · Agent · Lead · Plan UC-01.01 against the accepted revision",
     "detail": "Return affected files, mapping to the approved booking schema, transaction and concurrency approach, and a test for each acceptance criterion. Escalate unresolved business or ownership decisions to you.",
     "dep": "P1-11",
-    "notes": "",
-    "status": 0
+    "notes": "Lead plan at alpha-car-detailing/docs/uc-01-01.md maps the approved contract to the transaction, owners, affected paths and SQL acceptance tests.",
+    "status": 3
   },
   {
     "type": 1,
@@ -172,8 +172,8 @@
     "name": "M1 — Booking foundation",
     "detail": "Phase 1: UC-01.01 create individual booking; UC-01.02 view; UC-01.03 cancel/reschedule\n\nbooking; reference IDs from customer, catalog, station\n\nBooking.Api, Booking.Application, Booking.Domain, Booking.Infrastructure; tests\n\nCreate/read/rejection tests; persistence/API integration evidence; no partial reservation on failure",
     "dep": "Suggested sequence after M0",
-    "status": 0,
-    "notes": ""
+    "status": 1,
+    "notes": "UC-01.01 dispatched against d52ee54."
   },
   {
     "type": 2,
@@ -292,8 +292,8 @@
     "name": "UC-01.01 Create individual booking",
     "detail": "POST /bookings with an idempotency key. Accept vehicle, station, package and requested window. Resolve the customer from the local actor, calculate price and reserve capacity atomically. Return 201 with booking ID and confirmed appointment.",
     "dep": "Booking",
-    "status": 0,
-    "notes": ""
+    "status": 1,
+    "notes": "See alpha-car-detailing/docs/uc-01-01.md and docs/booking-contract.md for the approved endpoint."
   },
   {
     "type": 4,
