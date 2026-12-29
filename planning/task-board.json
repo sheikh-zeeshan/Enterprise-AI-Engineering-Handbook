@@ -60,8 +60,8 @@
     "name": "P1-08 · Manual · You · Align repository instructions and activate relevant skills",
     "detail": "AGENTS.md, CLAUDE.md, build/test guide, and selected skills point to the recreated paths, SQL Server, and working commands. Both repository guidance validators pass.",
     "dep": "P1-04, P1-06",
-    "notes": "",
-    "status": 0
+    "notes": "Both instructions and skills validators passed. Booking guidance links the SQL Server contract, current project paths and isolated test runner.",
+    "status": 3
   },
   {
     "type": 1,

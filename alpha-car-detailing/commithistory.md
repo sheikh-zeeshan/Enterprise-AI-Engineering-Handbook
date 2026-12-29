@@ -1,5 +1,9 @@
 # Alpha Car Detailing commit history
 
+## P1-08 Align Booking guidance and validation commands
+
+Both instructions and skills validators passed. Booking guidance links the SQL Server contract, current project paths and isolated test runner.
+
 ## P1-07 Exercise live SQL bootstrap and API tests in Windows PR checks
 
 Release build and scripts/verify-booking.ps1 passed with isolated LocalDB, repeated migration and seed, and eight tests including health and architecture. Root Windows PR workflow added. Remote CI execution pending.
