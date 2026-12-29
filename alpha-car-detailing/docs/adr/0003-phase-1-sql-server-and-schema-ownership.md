@@ -1,8 +1,9 @@
 # ADR 0003 — Phase 1 SQL Server and schema ownership
 
 ## Status
+Accepted
 
-Proposed for owner review under P1-02. The Phase 1 plan already selects a single SQL Server database. This record specifies how the team will manage its schema.
+<!-- Proposed for owner review under P1-02. The Phase 1 plan already selects a single SQL Server database. This record specifies how the team will manage its schema. -->
 
 ## Context
 

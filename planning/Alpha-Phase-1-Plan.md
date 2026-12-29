@@ -10,14 +10,14 @@
 | B. First booking accepted | The agent delivers `POST /api/bookings`. You book one seeded vehicle, replay the request, and demonstrate that a competing request cannot occupy the same capacity. |
 | C. Phase 1 accepted | An authorized actor can view and amend an appointment. Release, replacement, history, and protection against cross-account access are verified on the accepted revision. |
 
-## Current Phase 1 handoff — December 13, 2026
+## Current Phase 1 handoff
 
-The legacy reset and .NET scaffolding are complete (P1-01 and P1-03). The solution contains four Booking layers, three xUnit projects, and SeedGenerator. The API exposes its health endpoint. All three business use cases still require implementation.
+See the [verified roadmap](../ROADMAP.md#verification-evidence) and [canonical board](task-board.json). P1-01, P1-03, P1-05 and P1-06 are complete. The API exposes its health endpoint. All three business use cases still require implementation.
 
 | Work item | Current evidence | Remaining work |
 |---|---|---|
-| P1-02, P1-05 | Versioned SQL Server DDL, a read-only baseline verification script and two proposed ADRs are available. | Review the contract and ADRs, apply revision 001 on a new development database, rerun it, and record the verification result. |
-| P1-04, P1-06–08 | Release build and eight scaffold tests pass. SeedGenerator emits a deterministic JSON preview. | Finish repeatable build/format/failure checks, apply seed data twice, run SQL integration checks in CI, and align repository guidance. |
+| P1-02, P1-05 | ADRs 0003 and 0004 are marked accepted. Migration 001 passed application, reapplication and verification on LocalDB. | Confirm the trusted actor and contract outcomes for UC-01.01. |
+| P1-04, P1-06–08 | Release build, eight scaffold tests and repeat SQL seeding passed. The invalid command returned 1. | Resolve three whitespace diagnostics, verify PR checks including SQL and align repository guidance. |
 | P1-09–11 | The manual scaffold is available for a harness handoff. | Connect the runner, execute a recorded rehearsal and accept checkpoint A. |
 | P1-12–15 | The create contract and acceptance matrix are documented. | Implement and prove UC-01.01, including concurrency, rollback and replay, then accept checkpoint B. |
 | P1-16–19 | The schema supports account-scoped reads and linked appointment replacements. | Implement UC-01.02 and UC-01.03, verify all three against SQL Server, and accept checkpoint C. |

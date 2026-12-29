@@ -1,8 +1,9 @@
 # ADR 0004 — Atomic retail booking and staffed slot reservations
 
 ## Status
+Accepted
 
-Proposed for owner review under P1-02 and concurrency validation under P1-14.
+<!-- Proposed for owner review under P1-02 and concurrency validation under P1-14. -->
 
 ## Context
 

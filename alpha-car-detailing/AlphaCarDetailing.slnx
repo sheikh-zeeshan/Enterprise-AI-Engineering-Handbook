@@ -26,6 +26,6 @@
     <Project Path="tests/Booking/AlphaCarDetailing.Booking.UnitTests/AlphaCarDetailing.Booking.UnitTests.csproj" />
   </Folder>
   <Folder Name="/tools/">
-    <Project Path="tools/AlphaCarDetailing.SeedGenerator/AlphaCarDetailing.SeedGenerator.csproj" />
+    <Project Path="tools/SeedGenerator/SeedGenerator.csproj" Id="29d99e2d-b851-4b39-a9c9-c6c2c69d97b8" />
   </Folder>
 </Solution>

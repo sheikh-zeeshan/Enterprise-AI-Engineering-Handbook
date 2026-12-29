@@ -4,6 +4,8 @@
 
 ## Purpose
 
+New contributors and AI agents can start with the [project handoff](PROJECT-CONTEXT.md) and check the [phase progress report](ROADMAP.md#delivery-snapshot) before choosing work.
+
 This repository contains the source material, companion examples, reusable prompts, skills, governance assets, and automation harness for the **Enterprise AI Engineering Handbook**.
 
 The handbook teaches durable **AI Engineering** practices rather than tool-specific prompt tricks. Claude Code is the primary implementation platform because it is the organization's selected development agent, while GitHub Copilot and OpenAI Codex are compared where their workflows materially differ.

@@ -42,7 +42,7 @@ $prefix = 'AlphaCarDetailing.Booking'
 $services = 'src/Booking'
 $tests = 'tests/Booking'
 $apiProject = "$services/$prefix.Api/$prefix.Api.csproj"
-$seedName = 'AlphaCarDetailing.SeedGenerator'
+$seedName = 'SeedGenerator'
 $seedProject = "tools/$seedName/$seedName.csproj"
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 
