@@ -2,7 +2,7 @@
 
 ## Delivery snapshot
 
-**Alpha Phase 1 has 4 of 20 tasks done (20%), 3 in progress, 13 to do and 0 blocked.** Checkpoint A remains open. The database and fixtures passed local verification. Formatting, contract approval, pipeline evidence and the harness rehearsal remain outstanding. All three Booking operations await implementation. See the [LLM handoff](PROJECT-CONTEXT.md).
+**Alpha Phase 1 has 11 of 20 tasks done (55%), 1 in progress and 8 to do.** P1-11 awaits the owner's checkpoint A decision on `d52ee54`. UC-01.01 creation is the first assignment after approval. See the [first contract](alpha-car-detailing/docs/booking-contract.md).
 
 [planning/task-board.json](planning/task-board.json) is the sole progress record. Import it into the [planner](planning/Alpha-Baseline-Planner.html) and save updates back to this path. Counts use only the 20 equally weighted implementation tasks (type 1). Milestones and acceptance checks overlap those tasks.
 
@@ -10,29 +10,45 @@
 
 | Stage | Done / total | In progress | To do | Evidence and remaining acceptance work |
 |---|---:|---:|---:|---|
-| A · Manual baseline, P1-01–11 | 4/11 | 3 | 4 | Reset, scaffold, SQL baseline and repeatable fixtures passed. Close P1-02, 04 and 07 before completing guidance, rehearsal and acceptance. |
+| A · Manual baseline, P1-01–11 | 10/11 | 1 | 0 | Clean rehearsal passed. Awaiting owner acceptance of the baseline and first assignment. |
 | B · Create, P1-12–15 | 0/4 | 0 | 4 | After A, plan and implement UC-01.01. Prove successful creation, retry safety and competing requests on SQL Server. Review and accept the revision. |
 | C · Appointment lifecycle, P1-16–19 | 0/4 | 0 | 4 | After B, implement UC-01.02 and UC-01.03. Test account isolation, cancellation, replacement, failed moves and retained history. Verify all three operations together and record acceptance. |
-| Independent utility, P1-20 | 0/1 | 0 | 1 | Build and test the ProjectTracker console separately. The browser planner already exists. |
+| Independent utility, P1-20 | 1/1 | 0 | 0 | [ProjectTracker](planning/Alpha-Phase-1-Plan.md#projecttracker-console) passed list, show, status, failed-write and planner import checks. |
 
 **Checkpoint A detail.** The [Phase 1 plan](planning/Alpha-Phase-1-Plan.md) defines the demonstrations required at each checkpoint.
 
 | Task | Board status | What exists and what closes the task |
 |---|---|---|
 | P1-01 and P1-03 | Done | Legacy reset and eight-project [solution](alpha-car-detailing/AlphaCarDetailing.slnx). The API serves a health check. |
-| P1-02 | In progress | ADRs 0003 and 0004 document ownership and reservations. Confirm the trusted actor, request outcomes and matching acceptance examples. |
-| P1-04 | In progress | Release restore and build passed. The invalid command exited 1. Fix whitespace in SeedDatabase.cs lines 23–24 and rerun format verification. |
+| P1-02 | Done | [First handoff](alpha-car-detailing/docs/booking-contract.md) defines the trusted development actor, service boundaries, request and expected outcomes. |
+| P1-04 | Done | Release restore, build and format passed after fixing SeedDatabase.cs. Invalid baseline mode returned 1. |
 | P1-05 | Done | [Migration 001 and verifier](alpha-car-detailing/database/README.md) passed twice on empty LocalDB. All 26 tables verified. |
 | P1-06 | Done | [SeedGenerator](alpha-car-detailing/tools/SeedGenerator/) preview left the database empty apart from migration history. Apply inserted 58 fixtures, then zero. Repeated runs preserved keys and values. |
-| P1-07 | In progress | Eight tests and a manual SQL run passed. Verify the PR workflow from the repository root and include a repeatable SQL check. |
-| P1-08–11 | To do | Instructions and skills exist. Validate their fit, prepare the bounded task, capture a read-only harness run and record the owner's checkpoint A decision. |
+| P1-07 | Done | Eight tests and [isolated LocalDB checks](alpha-car-detailing/scripts/verify-booking.ps1) passed locally. The [Windows workflow](.github/workflows/phase-one.yml) runs these checks on pull requests. Hosted execution remains unverified. |
+| P1-08–09 | Done | Four instructions and eight skills validated. The [runner and role brief](harness/phase-one.md) define the evidence and first dispatch. |
+| P1-10 | Done | Clean checkout passed all five checks. See the recorded replay below. |
+| P1-11 | In progress | Owner review requested for `d52ee54`. Record the decision before P1-12. |
 
 ### Verification evidence
 
-Tested the working tree at `b243293` with local solution, package and SeedGenerator changes. The generator source was untracked at verification time. Include it in the checkpoint revision for a clean-checkout rehearsal.
+**Checkpoint A candidate** · `d52ee54d03ff4f27ff6e72956ec8ac20b44ca209` · run `AlphaRun-63eaec8a5c82400db01fd9ade7aa320b`. The first rehearsal at `a1c7948` failed on CRLF conversion. The rerun used a detached clone with LF rules, and Git reported a clean tree after validation. Reproduce with the [harness](harness/phase-one.md) using `-Revision d52ee54`. The runner prints its temporary evidence directory. Each step has a numbered log and separate stderr file alongside commands.txt and revision.txt.
+
+| Log | Local result | Exit |
+|---|---|---:|
+| step-0 | Release restore and build, zero warnings and errors | 0 |
+| step-1 | Full solution format verification | 0 |
+| step-2 | Four instruction checks passed | 0 |
+| step-3 | Eight skills passed | 0 |
+| step-4 | Isolated LocalDB, migration twice, preview, six linked vehicles, 74 inserts then zero, post-seed verification and instance deletion. Four architecture, one HTTP health and three unit tests passed. Zero skipped. | 0 |
+
+The [booking brief](alpha-car-detailing/docs/booking-contract.md) covers only UC-01.01. The clean bootstrap validates the health endpoint. Creation, appointment queries and changes are subsequent checkpoints.
+
+#### Earlier baseline run
+
+The original verification at `b243293` included local solution, package and generator changes. Commit `54d135a` captured these inputs. The following results describe that initial run.
 
 - **Build and tests.** From `alpha-car-detailing` with SDK 10.0.405, `dotnet build AlphaCarDetailing.slnx -c Release -m:1` restored and built eight projects with zero warnings or errors. `AlphaBaseline.cmd test` passed 3 unit, 4 architecture and 1 API component test. The test host returned HTTP 200 and Healthy for `/health`.
-- **Failure checks.** `AlphaBaseline.cmd invalid-mode` exited 1 as expected. `dotnet format AlphaCarDetailing.slnx --verify-no-changes --no-restore` exited 1 with three WHITESPACE diagnostics. The companion workflow under `alpha-car-detailing/.github/workflows/` has no SQL step. No root PR workflow was found.
+- **Initial failure checks.** Invalid baseline mode returned 1. Three format diagnostics led to the P1-04 formatting fix. The root Windows workflow now supersedes the original companion-only checks.
 - **Database.** On disposable SQL Server LocalDB 17.0.4025.3, applied [001](alpha-car-detailing/database/migrations/001-retail-booking.sql) twice. [Baseline verification](alpha-car-detailing/database/verify/001-baseline.sql) returned revision 1 and 26 tables on both runs with the same application timestamp. Verified 26 primary keys, 38 foreign keys, 25 checks, three active-slot indexes and empty Booking tables.
 - **Fixtures.** Ran a temporary copy of the Release console against an isolated `src/App_Data/alphadb.mdf` with `preview` and `apply --date 2030-01-15 --seed 101 --count 2` using the same options for each run. Two account–vehicle links, a PKR 800 price and 20 staffed slots across five bays and five technicians covered 08:00–09:00 UTC. A further replay added zero rows. Full table snapshots matched and `DBCC CHECKCONSTRAINTS` returned no violations. The baseline verifier passed again after seeding. Removed the temporary databases and instance.
 

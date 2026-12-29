@@ -76,16 +76,16 @@
     "name": "P1-10 · Agent · Validator · Run a read-only baseline rehearsal",
     "detail": "The harness validates the scaffold at the specified revision and returns run ID, commands, exit codes, test counts, and artifact paths. Record an unavailable runner or database as a blocker.",
     "dep": "P1-09",
-    "notes": "First clean checkout of a1c7948 exposed CRLF format errors. Pin LF for C# and collect separate stdout and stderr before replay.",
-    "status": 1
+    "notes": "Clean candidate d52ee54 passed run AlphaRun-63eaec8a5c82400db01fd9ade7aa320b. Five exit codes zero, eight tests passed, 74 inserts then zero. See ROADMAP.md for replay and evidence. P1-11 awaits the owner.",
+    "status": 3
   },
   {
     "type": 1,
     "name": "P1-11 · Manual · You · Accept checkpoint A and release the first task",
     "detail": "Reproduce setup from a clean checkout, inspect the rehearsal evidence, and record the approved baseline revision and UC-01.01 brief.",
     "dep": "P1-10",
-    "notes": "",
-    "status": 0
+    "notes": "Awaiting owner approval for d52ee54 and docs/booking-contract.md. Read ROADMAP.md verification evidence before release.",
+    "status": 1
   },
   {
     "type": 1,
@@ -165,7 +165,7 @@
     "detail": "Handbook Chapters 1–7; repository discovery\n\nExisting solution, build rules, tests, Instructions, Skills\n\nRecreate or verify solution and project structure; document chosen SQL Server development setup\n\nRepository map; build/test/start commands; initial verified Git revision; known-issues list",
     "dep": "Repository discovery",
     "status": 1,
-    "notes": "Scaffold, SQL and fixtures verified. Build formatting and checkpoint A remain open."
+    "notes": "Release build, format, LocalDB, fixtures and clean rehearsal passed at d52ee54. Owner decision at A pending."
   },
   {
     "type": 2,

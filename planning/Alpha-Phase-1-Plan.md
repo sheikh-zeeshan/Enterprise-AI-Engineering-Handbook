@@ -12,13 +12,13 @@
 
 ## Current Phase 1 handoff
 
-See the [verified roadmap](../ROADMAP.md#verification-evidence) and [canonical board](task-board.json). P1-01, P1-03, P1-05 and P1-06 are complete. The API exposes its health endpoint. All three business use cases still require implementation.
+See the [verification evidence](../ROADMAP.md#verification-evidence) and [canonical board](task-board.json). All three business operations await checkpoint A release.
 
 | Work item | Current evidence | Remaining work |
 |---|---|---|
-| P1-02, P1-05 | ADRs 0003 and 0004 are marked accepted. Migration 001 passed application, reapplication and verification on LocalDB. | Confirm the trusted actor and contract outcomes for UC-01.01. |
-| P1-04, P1-06–08 | Release build, eight scaffold tests and repeat SQL seeding passed. The invalid command returned 1. | Resolve three whitespace diagnostics, verify PR checks including SQL and align repository guidance. |
-| P1-09–11 | The manual scaffold is available for a harness handoff. | Connect the runner, execute a recorded rehearsal and accept checkpoint A. |
+| P1-01–06 | [First contract](../alpha-car-detailing/docs/booking-contract.md), four-layer solution, accepted SQL decisions, live migration and repeat fixtures are available. | Include these inputs in the checkpoint review. |
+| P1-07–08 | Windows PR checks cover SQL, build, formatting, tests and both guidance validators. | Review local evidence alongside the first hosted CI run when available. |
+| P1-09–11 | The [handoff](../harness/phase-one.md) defines the isolated runner and the first bounded assignment. | Record the owner's decision against the rehearsed SHA before opening P1-12. |
 | P1-12–15 | The create contract and acceptance matrix are documented. | Implement and prove UC-01.01, including concurrency, rollback and replay, then accept checkpoint B. |
 | P1-16–19 | The schema supports account-scoped reads and linked appointment replacements. | Implement UC-01.02 and UC-01.03, verify all three against SQL Server, and accept checkpoint C. |
 | P1-20 | ProjectTracker is a separate planning utility. | Build it independently of the Booking handoff. |

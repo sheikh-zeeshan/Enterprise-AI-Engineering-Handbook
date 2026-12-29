@@ -20,7 +20,7 @@ Alpha Car Detailing is that application. A nationwide operator serves walk-ins a
 
 ## Current implementation
 
-Start inside [alpha-car-detailing](alpha-car-detailing/) with [AGENTS.md](alpha-car-detailing/AGENTS.md) and the architecture, coding and testing rules under `instructions/`. Inspect `git status -sb` and `git log -1 --oneline` first. The snapshot at b243293 includes local changes to the solution, package versions, baseline script, ADRs and seed tool. Preserve them and check whether the next checkout contains them.
+Start inside [alpha-car-detailing](alpha-car-detailing/) with [AGENTS.md](alpha-car-detailing/AGENTS.md) and the engineering instructions. Inspect `git status -sb` and `git log -1 --oneline`. Use the [handoff](harness/phase-one.md) to reproduce the exact revision under review.
 
 The .NET 10 solution has four Booking projects, three test projects and a seed console. The [API entry point](alpha-car-detailing/src/Booking/AlphaCarDetailing.Booking.Api/Program.cs) exposes `/health`. The domain has a vehicle registration value object. Application and Infrastructure currently contain project definitions. Unit, component and architecture tests cover registration, health and dependency boundaries. A successful health response proves the host starts. Booking behavior needs separate tests.
 
@@ -47,6 +47,6 @@ if ($LASTEXITCODE) { throw 'Baseline tests failed' }
 dotnet run --project tools/SeedGenerator -- preview --date 2030-01-15 --seed 101 --count 2
 ```
 
-For live validation, align the disposable database with the [generator path](alpha-car-detailing/tools/SeedGenerator/ProjectPaths.cs). The generator checks the attached MDF at `src/App_Data/alphadb.mdf`. The SQL guide uses a sample database name. Verify both point to the same file. Apply migration 001, run the empty-table verification, then rerun the migration. Run the generator with `apply` twice using identical explicit arguments and compare row counts and values. The default date changes with the clock.
+For live SQL Server checks on Windows, run `.\scripts\verify-booking.ps1` after `.\AlphaBaseline.cmd build`. It uses an isolated LocalDB instance, a temporary copy of the compiled generator and six customers. The script restores the prior environment and removes the disposable database on exit. See the [trusted actor and first contract](alpha-car-detailing/docs/booking-contract.md).
 
 Record the revision, local differences, commands, exit codes, test counts and database results. Run the read-only harness rehearsal and obtain checkpoint A acceptance before assigning creation. For later handoffs include the task ID, allowed files, acceptance tests, actual diff, unresolved failures and next decision. Keep credentials out of evidence. Update the [roadmap](ROADMAP.md) and the planning board when status changes.

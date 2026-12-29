@@ -1,5 +1,9 @@
 # Alpha Car Detailing commit history
 
+## P1-10 Record clean rehearsal and submit checkpoint A for review
+
+Clean candidate d52ee54 passed run AlphaRun-63eaec8a5c82400db01fd9ade7aa320b. Five exit codes zero, eight tests passed, 74 inserts then zero. See ROADMAP.md for replay and evidence. P1-11 awaits the owner.
+
 ## P1-10 Preserve C# line endings and capture failed rehearsal exits
 
 First clean checkout of a1c7948 exposed CRLF format errors. Pin LF for C# and collect separate stdout and stderr before replay.
