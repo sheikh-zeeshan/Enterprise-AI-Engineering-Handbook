@@ -108,16 +108,16 @@
     "name": "P1-14 · Agent · Reviewer, Validator, Evaluator · Review and verify the first booking",
     "detail": "Review the diff, run the acceptance matrix on SQL Server, and map criteria to results on one candidate revision. Route failures back to the Developer and rerun affected checks.",
     "dep": "P1-13",
-    "notes": "",
-    "status": 0
+    "notes": "Reviewed the diff against checkpoint A. Clean fb508f3 passed all 18 tests and five harness checks in AlphaRun-6b70ec8a321a4ed0ac96ad3d70172bb3. See planning/checkpoint-b.md. P1-15 remains with the owner.",
+    "status": 3
   },
   {
     "type": 1,
     "name": "P1-15 · Manual · You · Accept checkpoint B",
     "detail": "Inspect retry and capacity evidence, reproduce one confirmation, and accept or return the candidate. Record the accepted revision before opening the next use case.",
     "dep": "P1-14",
-    "notes": "",
-    "status": 0
+    "notes": "Owner review pending on fb508f3. See planning/checkpoint-b.md to reproduce confirmation, inspect retries and capacity, and accept or return. P1-16 awaits that decision.",
+    "status": 1
   },
   {
     "type": 1,
@@ -173,7 +173,7 @@
     "detail": "Phase 1: UC-01.01 create individual booking; UC-01.02 view; UC-01.03 cancel/reschedule\n\nbooking; reference IDs from customer, catalog, station\n\nBooking.Api, Booking.Application, Booking.Domain, Booking.Infrastructure; tests\n\nCreate/read/rejection tests; persistence/API integration evidence; no partial reservation on failure",
     "dep": "Suggested sequence after M0",
     "status": 1,
-    "notes": "UC-01.01 dispatched against d52ee54."
+    "notes": "fb508f3 · planning/checkpoint-b.md. Creation awaits owner acceptance. Read and amendments remain pending."
   },
   {
     "type": 2,
@@ -293,7 +293,7 @@
     "detail": "POST /bookings with an idempotency key. Accept vehicle, station, package and requested window. Resolve the customer from the local actor, calculate price and reserve capacity atomically. Return 201 with booking ID and confirmed appointment.",
     "dep": "Booking",
     "status": 1,
-    "notes": "See alpha-car-detailing/docs/uc-01-01.md and docs/booking-contract.md for the approved endpoint."
+    "notes": "fb508f3 · planning/checkpoint-b.md. Implemented and verified. P1-15 awaiting owner decision."
   },
   {
     "type": 4,
@@ -876,16 +876,16 @@
     "name": "Reservation concurrency control",
     "detail": "Choose and test a transaction strategy to prevent duplicate active bay or staff allocations.",
     "dep": "",
-    "status": 0,
-    "notes": ""
+    "status": 3,
+    "notes": "fb508f3 · planning/checkpoint-b.md. Transaction-scoped vehicle and station locks, live slot indexes and capacity races passed."
   },
   {
     "type": 7,
     "name": "Local identity fixture",
     "detail": "Define how to bind the trusted actor to the seeded account. Require real authentication and authorization before shared use.",
     "dep": "",
-    "status": 0,
-    "notes": ""
+    "status": 3,
+    "notes": "Development actor resolves an active local account. Production omits the fixture endpoint. See docs/booking-contract.md."
   },
   {
     "type": 8,
@@ -900,40 +900,40 @@
     "name": "Create a valid booking",
     "detail": "HTTP 201, one confirmed header and item, correct retail price snapshot, booking number and assigned interval. The occupied contiguous 15-minute slots cover the service duration.",
     "dep": "B · UC-01.01",
-    "notes": "",
-    "status": 0
+    "notes": "fb508f3 · planning/checkpoint-b.md. Verified with HTTP and isolated SQL Server.",
+    "status": 3
   },
   {
     "type": 8,
     "name": "Reject ineligible requests",
     "detail": "Past date, multiple vehicles, wrong account, incompatible service, closed station, or unavailable qualified staff produces the agreed rejection and zero partial writes. Return alternative times where available.",
     "dep": "B · BR-02, BR-06, BR-07",
-    "notes": "",
-    "status": 0
+    "notes": "fb508f3 · planning/checkpoint-b.md. Verified with HTTP and isolated SQL Server.",
+    "status": 3
   },
   {
     "type": 8,
     "name": "Retry or conflict",
     "detail": "Same account, operation, key and payload returns the original result. Changed payload with the same key yields conflict and preserves the original. Exercise concurrent retries as well as sequential ones.",
     "dep": "B · BR-16, AT-12, AT-13",
-    "notes": "",
-    "status": 0
+    "notes": "fb508f3 · planning/checkpoint-b.md. Verified with HTTP and isolated SQL Server.",
+    "status": 3
   },
   {
     "type": 8,
     "name": "Compete for capacity",
     "detail": "Two requests for the last staffed bay yield one confirmation. Six requests with five compatible staffed bays yield at most five. One vehicle cannot overlap across stations.",
     "dep": "B · CAP-01, AT-04, AT-08",
-    "notes": "",
-    "status": 0
+    "notes": "fb508f3 · planning/checkpoint-b.md. Verified with HTTP and isolated SQL Server.",
+    "status": 3
   },
   {
     "type": 8,
     "name": "Roll back a partial write",
     "detail": "Inject failure after a booking write. No partial header, item, reservation, or successful deduplication result survives. A retry can complete.",
     "dep": "B · UC-01.01",
-    "notes": "",
-    "status": 0
+    "notes": "fb508f3 · planning/checkpoint-b.md. Verified with HTTP and isolated SQL Server.",
+    "status": 3
   },
   {
     "type": 8,
@@ -964,15 +964,15 @@
     "name": "Agent · Plan, implement, review and validate",
     "detail": "Use the bounded P1-13 brief in Alpha-Phase-1-Plan.md. Restrict the first run to UC-01.01. Capture evidence on the candidate revision.",
     "dep": "P1-12 through P1-14",
-    "notes": "",
-    "status": 0
+    "notes": "fb508f3 · planning/checkpoint-b.md. UC-01.01 review complete. All five checks passed.",
+    "status": 3
   },
   {
     "type": 9,
     "name": "Manual · Accept or return candidate",
     "detail": "Record run ID, SHA, checks, decision and outstanding work in the planner. Issue separate briefs for UC-01.02 and UC-01.03.",
     "dep": "P1-15, P1-19",
-    "notes": "",
-    "status": 0
+    "notes": "fb508f3 · planning/checkpoint-b.md. Owner decision requested for B. Later checkpoint C remains pending.",
+    "status": 1
   }
 ]

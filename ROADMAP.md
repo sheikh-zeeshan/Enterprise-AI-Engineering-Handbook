@@ -2,7 +2,7 @@
 
 ## Delivery snapshot
 
-**Alpha Phase 1 has 14 of 20 tasks done (70%), 0 in progress and 6 to do.** UC-01.01 is implemented locally. Independent clean revision verification and owner acceptance remain.
+**Alpha Phase 1 has 15 of 20 tasks done (75%), 1 in progress and 4 to do.** The owner accepted `d52ee54` at A. [Checkpoint B](planning/checkpoint-b.md) awaits owner review of `fb508f3`. P1-16 requires the accepted revision.
 
 [planning/task-board.json](planning/task-board.json) is the sole progress record. Import it into the [planner](planning/Alpha-Baseline-Planner.html) and save updates back to this path. Counts use only the 20 equally weighted implementation tasks (type 1). Milestones and acceptance checks overlap those tasks.
 
@@ -11,7 +11,7 @@
 | Stage | Done / total | In progress | To do | Evidence and remaining acceptance work |
 |---|---:|---:|---:|---|
 | A · Manual baseline, P1-01–11 | 11/11 | 0 | 0 | Owner accepted `d52ee54` and the first contract. |
-| B · Create, P1-12–15 | 2/4 | 0 | 2 | [Create plan and reproduction](alpha-car-detailing/docs/uc-01-01.md) delivered. Run the matrix from a clean checkout and request owner review. |
+| B · Create, P1-12–15 | 3/4 | 1 | 0 | [UC-01.01](alpha-car-detailing/docs/uc-01-01.md) and [SQL acceptance results](planning/checkpoint-b.md) are ready. Reproduce a confirmation and accept or return the candidate. |
 | C · Appointment lifecycle, P1-16–19 | 0/4 | 0 | 4 | After B, implement UC-01.02 and UC-01.03. Test account isolation, cancellation, replacement, failed moves and retained history. Verify all three operations together and record acceptance. |
 | Independent utility, P1-20 | 1/1 | 0 | 0 | [ProjectTracker](planning/Alpha-Phase-1-Plan.md#projecttracker-console) passed list, show, status, failed-write and planner import checks. |
 
@@ -30,6 +30,8 @@
 | P1-11 | Done | Owner approved `d52ee54` for creation only. |
 
 ### Verification evidence
+
+**Checkpoint B candidate** · `fb508f3` · [Full verification matrix](planning/checkpoint-b.md). All five local harness steps exited 0 in a detached clone. All 18 tests passed without skips. Eight exercised creation over HTTP with live SQL Server LocalDB, including competing requests, replay and injected rollback. PR hosting and owner acceptance remain unverified.
 
 **Checkpoint A candidate** · `d52ee54d03ff4f27ff6e72956ec8ac20b44ca209` · run `AlphaRun-63eaec8a5c82400db01fd9ade7aa320b`. The first rehearsal at `a1c7948` failed on CRLF conversion. The rerun used a detached clone with LF rules, and Git reported a clean tree after validation. Reproduce with the [harness](harness/phase-one.md) using `-Revision d52ee54`. The runner prints its temporary evidence directory. Each step has a numbered log and separate stderr file alongside commands.txt and revision.txt.
 

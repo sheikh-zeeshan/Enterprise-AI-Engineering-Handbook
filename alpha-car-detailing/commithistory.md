@@ -1,5 +1,9 @@
 # Alpha Car Detailing commit history
 
+## P1-14 Verify UC-01.01 on SQL Server and submit checkpoint B
+
+Reviewed the diff against checkpoint A. Clean fb508f3 passed all 18 tests and five harness checks in AlphaRun-6b70ec8a321a4ed0ac96ad3d70172bb3. See planning/checkpoint-b.md. P1-15 remains with the owner.
+
 ## P1-13 Create individual bookings atomically with replay and staffed slots
 
 Development POST /api/bookings, direct service and SQL transaction implemented. Release and format passed. LocalDB verification passed 18 tests including 8 live booking scenarios. Example in alpha-car-detailing/docs/uc-01-01.md.
