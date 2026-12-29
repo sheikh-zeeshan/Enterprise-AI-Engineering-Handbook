@@ -20,7 +20,7 @@ The owner approved the foundation at A and `fb508f3` at B. The [working board](t
 | P1-07–08 | Windows PR checks cover SQL, build, formatting, tests and both guidance validators. | Review local evidence alongside the first hosted CI run when available. |
 | P1-09–11 | The [runner](../harness/phase-one.md) rehearsed the initial baseline. | Reuse its isolated checkout for each candidate. |
 | P1-12–15 | The owner accepted [UC-01.01](checkpoint-b.md) at B. | Retain the confirmation, race, rollback and replay suite. |
-| P1-16–19 | [Lifecycle endpoints and reproduction](../alpha-car-detailing/docs/appointment-lifecycle.md) cover the appointment view, cancellation, and both move paths. | Run all three use cases on the candidate. Await the owner’s C decision before closing M1. |
+| P1-16–19 | [All three use cases passed](checkpoint-c.md) together at `abfb661`. See the [owner walkthrough](../alpha-car-detailing/docs/appointment-lifecycle.md). | Owner review pending at C. Record the disposition before closing M1, exporting the board or choosing the next milestone. |
 | P1-20 | ProjectTracker is a separate planning utility. | Build it independently of the Booking handoff. |
 
 [Database setup and use-case mapping](../alpha-car-detailing/database/README.md) · [Schema ownership ADR](../alpha-car-detailing/docs/adr/0003-phase-1-sql-server-and-schema-ownership.md) · [Booking transactions ADR](../alpha-car-detailing/docs/adr/0004-atomic-booking-and-slot-reservations.md)

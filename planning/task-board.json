@@ -140,16 +140,16 @@
     "name": "P1-18 · Agent · Reviewer, Validator, Evaluator · Verify the complete Booking foundation",
     "detail": "Review each change and run create, view, and amendment regression checks together on the final revision. Attach test results and any unresolved findings.",
     "dep": "P1-16, P1-17",
-    "notes": "",
-    "status": 0
+    "notes": "Reviewed UC-01.02 and UC-01.03 against fb508f3. Candidate abfb661 passed all five harness steps and 28 tests with zero skips. See planning/checkpoint-c.md for the run ID, acceptance evidence and limits. P1-19 awaits the owner.",
+    "status": 3
   },
   {
     "type": 1,
     "name": "P1-19 · Manual · You · Accept checkpoint C and update project state",
     "detail": "Review the final candidate, record disposition and accepted revision, update M0/M1 and the three use cases, export the planner snapshot, and select the next milestone.",
     "dep": "P1-18",
-    "notes": "",
-    "status": 0
+    "notes": "Review abfb661 using planning/checkpoint-c.md. Owner decision pending. Keep M1 open until disposition. No planner export or next milestone selected.",
+    "status": 1
   },
   {
     "type": 1,
@@ -173,7 +173,7 @@
     "detail": "Phase 1: UC-01.01 create individual booking; UC-01.02 view; UC-01.03 cancel/reschedule\n\nbooking; reference IDs from customer, catalog, station\n\nBooking.Api, Booking.Application, Booking.Domain, Booking.Infrastructure; tests\n\nCreate/read/rejection tests; persistence/API integration evidence; no partial reservation on failure",
     "dep": "Suggested sequence after M0",
     "status": 1,
-    "notes": "Checkpoint B accepted. View and amendments remain open."
+    "notes": "Owner accepted UC-01.01 at B. All three retail operations passed at abfb661. Await C disposition on P1-19."
   },
   {
     "type": 2,
@@ -301,7 +301,7 @@
     "detail": "GET /bookings/{id} returns the authorized booking and its vehicle timetable.",
     "dep": "Booking",
     "status": 1,
-    "notes": "Account-scoped snapshot and timetable verified locally. Owner acceptance due at C."
+    "notes": "Verified on abfb661. Owner acceptance at C pending. See planning/checkpoint-c.md."
   },
   {
     "type": 4,
@@ -309,7 +309,7 @@
     "detail": "POST /bookings/{id}/items/{itemId}/cancellations or POST /bookings/{id}/items/{itemId}/reschedules. Preserve the old slot if replacement fails.",
     "dep": "Booking",
     "status": 1,
-    "notes": "Atomic cancellation and rescheduling verified on disposable LocalDB. See alpha-car-detailing/docs/appointment-lifecycle.md. Acceptance pending at C."
+    "notes": "Verified on abfb661, including late handling and rollback. Await C disposition on P1-19."
   },
   {
     "type": 4,
@@ -948,8 +948,8 @@
     "name": "Cancel and reschedule",
     "detail": "Test the exact two-hour cutoff and either side, staff handling, repeated cancellation, reused released capacity, and failed replacement retaining original capacity. Check same-date atomic change and linked cross-date/station replacement, including historical price and status.",
     "dep": "C · UC-01.03, BR-19, BR-27, AT-14, AT-27",
-    "notes": "",
-    "status": 0
+    "notes": "Live SQL checks passed for exact cutoff and either side, staff scope, release reuse, replacement, approval, races, rollback and replay. See planning/checkpoint-c.md.",
+    "status": 3
   },
   {
     "type": 9,
@@ -972,7 +972,7 @@
     "name": "Manual · Accept or return candidate",
     "detail": "Record run ID, SHA, checks, decision and outstanding work in the planner. Issue separate briefs for UC-01.02 and UC-01.03.",
     "dep": "P1-15, P1-19",
-    "notes": "Owner accepted fb508f3 at B. Checkpoint C remains with the owner.",
+    "notes": "B accepted. Candidate abfb661 reviewed at C in AlphaRun-365e46a3818941828537f86612352483. No retail blocker identified. Owner decision pending on P1-19.",
     "status": 1
   }
 ]

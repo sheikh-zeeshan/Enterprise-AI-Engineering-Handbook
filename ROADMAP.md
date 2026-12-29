@@ -2,7 +2,7 @@
 
 ## Delivery snapshot
 
-**Alpha Phase 1 has 18 of 20 tasks done (90%).** View and amendment checks passed locally. Candidate verification and the owner's decision remain.
+**Alpha Phase 1 has 19 of 20 tasks done (95%).** [Checkpoint C](planning/checkpoint-c.md) awaits the owner's decision on `abfb661`. All three use cases passed together in an isolated checkout.
 
 [planning/task-board.json](planning/task-board.json) is the sole progress record. Import it into the [planner](planning/Alpha-Baseline-Planner.html) and save updates back to this path. Counts use only the 20 equally weighted implementation tasks (type 1). Milestones and acceptance checks overlap those tasks.
 
@@ -12,7 +12,7 @@
 |---|---:|---:|---:|---|
 | A · Manual baseline, P1-01–11 | 11/11 | 0 | 0 | Owner accepted `d52ee54` and the first contract. |
 | B · Create, P1-12–15 | 4/4 | 0 | 0 | Owner accepted `fb508f3`. See [SQL evidence](planning/checkpoint-b.md). |
-| C · Lifecycle, P1-16–19 | 2/4 | 0 | 2 | [View and amendment guide](alpha-car-detailing/docs/appointment-lifecycle.md). Review the candidate and rerun the complete matrix. |
+| C · Lifecycle, P1-16–19 | 3/4 | 1 | 0 | [Endpoints](alpha-car-detailing/docs/appointment-lifecycle.md) and [evidence](planning/checkpoint-c.md) ready. Owner accepts or returns `abfb661` before milestone closure. |
 | Independent utility, P1-20 | 1/1 | 0 | 0 | [ProjectTracker](planning/Alpha-Phase-1-Plan.md#projecttracker-console) passed list, show, status, failed-write and planner import checks. |
 
 **Checkpoint A detail.** The [Phase 1 plan](planning/Alpha-Phase-1-Plan.md) defines the demonstrations required at each checkpoint.

@@ -1,5 +1,9 @@
 # Alpha Car Detailing commit history
 
+## P1-18 Verify the Booking lifecycle and submit checkpoint C
+
+Reviewed UC-01.02 and UC-01.03 against fb508f3. Candidate abfb661 passed all five harness steps and 28 tests with zero skips. See planning/checkpoint-c.md for the run ID, acceptance evidence and limits. P1-19 awaits the owner.
+
 ## P1-17 Cancel and reschedule scoped appointments in one transaction
 
 Cutoff, staff scope, atomic release, same-day moves, linked replacements, quote approval, audit, rollback and replay implemented. Build passed without warnings. All 28 tests passed in the isolated LocalDB run.
