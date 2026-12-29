@@ -321,4 +321,62 @@ public sealed class CreateBookingTests
         using var other = another.CreateClient();
         Assert.Equal(201, (await Post(other, Body(2, start, otherStation), "control")).Status);
     }
+
+    private static async Task<JsonElement> View(HttpClient client, Guid id)
+    {
+        using var response = await client.GetAsync($"/api/bookings/{id}");
+        Assert.Equal(200, (int)response.StatusCode);
+        Assert.True(response.Headers.CacheControl?.NoStore);
+        return await response.Content.ReadFromJsonAsync<JsonElement>();
+    }
+
+    private static async Task<Guid> Create(HttpClient client, DateTimeOffset start, string key)
+    {
+        var response = await Post(client, Body(1, start), key);
+        Assert.True(response.Status == 201, response.Body);
+        using var json = JsonDocument.Parse(response.Body);
+        return json.RootElement.GetProperty("bookingId").GetGuid();
+    }
+
+    [LocalSqlFact]
+    public async Task View_uses_the_snapshot_is_read_only_and_hides_other_accounts()
+    {
+        var start = await StaffDay(7);
+        using var host = new Host(1);
+        using var client = host.CreateClient();
+        using var stranger = new Host(2);
+        using var other = stranger.CreateClient();
+        var id = await Create(client, start, "view");
+        await Sql("UPDATE catalog.PriceVersion SET UnitPrice=999");
+        try
+        {
+            var before = await Writes();
+            var stamp = await Sql("SELECT CONVERT(int,@@DBTS)");
+            var detail = await View(client, id);
+            Assert.Equal(id, detail.GetProperty("bookingId").GetGuid());
+            Assert.Equal("Confirmed", detail.GetProperty("status").GetString());
+            Assert.Equal(Station, detail.GetProperty("stationId").GetGuid());
+            var item = Assert.Single(detail.GetProperty("items").EnumerateArray());
+            Assert.Equal(FixtureId("vehicle/1"), item.GetProperty("vehicleId").GetGuid());
+            Assert.Equal(800m, item.GetProperty("unitPrice").GetDecimal());
+            Assert.Equal(800m, detail.GetProperty("total").GetDecimal());
+            var reservation = Assert.Single(item.GetProperty("reservations").EnumerateArray());
+            Assert.Equal(start, reservation.GetProperty("startUtc").GetDateTimeOffset());
+            Assert.Equal(start.AddMinutes(30), reservation.GetProperty("endUtc").GetDateTimeOffset());
+            Assert.Single(detail.GetProperty("history").EnumerateArray());
+            Assert.Equal(detail.GetRawText(), (await View(client, id)).GetRawText());
+
+            using var missing = await other.GetAsync($"/api/bookings/{Guid.NewGuid()}");
+            using var denied = await other.GetAsync($"/api/bookings/{id}");
+            Assert.Equal(404, (int)denied.StatusCode);
+            Assert.Equal(missing.StatusCode, denied.StatusCode);
+            Assert.Equal(await missing.Content.ReadAsStringAsync(), await denied.Content.ReadAsStringAsync());
+            Assert.Equal(before, await Writes());
+            Assert.Equal(stamp, await Sql("SELECT CONVERT(int,@@DBTS)"));
+        }
+        finally
+        {
+            await Sql("UPDATE catalog.PriceVersion SET UnitPrice=800");
+        }
+    }
 }

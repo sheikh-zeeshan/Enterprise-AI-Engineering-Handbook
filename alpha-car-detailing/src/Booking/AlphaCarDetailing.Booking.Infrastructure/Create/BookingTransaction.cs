@@ -23,6 +23,7 @@ internal sealed class BookingTransaction(SqlConnection connection, SqlTransactio
     private static readonly string Quote = ReadScript("Quote");
     private static readonly string Availability = ReadScript("Availability");
     private static readonly string Confirm = ReadScript("Confirm");
+    internal static readonly string View = ReadScript("View");
 
     private SqlCommand Command(string sql)
     {

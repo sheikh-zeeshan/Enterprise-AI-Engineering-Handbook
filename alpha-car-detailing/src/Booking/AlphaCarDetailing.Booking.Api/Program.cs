@@ -12,17 +12,30 @@ var app = builder.Build();
 app.MapHealthChecks("/health");
 if (app.Environment.IsDevelopment())
 {
-    app.MapPost("/api/bookings", async (BookingRequest request, HttpContext http, CreateBooking service,
-        IConfiguration configuration, CancellationToken cancellation) =>
+    var bookings = app.MapGroup("/api/bookings");
+    bookings.AddEndpointFilter(async (context, next) =>
     {
+        var http = context.HttpContext;
         var remote = http.Connection.RemoteIpAddress;
-        var actor = configuration["Booking:Actor"];
+        var actor = app.Configuration["Booking:Actor"];
         if ((remote != null && !IPAddress.IsLoopback(remote)) || string.IsNullOrWhiteSpace(actor) || actor.Length > 100)
             return Results.Unauthorized();
+        http.Items["Booking:Actor"] = actor;
+        http.Response.Headers.CacheControl = "no-store";
+        return await next(context);
+    });
+    bookings.MapGet("/{id:guid}", async (Guid id, HttpContext http, IBookingStore store, CancellationToken cancellation) =>
+    {
+        var result = await store.ViewAsync((string)http.Items["Booking:Actor"]!, id, cancellation);
+        return Results.Content(result.Body, "application/json", statusCode: result.Code);
+    });
+    bookings.MapPost("", async (BookingRequest request, HttpContext http, CreateBooking service,
+        CancellationToken cancellation) =>
+    {
         var key = http.Request.Headers["Idempotency-Key"];
         if (key.Count != 1)
             return Results.BadRequest();
-        var result = await service.ExecuteAsync(actor, key.ToString(), request, cancellation);
+        var result = await service.ExecuteAsync((string)http.Items["Booking:Actor"]!, key.ToString(), request, cancellation);
         return Results.Content(result.Body, "application/json", statusCode: result.Code);
     });
 }

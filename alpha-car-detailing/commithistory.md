@@ -1,5 +1,9 @@
 # Alpha Car Detailing commit history
 
+## P1-16 Return account-scoped appointment snapshots and history
+
+UC-01.02 GET returns historical item pricing, ordered reservations, changes and status history with identical 404 for foreign and missing IDs. Release and isolated LocalDB passed all 19 tests. See docs/appointment-lifecycle.md.
+
 ## P1-15 Record owner approval of checkpoint B
 
 Owner accepted fb508f3 for B. Dispatch UC-01.02 then UC-01.03. Retain checkpoint C for owner review.

@@ -124,8 +124,8 @@
     "name": "P1-16 · Agent · Developer · Implement UC-01.02 view appointment",
     "detail": "Deliver the scoped GET endpoint, ordered details and history. Tests prove correct price snapshot, no writes during reads, and no disclosure to another account.",
     "dep": "P1-15",
-    "notes": "",
-    "status": 0
+    "notes": "UC-01.02 GET returns historical item pricing, ordered reservations, changes and status history with identical 404 for foreign and missing IDs. Release and isolated LocalDB passed all 19 tests. See docs/appointment-lifecycle.md.",
+    "status": 3
   },
   {
     "type": 1,
@@ -300,8 +300,8 @@
     "name": "UC-01.02 View appointment",
     "detail": "GET /bookings/{id} returns the authorized booking and its vehicle timetable.",
     "dep": "Booking",
-    "status": 0,
-    "notes": ""
+    "status": 1,
+    "notes": "Account-scoped snapshot and timetable verified locally. Owner acceptance due at C."
   },
   {
     "type": 4,
@@ -940,8 +940,8 @@
     "name": "View appointment",
     "detail": "Authorized GET returns the correct snapshot and ordered history without changing state. Out-of-scope access follows the agreed non-disclosing response.",
     "dep": "C · UC-01.02, BR-26",
-    "notes": "",
-    "status": 0
+    "notes": "LocalDB test proves saved price after a catalog change, repeatable GET, unchanged rowversion/counts and identical 404 across accounts.",
+    "status": 3
   },
   {
     "type": 8,

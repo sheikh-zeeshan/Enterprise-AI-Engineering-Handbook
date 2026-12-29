@@ -6,6 +6,29 @@ namespace AlphaCarDetailing.Booking.Infrastructure;
 
 public sealed class SqlBookingStore(string? connectionString) : IBookingStore
 {
+    public async Task<BookingResult> ViewAsync(string actor, Guid bookingId, CancellationToken token)
+    {
+        if (string.IsNullOrWhiteSpace(connectionString))
+            return BookingResult.Error(503, "Booking database unavailable");
+
+        try
+        {
+            await using var connection = new SqlConnection(connectionString);
+            await connection.OpenAsync(token);
+            await using var transaction = (SqlTransaction)await connection.BeginTransactionAsync(IsolationLevel.RepeatableRead, token);
+            using var query = new SqlCommand(BookingTransaction.View, connection, transaction);
+            query.Parameters.Add("@local", SqlDbType.NVarChar, 100).Value = actor;
+            query.Parameters.Add("@id", SqlDbType.UniqueIdentifier).Value = bookingId;
+            var json = await query.ExecuteScalarAsync(token) as string;
+            await transaction.CommitAsync(token);
+            return string.IsNullOrEmpty(json) ? BookingResult.Error(404, "Booking not found") : new BookingResult(200, json);
+        }
+        catch (SqlException)
+        {
+            return BookingResult.Error(503, "Booking database unavailable");
+        }
+    }
+
     public async Task<BookingResult> ExecuteAsync(string actor, string key, byte[] hash, BookingRequest request,
         Func<IBookingTransaction, Task<BookingResult>> execute, CancellationToken token)
     {

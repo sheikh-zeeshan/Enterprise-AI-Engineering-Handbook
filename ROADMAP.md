@@ -2,7 +2,7 @@
 
 ## Delivery snapshot
 
-**Alpha Phase 1 has 16 of 20 tasks done (80%), 0 in progress and 4 to do.** The owner approved `fb508f3` at B and released the view and amendment tasks in sequence.
+**Alpha Phase 1 has 17 of 20 tasks done (85%).** The owner approved B. The account-scoped appointment view passed local verification.
 
 [planning/task-board.json](planning/task-board.json) is the sole progress record. Import it into the [planner](planning/Alpha-Baseline-Planner.html) and save updates back to this path. Counts use only the 20 equally weighted implementation tasks (type 1). Milestones and acceptance checks overlap those tasks.
 
@@ -12,7 +12,7 @@
 |---|---:|---:|---:|---|
 | A · Manual baseline, P1-01–11 | 11/11 | 0 | 0 | Owner accepted `d52ee54` and the first contract. |
 | B · Create, P1-12–15 | 4/4 | 0 | 0 | Owner accepted `fb508f3`. See [SQL evidence](planning/checkpoint-b.md). |
-| C · Appointment lifecycle, P1-16–19 | 0/4 | 0 | 4 | After B, implement UC-01.02 and UC-01.03. Test account isolation, cancellation, replacement, failed moves and retained history. Verify all three operations together and record acceptance. |
+| C · Lifecycle, P1-16–19 | 1/4 | 0 | 3 | [View](alpha-car-detailing/docs/appointment-lifecycle.md) passed. Deliver amendments, regression evidence and owner review. |
 | Independent utility, P1-20 | 1/1 | 0 | 0 | [ProjectTracker](planning/Alpha-Phase-1-Plan.md#projecttracker-console) passed list, show, status, failed-write and planner import checks. |
 
 **Checkpoint A detail.** The [Phase 1 plan](planning/Alpha-Phase-1-Plan.md) defines the demonstrations required at each checkpoint.

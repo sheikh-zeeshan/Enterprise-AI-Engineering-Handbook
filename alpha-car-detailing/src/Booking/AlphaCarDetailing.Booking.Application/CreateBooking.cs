@@ -24,6 +24,8 @@ public sealed record Confirmation(Guid BookingId, string BookingNumber, Appointm
 
 public interface IBookingStore
 {
+    Task<BookingResult> ViewAsync(string actor, Guid bookingId, CancellationToken token);
+
     Task<BookingResult> ExecuteAsync(string actor, string key, byte[] hash, BookingRequest request,
         Func<IBookingTransaction, Task<BookingResult>> execute, CancellationToken token);
 }
