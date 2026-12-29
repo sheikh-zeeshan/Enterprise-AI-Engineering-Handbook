@@ -68,8 +68,8 @@
     "name": "P1-09 · Manual · You · Connect the minimum handbook harness and write the handoff",
     "detail": "Identify the actual runner and invocation. Provide a bounded prompt, role assignments, start revision, acceptance matrix, evidence location, and an isolated run workspace.",
     "dep": "P1-07, P1-08",
-    "notes": "",
-    "status": 0
+    "notes": "See harness/phase-one.md for bounded UC-01.01 dispatch, role assignments, isolated runner and exit-code evidence.",
+    "status": 3
   },
   {
     "type": 1,

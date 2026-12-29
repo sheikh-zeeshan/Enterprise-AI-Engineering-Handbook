@@ -1,5 +1,9 @@
 # Alpha Car Detailing commit history
 
+## P1-09 Add isolated revision validator and first dispatch brief
+
+See harness/phase-one.md for bounded UC-01.01 dispatch, role assignments, isolated runner and exit-code evidence.
+
 ## P1-08 Align Booking guidance and validation commands
 
 Both instructions and skills validators passed. Booking guidance links the SQL Server contract, current project paths and isolated test runner.
