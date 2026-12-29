@@ -20,8 +20,11 @@ internal sealed class SeedDatabase(ProjectPaths paths)
         var connectionString = Environment.GetEnvironmentVariable("ALPHA_SQL_CONNECTION") ??
             new SqlConnectionStringBuilder
             {
-                DataSource = @"(localdb)\MSSQLLocalDB", AttachDBFilename = file,
-                IntegratedSecurity = true, TrustServerCertificate = true, ConnectTimeout = 10
+                DataSource = @"(localdb)\MSSQLLocalDB",
+                AttachDBFilename = file,
+                IntegratedSecurity = true,
+                TrustServerCertificate = true,
+                ConnectTimeout = 10
             }.ConnectionString;
         var connection = new SqlConnection(connectionString);
         try

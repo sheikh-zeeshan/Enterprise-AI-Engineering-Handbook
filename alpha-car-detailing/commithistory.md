@@ -1,5 +1,9 @@
 # Alpha Car Detailing commit history
 
+## P1-04 Verify Release build and formatting
+
+Release build and full format verification passed after formatting SeedDatabase. Invalid baseline mode returned exit 1.
+
 ## P1-02 Specify trusted local actor and first booking contract
 
 See alpha-car-detailing/docs/booking-contract.md for UC-01.01 fixtures, actor, outcomes and SQL ownership.

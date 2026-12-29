@@ -28,8 +28,8 @@
     "name": "P1-04 · Manual · You · Establish build rules and repeatable checks",
     "detail": "SDK and package versions resolve, Release restore/build/format checks pass from the documented directory, and a failing command returns a failing process exit code.",
     "dep": "P1-03",
-    "notes": "SDK 10.0.405 restored and built Release with no warnings or errors. AlphaBaseline.cmd invalid-mode exited 1. Format verification failed with three whitespace diagnostics in SeedDatabase.cs lines 23-24. See ROADMAP.md.",
-    "status": 1
+    "notes": "Release build and full format verification passed after formatting SeedDatabase. Invalid baseline mode returned exit 1.",
+    "status": 3
   },
   {
     "type": 1,
