@@ -100,8 +100,8 @@
     "name": "P1-13 · Agent · Developer · Implement create individual booking",
     "detail": "Add domain rules, direct application service, mappings to the baseline tables, SQL Server persistence and HTTP endpoint. Supply focused tests, revision, and an example request using the manual fixtures.",
     "dep": "P1-12",
-    "notes": "",
-    "status": 0
+    "notes": "Development POST /api/bookings, direct service and SQL transaction implemented. Release and format passed. LocalDB verification passed 18 tests including 8 live booking scenarios. Example in alpha-car-detailing/docs/uc-01-01.md.",
+    "status": 3
   },
   {
     "type": 1,

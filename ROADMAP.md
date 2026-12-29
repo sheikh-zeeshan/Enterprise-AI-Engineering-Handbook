@@ -2,7 +2,7 @@
 
 ## Delivery snapshot
 
-**Alpha Phase 1 has 12 of 20 tasks done (60%), 0 in progress and 8 to do.** The owner accepted `d52ee54` at checkpoint A and released UC-01.01.
+**Alpha Phase 1 has 14 of 20 tasks done (70%), 0 in progress and 6 to do.** UC-01.01 is implemented locally. Independent clean revision verification and owner acceptance remain.
 
 [planning/task-board.json](planning/task-board.json) is the sole progress record. Import it into the [planner](planning/Alpha-Baseline-Planner.html) and save updates back to this path. Counts use only the 20 equally weighted implementation tasks (type 1). Milestones and acceptance checks overlap those tasks.
 
@@ -11,7 +11,7 @@
 | Stage | Done / total | In progress | To do | Evidence and remaining acceptance work |
 |---|---:|---:|---:|---|
 | A · Manual baseline, P1-01–11 | 11/11 | 0 | 0 | Owner accepted `d52ee54` and the first contract. |
-| B · Create, P1-12–15 | 0/4 | 0 | 4 | After A, plan and implement UC-01.01. Prove successful creation, retry safety and competing requests on SQL Server. Review and accept the revision. |
+| B · Create, P1-12–15 | 2/4 | 0 | 2 | [Create plan and reproduction](alpha-car-detailing/docs/uc-01-01.md) delivered. Run the matrix from a clean checkout and request owner review. |
 | C · Appointment lifecycle, P1-16–19 | 0/4 | 0 | 4 | After B, implement UC-01.02 and UC-01.03. Test account isolation, cancellation, replacement, failed moves and retained history. Verify all three operations together and record acceptance. |
 | Independent utility, P1-20 | 1/1 | 0 | 0 | [ProjectTracker](planning/Alpha-Phase-1-Plan.md#projecttracker-console) passed list, show, status, failed-write and planner import checks. |
 

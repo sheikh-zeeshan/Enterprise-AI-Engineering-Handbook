@@ -1,5 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
+    <PackageReference Include="Microsoft.Data.SqlClient" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" />
+    <EmbeddedResource Include="Create/*.sql" />
     <ProjectReference Include="../AlphaCarDetailing.Booking.Application/AlphaCarDetailing.Booking.Application.csproj" />
     <ProjectReference Include="../AlphaCarDetailing.Booking.Domain/AlphaCarDetailing.Booking.Domain.csproj" />
   </ItemGroup>

@@ -1,5 +1,9 @@
 # Alpha Car Detailing commit history
 
+## P1-13 Create individual bookings atomically with replay and staffed slots
+
+Development POST /api/bookings, direct service and SQL transaction implemented. Release and format passed. LocalDB verification passed 18 tests including 8 live booking scenarios. Example in alpha-car-detailing/docs/uc-01-01.md.
+
 ## P1-12 Map UC-01.01 to migration 001 and the checkpoint B matrix
 
 Lead plan at alpha-car-detailing/docs/uc-01-01.md maps the approved contract to the transaction, owners, affected paths and SQL acceptance tests.
