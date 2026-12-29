@@ -12,7 +12,7 @@
 
 ## Current Phase 1 handoff
 
-The owner approved the foundation at A and `fb508f3` at B. The [working board](task-board.json) records each implementation and verification task. Checkpoint C belongs to the owner.
+The owner accepted all three checkpoints. Phase 1 closed on 2026-12-29 at `abfb661`. Use the [working board](task-board.json) for updates and the [checkpoint C export](snapshots/phase-1-checkpoint-c.json) as the frozen record. The next milestone is [M2, Catalog and station configuration](../ROADMAP.md#next-milestone--m2--catalog-and-station-configuration).
 
 | Work item | Current evidence | Remaining work |
 |---|---|---|
@@ -20,8 +20,8 @@ The owner approved the foundation at A and `fb508f3` at B. The [working board](t
 | P1-07–08 | Windows PR checks cover SQL, build, formatting, tests and both guidance validators. | Review local evidence alongside the first hosted CI run when available. |
 | P1-09–11 | The [runner](../harness/phase-one.md) rehearsed the initial baseline. | Reuse its isolated checkout for each candidate. |
 | P1-12–15 | The owner accepted [UC-01.01](checkpoint-b.md) at B. | Retain the confirmation, race, rollback and replay suite. |
-| P1-16–19 | [All three use cases passed](checkpoint-c.md) together at `abfb661`. See the [owner walkthrough](../alpha-car-detailing/docs/appointment-lifecycle.md). | Owner review pending at C. Record the disposition before closing M1, exporting the board or choosing the next milestone. |
-| P1-20 | ProjectTracker is a separate planning utility. | Build it independently of the Booking handoff. |
+| P1-16–19 | The owner accepted [the complete retail lifecycle](checkpoint-c.md) at `abfb661` on 2026-12-29. All 28 tests passed together. | Keep the [appointment guide](../alpha-car-detailing/docs/appointment-lifecycle.md) and SQL suite as the M2 regression baseline. |
+| P1-20 | The [console](#projecttracker-console) passed the board round-trip and failed-write checks. | Use it to inspect the active board. The archived checkpoint remains read-only. |
 
 [Database setup and use-case mapping](../alpha-car-detailing/database/README.md) · [Schema ownership ADR](../alpha-car-detailing/docs/adr/0003-phase-1-sql-server-and-schema-ownership.md) · [Booking transactions ADR](../alpha-car-detailing/docs/adr/0004-atomic-booking-and-slot-reservations.md)
 

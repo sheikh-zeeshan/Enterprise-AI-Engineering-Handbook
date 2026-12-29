@@ -2,7 +2,7 @@
 
 ## Delivery snapshot
 
-**Alpha Phase 1 has 19 of 20 tasks done (95%).** [Checkpoint C](planning/checkpoint-c.md) awaits the owner's decision on `abfb661`. All three use cases passed together in an isolated checkout.
+**Alpha Phase 1 is complete. All 20 implementation tasks are done.** The owner accepted `abfb661` at [checkpoint C](planning/checkpoint-c.md) on 2026-12-29. M0 and M1 are closed. [Accepted planner export](planning/snapshots/phase-1-checkpoint-c.json)
 
 [planning/task-board.json](planning/task-board.json) is the sole progress record. Import it into the [planner](planning/Alpha-Baseline-Planner.html) and save updates back to this path. Counts use only the 20 equally weighted implementation tasks (type 1). Milestones and acceptance checks overlap those tasks.
 
@@ -12,7 +12,7 @@
 |---|---:|---:|---:|---|
 | A · Manual baseline, P1-01–11 | 11/11 | 0 | 0 | Owner accepted `d52ee54` and the first contract. |
 | B · Create, P1-12–15 | 4/4 | 0 | 0 | Owner accepted `fb508f3`. See [SQL evidence](planning/checkpoint-b.md). |
-| C · Lifecycle, P1-16–19 | 3/4 | 1 | 0 | [Endpoints](alpha-car-detailing/docs/appointment-lifecycle.md) and [evidence](planning/checkpoint-c.md) ready. Owner accepts or returns `abfb661` before milestone closure. |
+| C · Lifecycle, P1-16–19 | 4/4 | 0 | 0 | Owner accepted `abfb661` after [all 28 tests passed](planning/checkpoint-c.md). [View and amendment examples](alpha-car-detailing/docs/appointment-lifecycle.md). |
 | Independent utility, P1-20 | 1/1 | 0 | 0 | [ProjectTracker](planning/Alpha-Phase-1-Plan.md#projecttracker-console) passed list, show, status, failed-write and planner import checks. |
 
 **Checkpoint A detail.** The [Phase 1 plan](planning/Alpha-Phase-1-Plan.md) defines the demonstrations required at each checkpoint.
@@ -29,9 +29,23 @@
 | P1-10 | Done | Clean checkout passed all five checks. See the recorded replay below. |
 | P1-11 | Done | Owner approved `d52ee54` for creation only. |
 
+### Next milestone · M2 — Catalog and station configuration
+
+M2 is selected and queued. Begin with the package and price versions that a station can offer. The [development guide](alpha-car-detailing/DEVELOPMENT-START-GUIDE.md) assigns the work to Catalog and Station Operations.
+
+| Order | Use case | What must pass |
+|---|---|---|
+| 1 | UC-02.01 · Manage packages and prices | New requests use the version effective on the service date. Existing appointments retain their price snapshots. Ineligible packages are rejected. |
+| 2 | UC-02.02 · Configure a station | Publish hours, bays and available services. The default station exposes four standard bays and one detailing bay. Inactive stations reject new appointments. |
+| 3 | UC-02.03 · Discover options | Return eligible services and available intervals for the vehicle and date. Exclude closed periods. Preview consumes no capacity. Booking rechecks the slots when confirming. |
+
+Keep the checkpoint C regression suite green as configuration moves from fixtures to managed data. The [Phase 1 board](planning/task-board.json) contains the three M2 use cases with their endpoint lists.
+
 ### Verification evidence
 
-**Checkpoint B candidate** · `fb508f3` · [Full verification matrix](planning/checkpoint-b.md). All five local harness steps exited 0 in a detached clone. All 18 tests passed without skips. Eight exercised creation over HTTP with live SQL Server LocalDB, including competing requests, replay and injected rollback. PR hosting and owner acceptance remain unverified.
+**Checkpoint C accepted** · `abfb661` · [Lifecycle matrix](planning/checkpoint-c.md). All five local checks passed. The SQL suite covered creation, scoped reads, cancellation, atomic moves and linked replacements. All 28 tests passed with zero skips.
+
+**Checkpoint B accepted** · `fb508f3` · [Full verification matrix](planning/checkpoint-b.md). All five local checks and 18 tests passed in a detached clone. Eight HTTP scenarios exercised individual booking against LocalDB.
 
 **Checkpoint A candidate** · `d52ee54d03ff4f27ff6e72956ec8ac20b44ca209` · run `AlphaRun-63eaec8a5c82400db01fd9ade7aa320b`. The first rehearsal at `a1c7948` failed on CRLF conversion. The rerun used a detached clone with LF rules, and Git reported a clean tree after validation. Reproduce with the [harness](harness/phase-one.md) using `-Revision d52ee54`. The runner prints its temporary evidence directory. Each step has a numbered log and separate stderr file alongside commands.txt and revision.txt.
 
@@ -43,7 +57,7 @@
 | step-3 | Eight skills passed | 0 |
 | step-4 | Isolated LocalDB, migration twice, preview, six linked vehicles, 74 inserts then zero, post-seed verification and instance deletion. Four architecture, one HTTP health and three unit tests passed. Zero skipped. | 0 |
 
-The [booking brief](alpha-car-detailing/docs/booking-contract.md) covers only UC-01.01. The clean bootstrap validates the health endpoint. Creation, appointment queries and changes are subsequent checkpoints.
+The [original handoff](alpha-car-detailing/docs/booking-contract.md) defines creation. The [appointment guide](alpha-car-detailing/docs/appointment-lifecycle.md) covers viewing, cancelling and moving appointments.
 
 #### Earlier baseline run
 
@@ -56,7 +70,7 @@ The original verification at `b243293` included local solution, package and gene
 
 ### Alpha milestones after the baseline
 
-The [development guide](alpha-car-detailing/DEVELOPMENT-START-GUIDE.md) sets the build order. M0 is accepted. M1 covers the three Booking operations. M2–M15 are planned.
+M0 and M1 closed at the end of Phase 1. M2 is next. The [development guide](alpha-car-detailing/DEVELOPMENT-START-GUIDE.md) gives the planned sequence through M15.
 
 | Milestones | Planned outcome |
 |---|---|

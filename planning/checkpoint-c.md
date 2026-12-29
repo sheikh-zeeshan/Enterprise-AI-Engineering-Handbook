@@ -1,6 +1,12 @@
 # Checkpoint C · Appointment lifecycle review
 
-**Owner decision pending on `abfb66166909e5c444b0cff91fbf20ed28a28824`.** This is the tested code revision. The later P1-18 commit adds evidence and tracking. [Appointment endpoints and example requests](../alpha-car-detailing/docs/appointment-lifecycle.md) · [Acceptance criteria](Alpha-Phase-1-Plan.md#acceptance-tests-and-phase-completion)
+**Accepted by the owner on 2026-12-29** · `abfb66166909e5c444b0cff91fbf20ed28a28824`. P1-18 recorded the review in `4e041a0`. P1-19 records acceptance of the tested code. [Request examples](../alpha-car-detailing/docs/appointment-lifecycle.md) · [Accepted planner snapshot](snapshots/phase-1-checkpoint-c.json)
+
+## Accepted project state
+
+P1-19 closed on 2026-12-29. All 20 implementation tasks and all eight validation checks are complete. No use cases were added to or deferred from M1. UC-01.01 retains acceptance at B. The owner accepted UC-01.02 and UC-01.03 at C. Use [the roadmap](../ROADMAP.md#next-milestone--m2--catalog-and-station-configuration) for the next milestone.
+
+The [frozen export](snapshots/phase-1-checkpoint-c.json) matches the [working board](task-board.json) at closure. The planner supplied default acceptance criteria and service owner keys, and expanded UC-06.01–03 into three future use cases. The export therefore contains 124 records instead of 122. All unrelated task statuses and notes were preserved. Re-importing the export produced the same data. Keep future edits in the working board.
 
 ## Reproduce the review
 
@@ -43,4 +49,4 @@ The [HTTP scenarios](../alpha-car-detailing/tests/Booking/AlphaCarDetailing.Book
 - **P1-16** scoped the summary and its related records to the server-resolved active account. The read transaction selects item snapshots, ordered history, and reservation links without appointment writes.
 - **P1-17** locks the original appointment and checks the reservation ID before releasing any capacity. The transaction acquires the vehicle and station locks in a consistent order, checks the target using the creation rules and commits history, audit and replay alongside capacity. Returning a rejection disposes the uncommitted release. The access check precedes replay.
 - **Scope** covers the Phase 1 individual retail fixture. The month-boundary test exercises the linked retail appointment and historical charge. Corporate quota and credit transfers await later milestones. Staff authority is scoped by server configuration in Development. Production authentication and hosted CI execution have not been verified here.
-- **Disposition** No blocking discrepancy found against the Phase 1 retail matrix. The owner may accept the candidate or return specific changes. P1-19 remains open. M1 closure, planner export and milestone selection follow that decision.
+- **Disposition** The owner accepted `abfb661` for the individual retail matrix. M0 and M1 are closed. UC-01.01, UC-01.02 and UC-01.03 are accepted. The next milestone is M2, Catalog and station configuration. Hosted CI and production identity remain outside the local verification evidence.

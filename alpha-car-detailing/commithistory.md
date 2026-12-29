@@ -1,5 +1,11 @@
 # Alpha Car Detailing commit history
 
+## P1-19 · 2026-12-29 · Owner accepts checkpoint C
+
+The owner approved `abfb661` after the [P1-18 review](../planning/checkpoint-c.md) recorded five passing checks and 28 passing tests without skips. This closes M1 and all 20 Phase 1 tasks. M0 remains accepted at A. Creation was accepted at B, and view, cancellation and rescheduling were accepted at C.
+
+Updated the [working board](../planning/task-board.json), saved the [planner export](../planning/snapshots/phase-1-checkpoint-c.json) and selected [M2, Catalog and station configuration](../ROADMAP.md#next-milestone--m2--catalog-and-station-configuration). UC-02.01 is the first planned task. No M2 implementation started in this change.
+
 ## P1-18 Verify the Booking lifecycle and submit checkpoint C
 
 Reviewed UC-01.02 and UC-01.03 against fb508f3. Candidate abfb661 passed all five harness steps and 28 tests with zero skips. See planning/checkpoint-c.md for the run ID, acceptance evidence and limits. P1-19 awaits the owner.

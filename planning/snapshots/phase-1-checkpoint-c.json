@@ -1,0 +1,1043 @@
+[
+  {
+    "type": 1,
+    "name": "P1-01 · Manual · You · Inventory and reset the legacy implementation",
+    "detail": "Record the starting commit and working tree. Identify old source, tests, solution references and disposable local data. Preserve wanted changes and requirement coverage, perform your scoped reset, and record the diff.",
+    "dep": "Start",
+    "notes": "2026-12-13: Legacy reset recorded in 9e69eed and fd1ea1f (starting revision c5421c6); see alpha-car-detailing/commithistory.md.",
+    "status": 3
+  },
+  {
+    "type": 1,
+    "name": "P1-02 · Manual · You · Approve the first contract and database ownership",
+    "detail": "Record SQL Server local setup, schema owners, trusted actor, booking request and outcomes, and requirement-to-test examples. Confirm the first handoff covers UC-01.01.",
+    "dep": "P1-01",
+    "notes": "See alpha-car-detailing/docs/booking-contract.md for UC-01.01 fixtures, actor, outcomes and SQL ownership.",
+    "status": 3
+  },
+  {
+    "type": 1,
+    "name": "P1-03 · Manual · You · Scaffold the solution with the .NET CLI",
+    "detail": "The solution lists Booking.Api, Application, Domain, Infrastructure, SeedGenerator, and the unit and integration test projects. Project references follow the layer rules below.",
+    "dep": "P1-02",
+    "notes": "2026-12-13: Baseline created by the owner. At 061935b plus the working-tree .slnx lookup fix, the solution lists eight projects. Release build passed with zero warnings/errors; 3 unit, 1 HTTP component and 4 architecture cases passed.",
+    "status": 3
+  },
+  {
+    "type": 1,
+    "name": "P1-04 · Manual · You · Establish build rules and repeatable checks",
+    "detail": "SDK and package versions resolve, Release restore/build/format checks pass from the documented directory, and a failing command returns a failing process exit code.",
+    "dep": "P1-03",
+    "notes": "Release build and full format verification passed after formatting SeedDatabase. Invalid baseline mode returned exit 1.",
+    "status": 3
+  },
+  {
+    "type": 1,
+    "name": "P1-05 · Manual · You · Create the baseline SQL Server model manually",
+    "detail": "Check in the reviewed DDL or migration for the customer, catalog, station and minimum booking structures. Apply it to an empty database, record its revision, and verify keys, constraints and empty booking tables before seeding.",
+    "dep": "P1-02, P1-04",
+    "notes": "Migration 001 from bc851d2 applied and reapplied on fresh LocalDB 17.0.4025.3. Revision 1, 26 tables and primary keys, 38 foreign keys, 25 checks, three active-slot indexes and empty Booking tables verified. See ROADMAP.md.",
+    "status": 3
+  },
+  {
+    "type": 1,
+    "name": "P1-06 · Manual · You · Build the deterministic seed console",
+    "detail": "Bogus and Spectre.Console generate the approved scenario. Dry run writes nothing. Two applications yield the same fixture IDs, counts, relationships, and time window.",
+    "dep": "P1-05",
+    "notes": "Release SeedGenerator preview left only migration history. With --date 2030-01-15 --seed 101 --count 2, apply added 58 then 0 rows. Repeat snapshots matched across all 26 tables. Two account-vehicle links and 20 staffed slots verified. See ROADMAP.md.",
+    "status": 3
+  },
+  {
+    "type": 1,
+    "name": "P1-07 · Manual · You · Prove the scaffold and test pipeline",
+    "detail": "A real API startup smoke test, a dependency-direction check, and a SQL Server migration/seed integration check execute locally. A PR workflow runs the applicable checks from the companion directory. Record counts and failed-check behavior.",
+    "dep": "P1-04, P1-06",
+    "notes": "Release build and scripts/verify-booking.ps1 passed with isolated LocalDB, repeated migration and seed, and eight tests including health and architecture. Root Windows PR workflow added. Remote CI execution pending.",
+    "status": 3
+  },
+  {
+    "type": 1,
+    "name": "P1-08 · Manual · You · Align repository instructions and activate relevant skills",
+    "detail": "AGENTS.md, CLAUDE.md, build/test guide, and selected skills point to the recreated paths, SQL Server, and working commands. Both repository guidance validators pass.",
+    "dep": "P1-04, P1-06",
+    "notes": "Both instructions and skills validators passed. Booking guidance links the SQL Server contract, current project paths and isolated test runner.",
+    "status": 3
+  },
+  {
+    "type": 1,
+    "name": "P1-09 · Manual · You · Connect the minimum handbook harness and write the handoff",
+    "detail": "Identify the actual runner and invocation. Provide a bounded prompt, role assignments, start revision, acceptance matrix, evidence location, and an isolated run workspace.",
+    "dep": "P1-07, P1-08",
+    "notes": "See harness/phase-one.md for bounded UC-01.01 dispatch, role assignments, isolated runner and exit-code evidence.",
+    "status": 3
+  },
+  {
+    "type": 1,
+    "name": "P1-10 · Agent · Validator · Run a read-only baseline rehearsal",
+    "detail": "The harness validates the scaffold at the specified revision and returns run ID, commands, exit codes, test counts, and artifact paths. Record an unavailable runner or database as a blocker.",
+    "dep": "P1-09",
+    "notes": "Clean candidate d52ee54 passed run AlphaRun-63eaec8a5c82400db01fd9ade7aa320b. Five exit codes zero, eight tests passed, 74 inserts then zero. See ROADMAP.md for replay and evidence. P1-11 awaits the owner.",
+    "status": 3
+  },
+  {
+    "type": 1,
+    "name": "P1-11 · Manual · You · Accept checkpoint A and release the first task",
+    "detail": "Reproduce setup from a clean checkout, inspect the rehearsal evidence, and record the approved baseline revision and UC-01.01 brief.",
+    "dep": "P1-10",
+    "notes": "Owner accepted d52ee54 and released UC-01.01 against docs/booking-contract.md. Checkpoint B remains with the owner.",
+    "status": 3
+  },
+  {
+    "type": 1,
+    "name": "P1-12 · Agent · Lead · Plan UC-01.01 against the accepted revision",
+    "detail": "Return affected files, mapping to the approved booking schema, transaction and concurrency approach, and a test for each acceptance criterion. Escalate unresolved business or ownership decisions to you.",
+    "dep": "P1-11",
+    "notes": "Lead plan at alpha-car-detailing/docs/uc-01-01.md maps the approved contract to the transaction, owners, affected paths and SQL acceptance tests.",
+    "status": 3
+  },
+  {
+    "type": 1,
+    "name": "P1-13 · Agent · Developer · Implement create individual booking",
+    "detail": "Add domain rules, direct application service, mappings to the baseline tables, SQL Server persistence and HTTP endpoint. Supply focused tests, revision, and an example request using the manual fixtures.",
+    "dep": "P1-12",
+    "notes": "Development POST /api/bookings, direct service and SQL transaction implemented. Release and format passed. LocalDB verification passed 18 tests including 8 live booking scenarios. Example in alpha-car-detailing/docs/uc-01-01.md.",
+    "status": 3
+  },
+  {
+    "type": 1,
+    "name": "P1-14 · Agent · Reviewer, Validator, Evaluator · Review and verify the first booking",
+    "detail": "Review the diff, run the acceptance matrix on SQL Server, and map criteria to results on one candidate revision. Route failures back to the Developer and rerun affected checks.",
+    "dep": "P1-13",
+    "notes": "Reviewed the diff against checkpoint A. Clean fb508f3 passed all 18 tests and five harness checks in AlphaRun-6b70ec8a321a4ed0ac96ad3d70172bb3. See planning/checkpoint-b.md. P1-15 remains with the owner.",
+    "status": 3
+  },
+  {
+    "type": 1,
+    "name": "P1-15 · Manual · You · Accept checkpoint B",
+    "detail": "Inspect retry and capacity evidence, reproduce one confirmation, and accept or return the candidate. Record the accepted revision before opening the next use case.",
+    "dep": "P1-14",
+    "notes": "Owner accepted fb508f3 for B. Dispatch UC-01.02 then UC-01.03. Retain checkpoint C for owner review.",
+    "status": 3
+  },
+  {
+    "type": 1,
+    "name": "P1-16 · Agent · Developer · Implement UC-01.02 view appointment",
+    "detail": "Deliver the scoped GET endpoint, ordered details and history. Tests prove correct price snapshot, no writes during reads, and no disclosure to another account.",
+    "dep": "P1-15",
+    "notes": "UC-01.02 GET returns historical item pricing, ordered reservations, changes and status history with identical 404 for foreign and missing IDs. Release and isolated LocalDB passed all 19 tests. See docs/appointment-lifecycle.md.",
+    "status": 3
+  },
+  {
+    "type": 1,
+    "name": "P1-17 · Agent · Developer · Implement UC-01.03 cancel and reschedule",
+    "detail": "Deliver cancellation and rescheduling with cutoff, atomic release/replacement, linked history, and replay tests. Exercise a failed replacement that preserves the original reservation.",
+    "dep": "P1-16",
+    "notes": "Cutoff, staff scope, atomic release, same-day moves, linked replacements, quote approval, audit, rollback and replay implemented. Build passed without warnings. All 28 tests passed in the isolated LocalDB run.",
+    "status": 3
+  },
+  {
+    "type": 1,
+    "name": "P1-18 · Agent · Reviewer, Validator, Evaluator · Verify the complete Booking foundation",
+    "detail": "Review each change and run create, view, and amendment regression checks together on the final revision. Attach test results and any unresolved findings.",
+    "dep": "P1-16, P1-17",
+    "notes": "Reviewed UC-01.02 and UC-01.03 against fb508f3. Candidate abfb661 passed all five harness steps and 28 tests with zero skips. See planning/checkpoint-c.md for the run ID, acceptance evidence and limits. P1-19 awaits the owner.",
+    "status": 3
+  },
+  {
+    "type": 1,
+    "name": "P1-19 · Manual · You · Accept checkpoint C and update project state",
+    "detail": "Review the final candidate, record disposition and accepted revision, update M0/M1 and the three use cases, export the planner snapshot, and select the next milestone.",
+    "dep": "P1-18",
+    "notes": "2026-12-29 · Owner accepted abfb661 at C. M0 and M1 closed, UC-01.01–03 accepted. Export planning/snapshots/phase-1-checkpoint-c.json. Next M2, starting UC-02.01. See planning/checkpoint-c.md.",
+    "status": 3
+  },
+  {
+    "type": 1,
+    "name": "P1-20 · Manual · You · Build the ProjectTracker console for the repository board",
+    "detail": "From the terminal, list tasks, show one task and update its status/evidence by ID. Save a planner-compatible JSON file, preserve unrelated records, and re-import it into the HTML planner. This utility can proceed independently of UC-01.01.",
+    "dep": "P1-03",
+    "notes": "Standalone Release console built. verify.ps1 listed 20 tasks, showed P1-05, updated a temporary board, preserved it on denied replacement and re-imported it with the planner JavaScript.",
+    "status": 3
+  },
+  {
+    "type": 2,
+    "name": "M0 — Preserve and establish the baseline",
+    "detail": "Handbook Chapters 1–7; repository discovery\n\nExisting solution, build rules, tests, Instructions, Skills\n\nRecreate or verify solution and project structure; document chosen SQL Server development setup\n\nRepository map; build/test/start commands; initial verified Git revision; known-issues list",
+    "dep": "Repository discovery",
+    "status": 3,
+    "notes": "Owner approved d52ee54 at checkpoint A. See ROADMAP.md. Baseline retained at C on 2026-12-29."
+  },
+  {
+    "type": 2,
+    "name": "M1 — Booking foundation",
+    "detail": "Phase 1: UC-01.01 create individual booking; UC-01.02 view; UC-01.03 cancel/reschedule\n\nbooking; reference IDs from customer, catalog, station\n\nBooking.Api, Booking.Application, Booking.Domain, Booking.Infrastructure; tests\n\nCreate/read/rejection tests; persistence/API integration evidence; no partial reservation on failure",
+    "dep": "Suggested sequence after M0",
+    "status": 3,
+    "notes": "2026-12-29 · Owner accepted abfb661 for the retail lifecycle. All three use cases passed together. No scope changes to the original Phase 1 plan."
+  },
+  {
+    "type": 2,
+    "name": "M2 — Catalog and station configuration",
+    "detail": "Phase 2: UC-02.01 package/price versions; UC-02.02 configure station; UC-02.03 discover services/availability\n\ncatalog, station\n\nAdd the owner module/projects only as the use cases need them; seed effective-dated configuration\n\nVersion and eligibility tests; availability response; existing Booking behavior retained",
+    "dep": "Suggested sequence after M1",
+    "status": 0,
+    "notes": "Selected 2026-12-29 after M1 acceptance. Start UC-02.01 with effective-dated package and pricing versions, then configure stations and expose availability. Keep the Booking regression suite green."
+  },
+  {
+    "type": 2,
+    "name": "M3 — Customer and corporate account onboarding",
+    "detail": "Phase 3: UC-03.01 activate corporate account; UC-03.02 manage members/status; UC-03.03 register individual customer\n\ncustomer; contract prerequisites only where needed\n\nCustomer/Corporate Account API, Application, Domain, Infrastructure, and tests if implemented as a service\n\nOwnership/membership tests; account status and authorization cases; migration and schema evidence",
+    "dep": "Suggested sequence after M2",
+    "status": 0,
+    "notes": ""
+  },
+  {
+    "type": 2,
+    "name": "M4 — Fleet and vehicle management",
+    "detail": "Phase 4: UC-04.01 register vehicle; UC-04.02 maintain fleet/eligibility\n\ncustomer vehicle, fleet, account-vehicle records\n\nFleet capability/service and tests when ownership warrants it\n\nNormalized uniqueness, effective dates, account scope, and upcoming-booking impact tests",
+    "dep": "Suggested sequence after M3",
+    "status": 0,
+    "notes": ""
+  },
+  {
+    "type": 2,
+    "name": "M5 — Corporate fleet booking",
+    "detail": "Phase 5: UC-05.01 submit bulk booking; UC-05.02 view/amend booking\n\nbooking plus customer/fleet references and seeded contract policy\n\nExtend Booking with booking items and atomic allocation; do not duplicate Customer or Fleet tables in Booking\n\n1/50/51 vehicle boundaries; all-or-nothing outcome; idempotency; review and run evidence",
+    "dep": "Suggested sequence after M4",
+    "status": 0,
+    "notes": ""
+  },
+  {
+    "type": 2,
+    "name": "M6 — Booking policies",
+    "detail": "Phase 6: UC-06.01 eligibility; UC-06.02 entitlement; UC-06.03 credit/idempotency\n\ncontract, billing, booking\n\nAdd explicit validation/reservation components behind owner boundaries\n\nDeterministic policy tests, concurrent request tests, duplicate request tests, rejection diagnostics",
+    "dep": "Suggested sequence after M5",
+    "status": 0,
+    "notes": ""
+  },
+  {
+    "type": 2,
+    "name": "M7 — Capacity and staffing",
+    "detail": "Phase 7: UC-07.01 publish capacity; UC-07.02 allocate/release; UC-07.03 disruption\n\nstation, booking, ops\n\nStation Operations capability and Booking allocation integration\n\nCapacity/concurrency tests; five simultaneous cars baseline; no overbooking; recovery evidence",
+    "dep": "Suggested sequence after M6",
+    "status": 0,
+    "notes": ""
+  },
+  {
+    "type": 2,
+    "name": "M8 — Identity and authorization",
+    "detail": "Phase 8: UC-08.01 authenticate; UC-08.02 authorize\n\nsecurity and service-specific resource ownership\n\nIntegrate an identity provider; add policies to APIs and background workers\n\nAuthentication, account/station-scope, denial, and audit tests; do before external/shared use",
+    "dep": "Suggested sequence after M7",
+    "status": 0,
+    "notes": ""
+  },
+  {
+    "type": 2,
+    "name": "M9 — Service execution",
+    "detail": "Phase 9: UC-09.01 check-in; UC-09.02 work; UC-09.03 inspection/completion; UC-09.04 no-show/decline\n\nops, with booking status changes\n\nStation Operations API/worker/use cases and tests\n\nState transition, separation-of-duties, actual occupancy, and duplicate completion tests",
+    "dep": "Suggested sequence after M8",
+    "status": 0,
+    "notes": ""
+  },
+  {
+    "type": 2,
+    "name": "M10 — Contracts and pricing",
+    "detail": "Phase 10: UC-10.01 agreement; UC-10.02 price snapshot\n\ncontract, catalog\n\nContract/pricing owner capability and tests\n\nEffective-date, approval, no-overlap, and historical price snapshot tests",
+    "dep": "Suggested sequence after M9",
+    "status": 0,
+    "notes": ""
+  },
+  {
+    "type": 2,
+    "name": "M11 — Billing",
+    "detail": "Phase 11: UC-11.01 retail charge/invoice; UC-11.02 consolidated invoice; UC-11.03 credit note\n\nbilling\n\nBilling API/application/infrastructure and tests\n\nImmutable posted records, reconciliation, duplicate event, and credit-note evidence",
+    "dep": "Suggested sequence after M10",
+    "status": 0,
+    "notes": ""
+  },
+  {
+    "type": 2,
+    "name": "M12 — Payments",
+    "detail": "Phase 12: UC-12.01 payment; UC-12.02 refund; UC-12.03 reconciliation\n\npayment\n\nPayment integration boundary and tests\n\nProvider idempotency, allocation, approval, and reconciliation evidence; no real provider before controls",
+    "dep": "Suggested sequence after M11",
+    "status": 0,
+    "notes": ""
+  },
+  {
+    "type": 2,
+    "name": "M13 — Notifications",
+    "detail": "Phase 13: UC-13.01 communication; UC-13.02 reminders/retries\n\nintegration\n\nOutbox in the producing owner and a Notifications consumer/worker with its own inbox/delivery state\n\nBooking unaffected by provider failure; retries, cancellation/reschedule, and duplicate-event tests",
+    "dep": "Suggested sequence after M12",
+    "status": 0,
+    "notes": ""
+  },
+  {
+    "type": 2,
+    "name": "M14 — Reporting",
+    "detail": "Phase 14: UC-14.01 operations dashboard; UC-14.02 finance/utilization\n\nanalytics\n\nRead-only projections or reporting component\n\nSource reconciliation, scope tests, refresh timestamp, and stale-data behavior",
+    "dep": "Suggested sequence after M13",
+    "status": 0,
+    "notes": ""
+  },
+  {
+    "type": 2,
+    "name": "M15 — Optional capabilities",
+    "detail": "Phase 15: loyalty, promotions, capacity suggestions\n\npromotion and read models\n\nOnly create projects after the feature has an approved scope and acceptance criteria\n\nExplicit opt-in requirements, owner, tests, and separate release decision",
+    "dep": "Suggested sequence after M14",
+    "status": 0,
+    "notes": ""
+  },
+  {
+    "type": 4,
+    "name": "UC-01.01 Create individual booking",
+    "detail": "POST /bookings with an idempotency key. Accept vehicle, station, package and requested window. Resolve the customer from the local actor, calculate price and reserve capacity atomically. Return 201 with booking ID and confirmed appointment.",
+    "dep": "Booking",
+    "status": 3,
+    "notes": "Owner accepted fb508f3 at B. Creation, capacity and retry regression passed again on abfb661 at C.",
+    "done": "One successful request produces one confirmed header/item and the correct number of active 15-minute slots\nA conflicting request produces no confirmed records\nNo past dates or multi-vehicle retail requests (BR-02, BR-06, BR-07, BR-16)."
+  },
+  {
+    "type": 4,
+    "name": "UC-01.02 View appointment",
+    "detail": "GET /bookings/{id} returns the authorized booking and its vehicle timetable.",
+    "dep": "Booking",
+    "status": 3,
+    "notes": "2026-12-29 · Owner accepted abfb661 at C. Scoped reads, price snapshots and ordered history passed. See planning/checkpoint-c.md.",
+    "done": "Retrieval never changes capacity or status\nCustomer cannot view another account\nTotals match item snapshots (BR-26)."
+  },
+  {
+    "type": 4,
+    "name": "UC-01.03 Cancel or reschedule",
+    "detail": "POST /bookings/{id}/items/{itemId}/cancellations or POST /bookings/{id}/items/{itemId}/reschedules. Preserve the old slot if replacement fails.",
+    "dep": "Booking",
+    "status": 3,
+    "notes": "2026-12-29 · Owner accepted abfb661 at C. Release, linked replacement, approval, replay and failed-move rollback passed.",
+    "done": "Released capacity becomes bookable\nFailed reschedule leaves old reservation unchanged\nRepeated cancellation does not release twice (BR-19, BR-27)."
+  },
+  {
+    "type": 4,
+    "name": "UC-02.01 Manage packages and prices",
+    "detail": "POST /services, POST /services/{id}/versions, POST /services/{id}/prices",
+    "dep": "Station Operations (catalog)",
+    "status": 0,
+    "notes": "",
+    "done": "New bookings use version effective on service date\nConfirmed bookings retain prior snapshots\nInvalid package cannot be booked (BR-14, CAP-04)."
+  },
+  {
+    "type": 4,
+    "name": "UC-02.02 Configure station",
+    "detail": "POST /stations, PUT /stations/{id}/hours, PUT /stations/{id}/bays/{bayId}, PUT /stations/{id}/services/{serviceId}",
+    "dep": "Station Operations",
+    "status": 0,
+    "notes": "",
+    "done": "Activated default site exposes four standard and one detailing bay\nDisabled site does not accept new bookings (CAP-01–CAP-05)."
+  },
+  {
+    "type": 4,
+    "name": "UC-02.03 Discover options",
+    "detail": "GET /stations/{id}/services, GET /stations/{id}/availability for a service, date and vehicle type. Booking rechecks availability at commit.",
+    "dep": "Station Operations",
+    "status": 0,
+    "notes": "",
+    "done": "Detailing services are not offered at stations without eligible bays\nClosed times omitted\nAvailability preview never creates reservations (CAP-07)."
+  },
+  {
+    "type": 4,
+    "name": "UC-03.01 Register and activate organization",
+    "detail": "POST /corporate-accounts, POST /corporate-accounts/{id}/activations",
+    "dep": "Corporate Account",
+    "status": 0,
+    "notes": "",
+    "done": "Unique account number\nOne organization per corporate account\nActivation alone does not imply approved service contract (BR-05)."
+  },
+  {
+    "type": 4,
+    "name": "UC-03.02 Manage members and status",
+    "detail": "PUT /accounts/{id}/members/{personId}, PATCH /accounts/{id}/status",
+    "dep": "Corporate Account",
+    "status": 0,
+    "notes": "",
+    "done": "Active permitted member can act for own account only\nRevoked membership cannot create new bookings\nExisting service obligations remain visible to authorized staff (BR-26)."
+  },
+  {
+    "type": 4,
+    "name": "UC-03.03 Register individual",
+    "detail": "POST /individual-accounts",
+    "dep": "Corporate Account",
+    "status": 0,
+    "notes": "",
+    "done": "Unique account number, no organization row, only authorized customer can manage account\nInactive account cannot book. Phase 1 uses seeded records\nPublic self-registration requires production identity controls."
+  },
+  {
+    "type": 4,
+    "name": "UC-04.01 Register vehicle",
+    "detail": "POST /accounts/{id}/vehicles associates a normalized physical vehicle identity with an account.",
+    "dep": "Fleet",
+    "status": 0,
+    "notes": "",
+    "done": "Same registration/jurisdiction maps to one active physical identity\nAccount eligibility remains explicit\nForeign-account association is not exposed (BR-05, BR-07)."
+  },
+  {
+    "type": 4,
+    "name": "UC-04.02 Manage fleet eligibility",
+    "detail": "POST /accounts/{id}/fleets, PATCH /accounts/{id}/vehicles/{vehicleId}, POST /accounts/{id}/vehicle-imports",
+    "dep": "Fleet",
+    "status": 0,
+    "notes": "",
+    "done": "Fleet membership is scoped\nVehicle cannot be booked after effective deactivation\nHistorical completed services remain associated with the original account."
+  },
+  {
+    "type": 4,
+    "name": "UC-05.01 Submit corporate booking",
+    "detail": "POST /fleet-bookings accepts 1–50 distinct vehicles and commits the whole allocation atomically.",
+    "dep": "Booking",
+    "status": 0,
+    "notes": "",
+    "done": "Fifty valid 30-minute services fit 09:00–14:00 at fully available default station\nFifty-one rejected before allocation\nAny failed item leaves zero committed reservations (BR-01, BR-03, BR-04, BR-28)."
+  },
+  {
+    "type": 4,
+    "name": "UC-05.02 View and amend fleet booking",
+    "detail": "Reuse the booking detail and item amendment routes in UC-01.02–03 with fleet scope checks.",
+    "dep": "Booking",
+    "status": 0,
+    "notes": "",
+    "done": "Cancel one vehicle out of 20 and retain 19 appointments\nRelease only its entitlement, credit and capacity\nReport revised aggregate state (BR-19, BR-27)."
+  },
+  {
+    "type": 4,
+    "name": "UC-06.01 Validate account, agreement and service eligibility",
+    "detail": "Validate eligibility before Booking confirms the requested service.",
+    "dep": "Corporate Account and Booking",
+    "status": 0,
+    "notes": "",
+    "done": "Ineligible vehicle cannot receive a confirmed booking even if capacity is free\nRejection reason differentiates account, vehicle, contract and service errors (BR-05, BR-13, BR-14)."
+  },
+  {
+    "type": 4,
+    "name": "UC-06.02 Reserve, consume and release entitlement",
+    "detail": "Reserve quota on confirmation, consume on completion, and release unused units on cancellation.",
+    "dep": "Corporate Account and Booking",
+    "status": 0,
+    "notes": "",
+    "done": "Four monthly washes allowed, fifth rejected while four reserved/consumed\nCancel one and one unit becomes available\nSimultaneous requests cannot exceed quota (BR-08, BR-09)."
+  },
+  {
+    "type": 4,
+    "name": "UC-06.03 Enforce corporate credit and idempotency",
+    "detail": "Reserve credit and record the request key in the booking transaction.",
+    "dep": "Billing and Booking",
+    "status": 0,
+    "notes": "",
+    "done": "PKR 490,000 exposure plus PKR 20,000 quote fails default 500,000 limit\nRepeated same successful request creates no extra booking or exposure (BR-10, BR-16)."
+  },
+  {
+    "type": 4,
+    "name": "UC-07.01 Publish staffed capacity",
+    "detail": "PUT /stations/{id}/capacity-calendar/{date}",
+    "dep": "Station Operations",
+    "status": 0,
+    "notes": "",
+    "done": "Default five fully staffed bays permit five simultaneous compatible cars\nIf two staff positions unavailable, effective capacity reduces to three (CAP-01, CAP-05, CAP-09)."
+  },
+  {
+    "type": 4,
+    "name": "UC-07.02 Allocate or release slots",
+    "detail": "Internal allocator invoked by confirmation, cancellation and reschedule in the same transaction as the booking change.",
+    "dep": "Booking",
+    "status": 0,
+    "notes": "",
+    "done": "Six concurrent one-car requests for same exclusive 30-minute window across five free bays result in at most five confirmed items\nNo duplicate bay/vehicle slot\nFailed batch rolls back completely (BR-04, CAP-04, CAP-06)."
+  },
+  {
+    "type": 4,
+    "name": "UC-07.03 Handle disruption",
+    "detail": "POST /stations/{id}/disruptions, GET /disruptions/{id}/impacted-appointments, POST /disruptions/{id}/resolutions",
+    "dep": "Station Operations",
+    "status": 0,
+    "notes": "",
+    "done": "A car still in bay at scheduled end prevents next actual start there\nOriginal reservations cannot be silently displaced (CAP-08–CAP-10)."
+  },
+  {
+    "type": 4,
+    "name": "UC-08.01 Authenticate",
+    "detail": "Use the configured identity provider's sign-in and token endpoints. Each API validates its access token.",
+    "dep": "Identity and access",
+    "status": 0,
+    "notes": "",
+    "done": "Anonymous protected request fails\nExpired credentials cannot access bookings\nProvider subject cannot be confused across issuers."
+  },
+  {
+    "type": 4,
+    "name": "UC-08.02 Authorize and manage grants",
+    "detail": "POST /role-grants, DELETE /role-grants/{id}. Each service enforces resource scope locally.",
+    "dep": "Identity and access",
+    "status": 0,
+    "notes": "",
+    "done": "Fleet manager of account A cannot read account B even with known booking ID\nTechnician cannot issue invoice\nManager cannot override physical capacity (BR-17, BR-26)."
+  },
+  {
+    "type": 4,
+    "name": "UC-09.01 Check in",
+    "detail": "POST /check-ins references a reserved booking item. Walk-ins first use the Booking capacity workflow.",
+    "dep": "Station Operations",
+    "status": 0,
+    "notes": "",
+    "done": "Duplicate check-in does not create duplicate work order\nOut-of-grace arrival requires approved handling\nUnsafe declined item releases unused reservations (BR-21, BR-29)."
+  },
+  {
+    "type": 4,
+    "name": "UC-09.02 Assign and perform work",
+    "detail": "POST /work-orders/{id}/assignments, POST /work-orders/{id}/starts, PATCH /work-orders/{id}/tasks/{taskId}",
+    "dep": "Station Operations",
+    "status": 0,
+    "notes": "",
+    "done": "No concurrent actual occupancy of same bay or overlapping technician execution\nNo work starts without check-in and assignment (BR-22)."
+  },
+  {
+    "type": 4,
+    "name": "UC-09.03 Inspect, complete and release",
+    "detail": "POST /work-orders/{id}/inspections, POST /work-orders/{id}/completions, POST /work-orders/{id}/handovers",
+    "dep": "Station Operations",
+    "status": 0,
+    "notes": "",
+    "done": "Failed inspection cannot generate successful completion charge\nRepeated completion event produces one charge\nHandover is auditable (BR-11, BR-23, BR-24)."
+  },
+  {
+    "type": 4,
+    "name": "UC-09.04 No-show or decline",
+    "detail": "POST /station-appointments/{itemId}/outcomes. Record the reason and coordinate Booking's release of unused reservations.",
+    "dep": "Station Operations and Booking",
+    "status": 0,
+    "notes": "",
+    "done": "No wash quota consumed for no-show\nFee default zero\nLater booking can use released slots (BR-20, BR-21)."
+  },
+  {
+    "type": 4,
+    "name": "UC-10.01 Manage agreements",
+    "detail": "POST /contracts, POST /contracts/{id}/approvals, POST /contracts/{id}/renewals",
+    "dep": "Corporate Account",
+    "status": 0,
+    "notes": "",
+    "done": "Draft cannot authorize booking\nExpired agreement cannot authorize new service outside validity\nHistorical price remains unchanged (BR-05, BR-13, BR-30)."
+  },
+  {
+    "type": 4,
+    "name": "UC-10.02 Calculate price",
+    "detail": "POST /booking-quotes provides a preview. Booking persists item price and duration snapshots at confirmation.",
+    "dep": "Catalog and Corporate Account with Booking",
+    "status": 0,
+    "notes": "",
+    "done": "Corporate rate overrides retail without stacking promotions\nCatalog price change after confirmation does not change quoted total (BR-14, BR-15, BR-27)."
+  },
+  {
+    "type": 4,
+    "name": "UC-11.01 Post retail charge and invoice",
+    "detail": "Consume service completion once per item. POST /retail-invoices issues an invoice against eligible charges.",
+    "dep": "Billing",
+    "status": 0,
+    "notes": "",
+    "done": "Invoice line matches charge and tax rounding\nRetry does not produce duplicate invoice charge\nPayment status independent of completion (BR-11, BR-24)."
+  },
+  {
+    "type": 4,
+    "name": "UC-11.02 Consolidate corporate charges",
+    "detail": "POST /corporate-invoice-runs, GET /invoices/{id}",
+    "dep": "Billing",
+    "status": 0,
+    "notes": "",
+    "done": "Twenty completed PKR 800 services (zero sample tax) total PKR 16,000\nCanceled uncharged appointments excluded\nIssued invoice cannot be silently rewritten (BR-12, BR-24)."
+  },
+  {
+    "type": 4,
+    "name": "UC-11.03 Correct invoice",
+    "detail": "POST /invoices/{id}/credit-notes",
+    "dep": "Billing",
+    "status": 0,
+    "notes": "",
+    "done": "Original invoice and lines remain intact\nOutstanding balance decreases only by approved credit\nAudit trail identifies approver (BR-24)."
+  },
+  {
+    "type": 4,
+    "name": "UC-12.01 Record and allocate receipts",
+    "detail": "POST /payments, POST /payments/{id}/allocations",
+    "dep": "Payment",
+    "status": 0,
+    "notes": "",
+    "done": "Partial payment leaves correct outstanding balance\nDuplicate callback does not duplicate receipt/allocation\nNo raw card credentials stored."
+  },
+  {
+    "type": 4,
+    "name": "UC-12.02 Refund",
+    "detail": "POST /payments/{id}/refunds, POST /refunds/{id}/approvals. Submit approved requests through the provider adapter.",
+    "dep": "Payment",
+    "status": 0,
+    "notes": "",
+    "done": "Aggregate settled refunds never exceed refundable receipt\nInvoice remains correct after allocation reversal and any credit note\nOriginal payment retained (BR-24)."
+  },
+  {
+    "type": 4,
+    "name": "UC-12.03 Reconcile",
+    "detail": "POST /payment-reconciliations, GET /payment-reconciliations/{id}",
+    "dep": "Payment",
+    "status": 0,
+    "notes": "",
+    "done": "Matched amounts reconcile\nRepeat import does not duplicate reconciliation records\nDiscrepancy report is traceable to external reference."
+  },
+  {
+    "type": 4,
+    "name": "UC-13.01 Send communications",
+    "detail": "Worker consumes booking and invoice events, deduplicates them and records delivery attempts.",
+    "dep": "Notification",
+    "status": 0,
+    "notes": "",
+    "done": "Booking confirmation succeeds even when email/SMS unavailable\nRedelivery creates at most one logical notification per event/recipient/channel/template (BR-25)."
+  },
+  {
+    "type": 4,
+    "name": "UC-13.02 Remind and retry",
+    "detail": "Scheduled worker checks current appointment revision. POST /notification-deliveries/{id}/retries supports authorized manual retry.",
+    "dep": "Notification",
+    "status": 0,
+    "notes": "",
+    "done": "No reminder for canceled item\nRescheduled item gets correct new time\nRetry limit enforced\nNo duplicate business notification on event replay."
+  },
+  {
+    "type": 4,
+    "name": "UC-14.01 Operational dashboard",
+    "detail": "GET /reports/station-operations with permitted station, region and date filters.",
+    "dep": "Reporting",
+    "status": 0,
+    "notes": "",
+    "done": "Five occupied bays during a fully staffed 30-minute block yield 100% scheduled utilization for that block\nCanceled reservations excluded from active future utilization\nScope respected."
+  },
+  {
+    "type": 4,
+    "name": "UC-14.02 Finance and utilization",
+    "detail": "GET /reports/receivables, GET /reports/contract-utilization",
+    "dep": "Reporting",
+    "status": 0,
+    "notes": "",
+    "done": "Totals match source ledgers, credit notes and allocations\nIncome measures are not incorrectly equated to cash collected\nNo cross-account access."
+  },
+  {
+    "type": 4,
+    "name": "UC-15.01 Award and redeem",
+    "detail": "Consume settled eligible service events. POST /loyalty/redemptions requests a reward.",
+    "dep": "Optional loyalty module",
+    "status": 0,
+    "notes": "",
+    "done": "Duplicate paid-service event awards once\nCanceled redemption restores unused points exactly once\nPrice snapshot and financial totals reconcile."
+  },
+  {
+    "type": 4,
+    "name": "UC-15.02 Manage offers",
+    "detail": "POST /promotions, POST /promotions/{id}/activations. Apply eligible discounts through quoting.",
+    "dep": "Optional promotions module",
+    "status": 0,
+    "notes": "",
+    "done": "Discount never exceeds eligible net charge\nConcurrent last redemption cannot be used twice\nPrior confirmed prices remain unchanged."
+  },
+  {
+    "type": 4,
+    "name": "UC-15.03 Suggest capacity and forecast",
+    "detail": "GET /availability-alternatives, GET /reports/demand-forecast",
+    "dep": "Station Operations and Reporting",
+    "status": 0,
+    "notes": "",
+    "done": "Suggested availability is not represented as confirmed\nRecommendation respects account/contract constraints\nManual override cannot violate CAP-01/BR-17."
+  },
+  {
+    "type": 3,
+    "name": "Booking",
+    "detail": "Own appointments, allocation and reservation consistency. First deployable API.",
+    "dep": "See use cases by owner",
+    "status": 0,
+    "notes": "",
+    "ownerKey": "Booking"
+  },
+  {
+    "type": 3,
+    "name": "Corporate Account",
+    "detail": "Manage customer accounts, membership, agreements and entitlements.",
+    "dep": "See use cases by owner",
+    "status": 0,
+    "notes": "",
+    "ownerKey": "Corporate Account"
+  },
+  {
+    "type": 3,
+    "name": "Fleet",
+    "detail": "Own vehicle associations and eligibility.",
+    "dep": "See use cases by owner",
+    "status": 0,
+    "notes": "",
+    "ownerKey": "Fleet"
+  },
+  {
+    "type": 3,
+    "name": "Station Operations",
+    "detail": "Manage stations, service catalog, staffed bays and work orders.",
+    "dep": "See use cases by owner",
+    "status": 0,
+    "notes": "",
+    "ownerKey": "Station Operations"
+  },
+  {
+    "type": 3,
+    "name": "Identity and access",
+    "detail": "Resolve actors and enforce resource permissions before shared use.",
+    "dep": "See use cases by owner",
+    "status": 0,
+    "notes": "",
+    "ownerKey": "Identity and access"
+  },
+  {
+    "type": 3,
+    "name": "Billing",
+    "detail": "Issue invoices from completed service records.",
+    "dep": "See use cases by owner",
+    "status": 0,
+    "notes": "",
+    "ownerKey": "Billing"
+  },
+  {
+    "type": 3,
+    "name": "Payment",
+    "detail": "Allocate receipts, refunds and reconciliation.",
+    "dep": "See use cases by owner",
+    "status": 0,
+    "notes": "",
+    "ownerKey": "Payment"
+  },
+  {
+    "type": 3,
+    "name": "Notification",
+    "detail": "Handle reminders and delivery retries.",
+    "dep": "See use cases by owner",
+    "status": 0,
+    "notes": "",
+    "ownerKey": "Notification"
+  },
+  {
+    "type": 3,
+    "name": "Reporting",
+    "detail": "Read operational and financial projections.",
+    "dep": "See use cases by owner",
+    "status": 0,
+    "notes": "",
+    "ownerKey": "Reporting"
+  },
+  {
+    "type": 5,
+    "name": "customer.Account",
+    "detail": "Proposed fields · Id, Status, ActorId",
+    "dep": "UC-01.01",
+    "status": 0,
+    "notes": ""
+  },
+  {
+    "type": 5,
+    "name": "customer.Vehicle",
+    "detail": "Proposed fields · Id, Registration, Class",
+    "dep": "UC-01.01",
+    "status": 0,
+    "notes": ""
+  },
+  {
+    "type": 5,
+    "name": "customer.AccountVehicle",
+    "detail": "Proposed fields · AccountId, VehicleId, ValidFrom, ValidTo",
+    "dep": "UC-01.01",
+    "status": 0,
+    "notes": ""
+  },
+  {
+    "type": 5,
+    "name": "catalog.ServicePackage",
+    "detail": "Proposed fields · Id, DurationMinutes, VehicleClass",
+    "dep": "UC-01.01",
+    "status": 0,
+    "notes": ""
+  },
+  {
+    "type": 5,
+    "name": "catalog.RetailRate",
+    "detail": "Proposed fields · PackageId, Amount, Currency, EffectiveFrom",
+    "dep": "UC-01.01",
+    "status": 0,
+    "notes": ""
+  },
+  {
+    "type": 5,
+    "name": "station.Station",
+    "detail": "Proposed fields · Id, TimeZone, OpeningHours",
+    "dep": "UC-01.01",
+    "status": 0,
+    "notes": ""
+  },
+  {
+    "type": 5,
+    "name": "station.Bay",
+    "detail": "Proposed fields · Id, StationId, Capability",
+    "dep": "UC-01.01",
+    "status": 0,
+    "notes": ""
+  },
+  {
+    "type": 5,
+    "name": "station.Staff",
+    "detail": "Proposed fields · Id, Qualification",
+    "dep": "UC-01.01",
+    "status": 0,
+    "notes": ""
+  },
+  {
+    "type": 5,
+    "name": "station.Shift",
+    "detail": "Proposed fields · StaffId, StationId, Start, End",
+    "dep": "UC-01.01",
+    "status": 0,
+    "notes": ""
+  },
+  {
+    "type": 5,
+    "name": "station.StationService",
+    "detail": "Proposed fields · StationId, PackageId",
+    "dep": "UC-01.01",
+    "status": 0,
+    "notes": ""
+  },
+  {
+    "type": 5,
+    "name": "booking.Booking",
+    "detail": "Proposed fields · Id, AccountId, Number, Status",
+    "dep": "UC-01.01",
+    "status": 0,
+    "notes": ""
+  },
+  {
+    "type": 5,
+    "name": "booking.BookingItem",
+    "detail": "Proposed fields · BookingId, VehicleId, StationId, PackageId, PriceSnapshot",
+    "dep": "UC-01.01",
+    "status": 0,
+    "notes": ""
+  },
+  {
+    "type": 5,
+    "name": "booking.Reservation",
+    "detail": "Proposed fields · ItemId, BayId, SlotStart, StaffId. Ensure unique active bay and time, prevent staff overlap",
+    "dep": "UC-01.01",
+    "status": 0,
+    "notes": ""
+  },
+  {
+    "type": 5,
+    "name": "booking.RequestDeduplication",
+    "detail": "Unique key on customer account, operation, and idempotency key. Persist payload hash and original result atomically with the booking.",
+    "dep": "UC-01.01",
+    "status": 0,
+    "notes": ""
+  },
+  {
+    "type": 5,
+    "name": "ops.WorkOrder",
+    "detail": "Proposed fields · ItemId, Status",
+    "dep": "Later phase",
+    "status": 0,
+    "notes": ""
+  },
+  {
+    "type": 5,
+    "name": "billing.Invoice",
+    "detail": "Proposed fields · AccountId, Total",
+    "dep": "Later phase",
+    "status": 0,
+    "notes": ""
+  },
+  {
+    "type": 5,
+    "name": "payment.Receipt",
+    "detail": "Proposed fields · InvoiceId, Amount",
+    "dep": "Later phase",
+    "status": 0,
+    "notes": ""
+  },
+  {
+    "type": 5,
+    "name": "security.RoleGrant",
+    "detail": "Proposed fields · ActorId, Scope",
+    "dep": "Later phase",
+    "status": 0,
+    "notes": ""
+  },
+  {
+    "type": 5,
+    "name": "integration.Outbox",
+    "detail": "Proposed fields · EventId, Payload",
+    "dep": "Later phase",
+    "status": 0,
+    "notes": ""
+  },
+  {
+    "type": 5,
+    "name": "analytics.Utilization",
+    "detail": "Proposed fields · StationId, Day",
+    "dep": "Later phase",
+    "status": 0,
+    "notes": ""
+  },
+  {
+    "type": 6,
+    "name": "Active customer and trusted local actor",
+    "detail": "Verify synthetic records and stable identifiers before running POST /bookings.",
+    "dep": "Seed generator",
+    "status": 0,
+    "notes": ""
+  },
+  {
+    "type": 6,
+    "name": "Eligible vehicle linked to account",
+    "detail": "Verify synthetic records and stable identifiers before running POST /bookings.",
+    "dep": "Seed generator",
+    "status": 0,
+    "notes": ""
+  },
+  {
+    "type": 6,
+    "name": "Available station with compatible bay",
+    "detail": "Verify synthetic records and stable identifiers before running POST /bookings.",
+    "dep": "Seed generator",
+    "status": 0,
+    "notes": ""
+  },
+  {
+    "type": 6,
+    "name": "Service package with effective retail price",
+    "detail": "Verify synthetic records and stable identifiers before running POST /bookings.",
+    "dep": "Seed generator",
+    "status": 0,
+    "notes": ""
+  },
+  {
+    "type": 6,
+    "name": "Qualified staff on shift",
+    "detail": "Verify synthetic records and stable identifiers before running POST /bookings.",
+    "dep": "Seed generator",
+    "status": 0,
+    "notes": ""
+  },
+  {
+    "type": 7,
+    "name": "Legacy data disposition and local SQL Server setup",
+    "detail": "The guide selects one SQL Server database. Record how to provision the disposable database and whether any legacy local data needs preservation before reset.",
+    "dep": "",
+    "status": 0,
+    "notes": ""
+  },
+  {
+    "type": 7,
+    "name": "Reservation concurrency control",
+    "detail": "Choose and test a transaction strategy to prevent duplicate active bay or staff allocations.",
+    "dep": "",
+    "status": 3,
+    "notes": "fb508f3 · planning/checkpoint-b.md. Transaction-scoped vehicle and station locks, live slot indexes and capacity races passed."
+  },
+  {
+    "type": 7,
+    "name": "Local identity fixture",
+    "detail": "Define how to bind the trusted actor to the seeded account. Require real authentication and authorization before shared use.",
+    "dep": "",
+    "status": 3,
+    "notes": "Development actor resolves an active local account. Production omits the fixture endpoint. See docs/booking-contract.md."
+  },
+  {
+    "type": 8,
+    "name": "Clean bootstrap and repeat seed",
+    "detail": "From an empty local database, apply migrations and seed twice. Counts, keys, and relationships remain stable. API starts and test discovery finds real tests.",
+    "dep": "A",
+    "notes": "LocalDB migration and repeat seed passed. API health and eight scaffold tests passed. See ROADMAP.md verification evidence.",
+    "status": 3
+  },
+  {
+    "type": 8,
+    "name": "Create a valid booking",
+    "detail": "HTTP 201, one confirmed header and item, correct retail price snapshot, booking number and assigned interval. The occupied contiguous 15-minute slots cover the service duration.",
+    "dep": "B · UC-01.01",
+    "notes": "fb508f3 · planning/checkpoint-b.md. Verified with HTTP and isolated SQL Server.",
+    "status": 3
+  },
+  {
+    "type": 8,
+    "name": "Reject ineligible requests",
+    "detail": "Past date, multiple vehicles, wrong account, incompatible service, closed station, or unavailable qualified staff produces the agreed rejection and zero partial writes. Return alternative times where available.",
+    "dep": "B · BR-02, BR-06, BR-07",
+    "notes": "fb508f3 · planning/checkpoint-b.md. Verified with HTTP and isolated SQL Server.",
+    "status": 3
+  },
+  {
+    "type": 8,
+    "name": "Retry or conflict",
+    "detail": "Same account, operation, key and payload returns the original result. Changed payload with the same key yields conflict and preserves the original. Exercise concurrent retries as well as sequential ones.",
+    "dep": "B · BR-16, AT-12, AT-13",
+    "notes": "fb508f3 · planning/checkpoint-b.md. Verified with HTTP and isolated SQL Server.",
+    "status": 3
+  },
+  {
+    "type": 8,
+    "name": "Compete for capacity",
+    "detail": "Two requests for the last staffed bay yield one confirmation. Six requests with five compatible staffed bays yield at most five. One vehicle cannot overlap across stations.",
+    "dep": "B · CAP-01, AT-04, AT-08",
+    "notes": "fb508f3 · planning/checkpoint-b.md. Verified with HTTP and isolated SQL Server.",
+    "status": 3
+  },
+  {
+    "type": 8,
+    "name": "Roll back a partial write",
+    "detail": "Inject failure after a booking write. No partial header, item, reservation, or successful deduplication result survives. A retry can complete.",
+    "dep": "B · UC-01.01",
+    "notes": "fb508f3 · planning/checkpoint-b.md. Verified with HTTP and isolated SQL Server.",
+    "status": 3
+  },
+  {
+    "type": 8,
+    "name": "View appointment",
+    "detail": "Authorized GET returns the correct snapshot and ordered history without changing state. Out-of-scope access follows the agreed non-disclosing response.",
+    "dep": "C · UC-01.02, BR-26",
+    "notes": "LocalDB test proves saved price after a catalog change, repeatable GET, unchanged rowversion/counts and identical 404 across accounts.",
+    "status": 3
+  },
+  {
+    "type": 8,
+    "name": "Cancel and reschedule",
+    "detail": "Test the exact two-hour cutoff and either side, staff handling, repeated cancellation, reused released capacity, and failed replacement retaining original capacity. Check same-date atomic change and linked cross-date/station replacement, including historical price and status.",
+    "dep": "C · UC-01.03, BR-19, BR-27, AT-14, AT-27",
+    "notes": "Live SQL checks passed for exact cutoff and either side, staff scope, release reuse, replacement, approval, races, rollback and replay. See planning/checkpoint-c.md.",
+    "status": 3
+  },
+  {
+    "type": 9,
+    "name": "Manual · Accept baseline before dispatch",
+    "detail": "Supply the approved source revision, fixture IDs, tested commands, use case, skills, allowed files and acceptance IDs.",
+    "dep": "P1-11",
+    "notes": "Owner accepted d52ee54 and released UC-01.01 per harness/phase-one.md.",
+    "status": 3
+  },
+  {
+    "type": 9,
+    "name": "Agent · Plan, implement, review and validate",
+    "detail": "Use the bounded P1-13 brief in Alpha-Phase-1-Plan.md. Restrict the first run to UC-01.01. Capture evidence on the candidate revision.",
+    "dep": "P1-12 through P1-14",
+    "notes": "fb508f3 · planning/checkpoint-b.md. UC-01.01 review complete. All five checks passed.",
+    "status": 3
+  },
+  {
+    "type": 9,
+    "name": "Manual · Accept or return candidate",
+    "detail": "Record run ID, SHA, checks, decision and outstanding work in the planner. Issue separate briefs for UC-01.02 and UC-01.03.",
+    "dep": "P1-15, P1-19",
+    "notes": "Owner accepted fb508f3 at B and abfb661 at C on 2026-12-29. AlphaRun-365e46a3818941828537f86612352483 passed all five checks and 28 tests. See planning/checkpoint-c.md for limits and reproduction.",
+    "status": 3
+  }
+]
