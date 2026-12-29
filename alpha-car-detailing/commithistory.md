@@ -1,5 +1,9 @@
 # Alpha Car Detailing commit history
 
+## P1-17 Cancel and reschedule scoped appointments in one transaction
+
+Cutoff, staff scope, atomic release, same-day moves, linked replacements, quote approval, audit, rollback and replay implemented. Build passed without warnings. All 28 tests passed in the isolated LocalDB run.
+
 ## P1-16 Return account-scoped appointment snapshots and history
 
 UC-01.02 GET returns historical item pricing, ordered reservations, changes and status history with identical 404 for foreign and missing IDs. Release and isolated LocalDB passed all 19 tests. See docs/appointment-lifecycle.md.

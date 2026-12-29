@@ -12,15 +12,15 @@
 
 ## Current Phase 1 handoff
 
-The owner approved `d52ee54` for A. [Checkpoint B](checkpoint-b.md) awaits the owner's decision on `fb508f3`. Follow the [canonical board](task-board.json) for current task status.
+The owner approved the foundation at A and `fb508f3` at B. The [working board](task-board.json) records each implementation and verification task. Checkpoint C belongs to the owner.
 
 | Work item | Current evidence | Remaining work |
 |---|---|---|
-| P1-01–06 | Contract, ownership, solution, build rules, SQL and fixtures accepted at A. | Reuse this baseline for the create review. |
+| P1-01–06 | Contract, layers, ownership, build and live SQL fixtures accepted at A. | Keep migration 001 as the baseline. |
 | P1-07–08 | Windows PR checks cover SQL, build, formatting, tests and both guidance validators. | Review local evidence alongside the first hosted CI run when available. |
-| P1-09–11 | The [harness](../harness/phase-one.md) verified the accepted baseline at A. | Reuse the same invocation with the B candidate revision. |
-| P1-12–15 | The [implementation](../alpha-car-detailing/docs/uc-01-01.md) passed the checkpoint B matrix on LocalDB. | Owner reviews a confirmation, retry and race evidence and records the decision on P1-15. |
-| P1-16–19 | The schema supports account-scoped reads and linked appointment replacements. | Implement UC-01.02 and UC-01.03, verify all three against SQL Server, and accept checkpoint C. |
+| P1-09–11 | The [runner](../harness/phase-one.md) rehearsed the initial baseline. | Reuse its isolated checkout for each candidate. |
+| P1-12–15 | The owner accepted [UC-01.01](checkpoint-b.md) at B. | Retain the confirmation, race, rollback and replay suite. |
+| P1-16–19 | [Lifecycle endpoints and reproduction](../alpha-car-detailing/docs/appointment-lifecycle.md) cover the appointment view, cancellation, and both move paths. | Run all three use cases on the candidate. Await the owner’s C decision before closing M1. |
 | P1-20 | ProjectTracker is a separate planning utility. | Build it independently of the Booking handoff. |
 
 [Database setup and use-case mapping](../alpha-car-detailing/database/README.md) · [Schema ownership ADR](../alpha-car-detailing/docs/adr/0003-phase-1-sql-server-and-schema-ownership.md) · [Booking transactions ADR](../alpha-car-detailing/docs/adr/0004-atomic-booking-and-slot-reservations.md)

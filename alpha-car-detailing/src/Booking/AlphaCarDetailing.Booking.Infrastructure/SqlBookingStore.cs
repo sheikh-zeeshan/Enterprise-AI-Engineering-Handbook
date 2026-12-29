@@ -29,8 +29,8 @@ public sealed class SqlBookingStore(string? connectionString) : IBookingStore
         }
     }
 
-    public async Task<BookingResult> ExecuteAsync(string actor, string key, byte[] hash, BookingRequest request,
-        Func<IBookingTransaction, Task<BookingResult>> execute, CancellationToken token)
+    public async Task<BookingResult> ExecuteAsync(string actor, string key, byte[] hash, BookingRequest? request,
+        Func<IBookingTransaction, Task<BookingResult>> execute, CancellationToken token, Amendment? amendment = null)
     {
         if (string.IsNullOrWhiteSpace(connectionString))
             return BookingResult.Error(503, "Booking database unavailable");
@@ -42,13 +42,13 @@ public sealed class SqlBookingStore(string? connectionString) : IBookingStore
                 await using var connection = new SqlConnection(connectionString);
                 await connection.OpenAsync(token);
                 await using var transaction = (SqlTransaction)await connection.BeginTransactionAsync(token);
-                var session = new BookingTransaction(connection, transaction, request, key, hash);
+                var session = new BookingTransaction(connection, transaction, request, key, hash, amendment);
                 var replay = await session.ResolveAsync(actor, token);
                 if (replay != null)
                     return replay;
 
                 var result = await execute(session);
-                if (result.Code == 201)
+                if (result.Code is 200 or 201)
                     await transaction.CommitAsync(token);
                 return result;
             }

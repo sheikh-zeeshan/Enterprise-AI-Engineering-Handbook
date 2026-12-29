@@ -6,7 +6,7 @@ SELECT (
         replacement.Id AS replacementBookingId, item.Currency AS currency, item.TotalSnapshot AS total,
         JSON_QUERY((
             SELECT i.Id AS itemId, i.VehicleId AS vehicleId, v.RegistrationNumber AS registration,
-                i.ServiceVersionId AS serviceVersionId, i.ServiceNameSnapshot AS serviceName,
+                i.ServiceVersionId AS serviceVersionId, i.PriceVersionId AS priceVersionId, i.ServiceNameSnapshot AS serviceName,
                 i.DurationMinutes AS durationMinutes, i.UnitPriceSnapshot AS unitPrice,
                 i.TaxRateSnapshot AS taxRate, i.TaxAmountSnapshot AS tax, i.TotalSnapshot AS total,
                 JSON_QUERY((
@@ -14,7 +14,7 @@ SELECT (
                         r.BayId AS bayId, r.StartUtc AT TIME ZONE 'UTC' AS startUtc,
                         r.EndUtc AT TIME ZONE 'UTC' AS endUtc, r.ReleasedAtUtc AT TIME ZONE 'UTC' AS releasedAtUtc
                     FROM booking.BayReservation r WHERE r.BookingItemId=i.Id
-                    ORDER BY r.CreatedAtUtc, r.Id FOR JSON PATH
+                    ORDER BY r.CreatedAtUtc, IIF(r.ReleasedAtUtc IS NULL,1,0), r.ReleasedAtUtc, r.Id FOR JSON PATH
                 )) AS reservations
             FROM booking.BookingItem i JOIN customer.Vehicle v ON v.Id=i.VehicleId
             WHERE i.BookingId=h.Id AND i.CustomerAccountId=a.Id

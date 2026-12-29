@@ -132,8 +132,8 @@
     "name": "P1-17 · Agent · Developer · Implement UC-01.03 cancel and reschedule",
     "detail": "Deliver cancellation and rescheduling with cutoff, atomic release/replacement, linked history, and replay tests. Exercise a failed replacement that preserves the original reservation.",
     "dep": "P1-16",
-    "notes": "",
-    "status": 0
+    "notes": "Cutoff, staff scope, atomic release, same-day moves, linked replacements, quote approval, audit, rollback and replay implemented. Build passed without warnings. All 28 tests passed in the isolated LocalDB run.",
+    "status": 3
   },
   {
     "type": 1,
@@ -308,8 +308,8 @@
     "name": "UC-01.03 Cancel or reschedule",
     "detail": "POST /bookings/{id}/items/{itemId}/cancellations or POST /bookings/{id}/items/{itemId}/reschedules. Preserve the old slot if replacement fails.",
     "dep": "Booking",
-    "status": 0,
-    "notes": ""
+    "status": 1,
+    "notes": "Atomic cancellation and rescheduling verified on disposable LocalDB. See alpha-car-detailing/docs/appointment-lifecycle.md. Acceptance pending at C."
   },
   {
     "type": 4,
