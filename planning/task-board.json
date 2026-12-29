@@ -76,8 +76,8 @@
     "name": "P1-10 · Agent · Validator · Run a read-only baseline rehearsal",
     "detail": "The harness validates the scaffold at the specified revision and returns run ID, commands, exit codes, test counts, and artifact paths. Record an unavailable runner or database as a blocker.",
     "dep": "P1-09",
-    "notes": "",
-    "status": 0
+    "notes": "First clean checkout of a1c7948 exposed CRLF format errors. Pin LF for C# and collect separate stdout and stderr before replay.",
+    "status": 1
   },
   {
     "type": 1,

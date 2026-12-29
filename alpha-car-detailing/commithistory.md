@@ -1,5 +1,9 @@
 # Alpha Car Detailing commit history
 
+## P1-10 Preserve C# line endings and capture failed rehearsal exits
+
+First clean checkout of a1c7948 exposed CRLF format errors. Pin LF for C# and collect separate stdout and stderr before replay.
+
 ## P1-20 Add atomic board updates and planner round-trip verification
 
 Standalone Release console built. verify.ps1 listed 20 tasks, showed P1-05, updated a temporary board, preserved it on denied replacement and re-imported it with the planner JavaScript.

@@ -23,8 +23,11 @@ try {
     )
     foreach ($command in $checks) {
         $log = Join-Path $run "step-$($checks.IndexOf($command)).log"
-        powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$command; exit `$LASTEXITCODE" *> $log
-        $code = $LASTEXITCODE
+        $process = Start-Process powershell.exe -NoNewWindow -Wait -PassThru -ArgumentList @(
+            '-NoProfile', '-ExecutionPolicy', 'Bypass', '-Command',
+            " `"& { `$ErrorActionPreference='Stop'; $command; exit `$LASTEXITCODE }`""
+        ) -RedirectStandardOutput $log -RedirectStandardError "$log.err"
+        $code = $process.ExitCode
         "$command => $code ($log)" | Tee-Object -FilePath "$run\commands.txt" -Append
         if ($code) { throw "Failed check, see $log" }
     }

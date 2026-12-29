@@ -3,3 +3,4 @@ diagrams/source/*.mmd text eol=lf
 diagrams/exported/*.svg text eol=lf
 diagrams/*.json text eol=lf
 harness/scripts/*.cjs text eol=lf
+alpha-car-detailing/**/*.cs text eol=lf
