@@ -2,7 +2,7 @@
 
 ## Delivery snapshot
 
-**Alpha Phase 1 has 11 of 20 tasks done (55%), 1 in progress and 8 to do.** P1-11 awaits the owner's checkpoint A decision on `d52ee54`. UC-01.01 creation is the first assignment after approval. See the [first contract](alpha-car-detailing/docs/booking-contract.md).
+**Alpha Phase 1 has 12 of 20 tasks done (60%), 0 in progress and 8 to do.** The owner accepted `d52ee54` at checkpoint A and released UC-01.01.
 
 [planning/task-board.json](planning/task-board.json) is the sole progress record. Import it into the [planner](planning/Alpha-Baseline-Planner.html) and save updates back to this path. Counts use only the 20 equally weighted implementation tasks (type 1). Milestones and acceptance checks overlap those tasks.
 
@@ -10,7 +10,7 @@
 
 | Stage | Done / total | In progress | To do | Evidence and remaining acceptance work |
 |---|---:|---:|---:|---|
-| A · Manual baseline, P1-01–11 | 10/11 | 1 | 0 | Clean rehearsal passed. Awaiting owner acceptance of the baseline and first assignment. |
+| A · Manual baseline, P1-01–11 | 11/11 | 0 | 0 | Owner accepted `d52ee54` and the first contract. |
 | B · Create, P1-12–15 | 0/4 | 0 | 4 | After A, plan and implement UC-01.01. Prove successful creation, retry safety and competing requests on SQL Server. Review and accept the revision. |
 | C · Appointment lifecycle, P1-16–19 | 0/4 | 0 | 4 | After B, implement UC-01.02 and UC-01.03. Test account isolation, cancellation, replacement, failed moves and retained history. Verify all three operations together and record acceptance. |
 | Independent utility, P1-20 | 1/1 | 0 | 0 | [ProjectTracker](planning/Alpha-Phase-1-Plan.md#projecttracker-console) passed list, show, status, failed-write and planner import checks. |
@@ -27,7 +27,7 @@
 | P1-07 | Done | Eight tests and [isolated LocalDB checks](alpha-car-detailing/scripts/verify-booking.ps1) passed locally. The [Windows workflow](.github/workflows/phase-one.yml) runs these checks on pull requests. Hosted execution remains unverified. |
 | P1-08–09 | Done | Four instructions and eight skills validated. The [runner and role brief](harness/phase-one.md) define the evidence and first dispatch. |
 | P1-10 | Done | Clean checkout passed all five checks. See the recorded replay below. |
-| P1-11 | In progress | Owner review requested for `d52ee54`. Record the decision before P1-12. |
+| P1-11 | Done | Owner approved `d52ee54` for creation only. |
 
 ### Verification evidence
 
@@ -54,7 +54,7 @@ The original verification at `b243293` included local solution, package and gene
 
 ### Alpha milestones after the baseline
 
-The [development guide](alpha-car-detailing/DEVELOPMENT-START-GUIDE.md) sets the build order. M0 is underway. M1 has schema preparation and awaits the first business endpoint. M2–M15 are planned with no corresponding delivered application workflows identified in this checkout. Reference tables and seed data support early Booking tests.
+The [development guide](alpha-car-detailing/DEVELOPMENT-START-GUIDE.md) sets the build order. M0 is accepted. M1 covers the three Booking operations. M2–M15 are planned.
 
 | Milestones | Planned outcome |
 |---|---|

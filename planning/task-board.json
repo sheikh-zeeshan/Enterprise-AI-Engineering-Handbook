@@ -84,8 +84,8 @@
     "name": "P1-11 · Manual · You · Accept checkpoint A and release the first task",
     "detail": "Reproduce setup from a clean checkout, inspect the rehearsal evidence, and record the approved baseline revision and UC-01.01 brief.",
     "dep": "P1-10",
-    "notes": "Awaiting owner approval for d52ee54 and docs/booking-contract.md. Read ROADMAP.md verification evidence before release.",
-    "status": 1
+    "notes": "Owner accepted d52ee54 and released UC-01.01 against docs/booking-contract.md. Checkpoint B remains with the owner.",
+    "status": 3
   },
   {
     "type": 1,
@@ -164,8 +164,8 @@
     "name": "M0 — Preserve and establish the baseline",
     "detail": "Handbook Chapters 1–7; repository discovery\n\nExisting solution, build rules, tests, Instructions, Skills\n\nRecreate or verify solution and project structure; document chosen SQL Server development setup\n\nRepository map; build/test/start commands; initial verified Git revision; known-issues list",
     "dep": "Repository discovery",
-    "status": 1,
-    "notes": "Release build, format, LocalDB, fixtures and clean rehearsal passed at d52ee54. Owner decision at A pending."
+    "status": 3,
+    "notes": "Owner approved d52ee54 at checkpoint A. See ROADMAP.md."
   },
   {
     "type": 2,
@@ -956,8 +956,8 @@
     "name": "Manual · Accept baseline before dispatch",
     "detail": "Supply the approved source revision, fixture IDs, tested commands, use case, skills, allowed files and acceptance IDs.",
     "dep": "P1-11",
-    "notes": "",
-    "status": 0
+    "notes": "Owner accepted d52ee54 and released UC-01.01 per harness/phase-one.md.",
+    "status": 3
   },
   {
     "type": 9,
