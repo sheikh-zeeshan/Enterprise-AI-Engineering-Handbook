@@ -1,5 +1,9 @@
 # Alpha Car Detailing commit history
 
+## P1-02 Specify trusted local actor and first booking contract
+
+See alpha-car-detailing/docs/booking-contract.md for UC-01.01 fixtures, actor, outcomes and SQL ownership.
+
 ## 2026-12-13 — Model the Phase 1 Booking database
 
 Added SQL Server migration 001 and its pre-booking verification script for individual booking, account-scoped retrieval, cancellation and rescheduling. Proposed ADRs 0003 and 0004 for schema ownership and atomic staffed-slot reservations. Updated the scaffold and its architecture test for the current .slnx solution. Release build and eight tests passed. Both SQL scripts passed syntax validation; live migration evidence is pending.

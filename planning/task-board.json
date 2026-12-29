@@ -12,8 +12,8 @@
     "name": "P1-02 · Manual · You · Approve the first contract and database ownership",
     "detail": "Record SQL Server local setup, schema owners, trusted actor, booking request and outcomes, and requirement-to-test examples. Confirm the first handoff covers UC-01.01.",
     "dep": "P1-01",
-    "notes": "ADRs 0003 and 0004 are marked Accepted locally. Confirm trusted actor, request outcomes and UC-01.01 examples with the owner.",
-    "status": 1
+    "notes": "See alpha-car-detailing/docs/booking-contract.md for UC-01.01 fixtures, actor, outcomes and SQL ownership.",
+    "status": 3
   },
   {
     "type": 1,

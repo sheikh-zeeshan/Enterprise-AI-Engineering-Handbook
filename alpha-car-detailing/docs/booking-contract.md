@@ -1,0 +1,7 @@
+# UC-01.01 · Individual booking handoff
+
+Use [LocalDB migration 001](../database/README.md) on a disposable database with the [seed utility](../tools/SeedGenerator/). Customer owns account and vehicle data, Catalog owns service and price versions, Station owns staffed capacity, Booking writes only booking.*. See ADRs 0003 and 0004.
+
+Configure a trusted development actor server-side via Booking__Actor=dev-customer-01 and ALPHA_SQL_CONNECTION in Development. Resolve the active person and individual account per request. Reject client-supplied identity. Bind the development host to loopback. Disable the fixture outside Development. Use dev-customer-02 in a second host for isolation tests.
+
+POST /api/bookings with Idempotency-Key and a JSON object containing vehicleId, stationId, serviceId (GUIDs) and startUtc (UTC quarter hour). For seed 101, customer 1 and station STATION-01, request 2030-01-15T08:00:00Z. Expect 201 with booking ID, number and end 08:30 UTC, PKR 800 and two consecutive slots. Replay returns the same result. Changed input under the same key or unavailable capacity returns 409. Malformed fields or multiple vehicles return 400, invalid eligibility or time returns 422, and an unknown actor returns 401. Test wrong ownership without writing any rows. Run the [acceptance matrix](../../planning/Alpha-Phase-1-Plan.md#acceptance-tests-and-phase-completion) for races and rollback. The first dispatch covers creation only.
