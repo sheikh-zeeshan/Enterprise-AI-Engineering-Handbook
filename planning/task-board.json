@@ -52,8 +52,8 @@
     "name": "P1-07 · Manual · You · Prove the scaffold and test pipeline",
     "detail": "A real API startup smoke test, a dependency-direction check, and a SQL Server migration/seed integration check execute locally. A PR workflow runs the applicable checks from the companion directory. Record counts and failed-check behavior.",
     "dep": "P1-04, P1-06",
-    "notes": "Release passed 3 unit, 4 architecture and 1 HTTP health test. Local SQL bootstrap and repeat seed passed manually. Companion workflow lacks SQL checks and root PR execution is unverified. See ROADMAP.md.",
-    "status": 1
+    "notes": "Release build and scripts/verify-booking.ps1 passed with isolated LocalDB, repeated migration and seed, and eight tests including health and architecture. Root Windows PR workflow added. Remote CI execution pending.",
+    "status": 3
   },
   {
     "type": 1,

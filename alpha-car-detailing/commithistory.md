@@ -1,5 +1,9 @@
 # Alpha Car Detailing commit history
 
+## P1-07 Exercise live SQL bootstrap and API tests in Windows PR checks
+
+Release build and scripts/verify-booking.ps1 passed with isolated LocalDB, repeated migration and seed, and eight tests including health and architecture. Root Windows PR workflow added. Remote CI execution pending.
+
 ## P1-04 Verify Release build and formatting
 
 Release build and full format verification passed after formatting SeedDatabase. Invalid baseline mode returned exit 1.

@@ -1,0 +1,22 @@
+name: Phase 1 Booking
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  baseline:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: alpha-car-detailing
+        shell: powershell
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: .\AlphaBaseline.cmd build
+      - run: dotnet format AlphaCarDetailing.slnx --no-restore --verify-no-changes
+      - run: .\scripts\verify-booking.ps1
+      - run: .\scripts\instructions\validate-instructions.ps1
+      - run: .\scripts\skills\validate-skills.ps1
