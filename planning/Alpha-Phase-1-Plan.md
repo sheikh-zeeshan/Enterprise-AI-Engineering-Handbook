@@ -161,11 +161,20 @@ Use `planning/task-board.json` as the working project record. Keep `planning/Alp
 
 The planner saves edits in the current browser. A source commit alone does not change task status. Its dashboard percentage counts completed implementation tasks, so treat checkpoint acceptance and test evidence as the delivery measure. Its built-in agent brief is aimed at UC-01.01 and includes board context. Dispatch only the approved task and criteria. Prepare separate briefs for the later view and amendment work.
 
-### ProjectTracker console (planned tooling)
+### ProjectTracker console
 
-Place the standalone console at `alpha-car-detailing/tools/AlphaCarDetailing.ProjectTracker/`. Its only data input is the repository planning JSON. SeedGenerator uses the application database. ProjectTracker can run from a terminal without SQL Server or the Booking API. The proposed first commands are `list`, `show P1-05`, and `set-status P1-05 --status Done --evidence <reference>`, with a board path option. Use the existing P1 task IDs and preserve the other planner records on writes. Test a status change on a copy, including a failed write that preserves the previous file.
+From the repository root, use PowerShell and .NET 10. The console defaults to the working board. Use `--board path` before the command for an exported copy.
 
-Until that console is implemented, use the HTML planner. Import the current repository board before a browser editing session and export changes back to the working file when finished. After a CLI update, import the revised file to refresh the browser. Review the repository diff before committing to catch stale exports.
+```powershell
+$project = 'alpha-car-detailing/tools/AlphaCarDetailing.ProjectTracker'
+dotnet build $project -c Release
+dotnet run --project $project -c Release --no-build -- list
+dotnet run --project $project -c Release --no-build -- show P1-05
+dotnet run --project $project -c Release --no-build -- --board .\my-copy.json set-status P1-05 --status Done --evidence 'Migration verified'
+& "$project/verify.ps1"
+```
+
+Use To do, In progress, Blocked or Done. Quote multiword states. The verifier needs Node.js and uses a temporary board to exercise updates, failed replacement and the browser planner's import function. Import the updated board into the planner before browser edits and check the diff before committing.
 
 ## Repository references
 

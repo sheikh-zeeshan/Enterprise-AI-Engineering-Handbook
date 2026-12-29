@@ -1,5 +1,9 @@
 # Alpha Car Detailing commit history
 
+## P1-20 Add atomic board updates and planner round-trip verification
+
+Standalone Release console built. verify.ps1 listed 20 tasks, showed P1-05, updated a temporary board, preserved it on denied replacement and re-imported it with the planner JavaScript.
+
 ## P1-09 Add isolated revision validator and first dispatch brief
 
 See harness/phase-one.md for bounded UC-01.01 dispatch, role assignments, isolated runner and exit-code evidence.

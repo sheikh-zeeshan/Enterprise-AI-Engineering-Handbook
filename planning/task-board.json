@@ -156,8 +156,8 @@
     "name": "P1-20 · Manual · You · Build the ProjectTracker console for the repository board",
     "detail": "From the terminal, list tasks, show one task and update its status/evidence by ID. Save a planner-compatible JSON file, preserve unrelated records, and re-import it into the HTML planner. This utility can proceed independently of UC-01.01.",
     "dep": "P1-03",
-    "notes": "",
-    "status": 0
+    "notes": "Standalone Release console built. verify.ps1 listed 20 tasks, showed P1-05, updated a temporary board, preserved it on denied replacement and re-imported it with the planner JavaScript.",
+    "status": 3
   },
   {
     "type": 2,
